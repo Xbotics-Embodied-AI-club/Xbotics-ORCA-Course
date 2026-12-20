@@ -1,0 +1,31 @@
+[project]
+name = "xbotics-orca-course"
+version = "0.1.0"
+description = "Xbotics × 松应科技 ORCA 物理 AI 仿真课程配套环境与场景布局（ORCA Lab 26.11.1）"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "orca-lab==26.11.1",
+    "orca-gym==26.11.1",
+    "pyyaml>=6.0",
+    "pygame",
+    "numba",
+    "msgpack>=1.2.4",
+    "av==19.0.2",
+]
+
+[tool.uv]
+package = false
+environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+
+[[tool.uv.index]]
+name = "orca3d"
+url = "https://pypi.orca3d.cn/root/orcalab/+simple/"
+explicit = true
+
+[tool.uv.sources]
+orca-lab = { index = "orca3d" }
+orca-gym = { index = "orca3d" }

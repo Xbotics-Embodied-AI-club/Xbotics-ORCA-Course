@@ -15,10 +15,22 @@
 | **第三级 · 高级** | 具身智能应用开发 | 高级 01–03 | 双臂药品分拣数据集、纯实时闭环 ACT 策略与 20 回合评测提分报告 |
 | **特色课 · 前沿** | 智能场景与多物理场 | 特色 01–03 | MCP 智能体自然语言造景、自动化评测框架与柔体/流体/自研求解器 |
 
+## 一键安装 ORCA Lab 26.11.1
+
+仓库已通过 `pyproject.toml` 与 `uv.lock` 锁定 Python 3.12、`orca-lab==26.11.1`、`orca-gym==26.11.1` 及国内官方源 `pypi.orca3d.cn`（支持 Ubuntu x86_64 与 Windows 64 位）：
+
+```bash
+git clone https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course.git
+cd Xbotics-ORCA-Course
+uv sync
+uv run orcalab
+```
+
 ## 仓库目录
 
+- `pyproject.toml` / `uv.lock`：一键同步 ORCA Lab 26.11.1 所需的全部依赖与国内安装源。
 - `docs/`：Sphinx 结构化课程文档源码（MyST Markdown + `sphinx-book-theme`），推送至 `main` 后由 GitHub Actions 自动构建并发布至 GitHub Pages。
-- `level-01/layouts/`：入门 01 实测通过的场景布局文件（`domino-scene.json` 12 块直排、`domino-ice-scene.json` 低摩擦对照、`domino-turn-scene.json` 16 块 90° 转弯挑战）。
+- `level-01/layouts/`：入门 01 实测通过的场景布局文件（`domino-scene.json` 12 块直排、`domino-ice-scene.json` 低摩擦对照、`domino-turn-scene.json` 16 块 90° 转弯）。
 
 ## 本地构建文档
 
