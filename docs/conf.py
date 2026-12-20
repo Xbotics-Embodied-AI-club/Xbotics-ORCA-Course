@@ -23,6 +23,12 @@ myst_enable_extensions = [
     "html_image",
 ]
 myst_heading_anchors = 3
+myst_update_mathjax = False
+mathjax3_config = {
+    "options": {
+        "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area|bd-article",
+    }
+}
 copybutton_prompt_text = r">>> |\.\.\. |\$ |PS> "
 copybutton_prompt_is_regexp = True
 
@@ -30,6 +36,7 @@ html_theme = "sphinx_book_theme"
 html_title = "ORCA 物理 AI 仿真课程"
 html_static_path = ["_static"]
 html_css_files = ["site.css"]
+html_js_files = ["step-player.js"]
 html_context = {"default_mode": "light"}
 html_theme_options = {
     "repository_url": "https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course",

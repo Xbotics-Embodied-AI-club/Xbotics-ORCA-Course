@@ -2,7 +2,7 @@
 
 本课程全部在 **ORCA Lab 26.11.1** 纯仿真环境中运行，无需购买机器人硬件。按下面三步完成环境准备后，即可开始 [入门 01：物理仿真基础操作](level-1/01-physics-basics.md)。
 
-## 硬件与系统要求
+## 1. 硬件与系统要求
 
 | 项目 | 最低配置（入门级） | 推荐配置（中高级训练） |
 | --- | --- | --- |
@@ -11,7 +11,7 @@
 | **内存与硬盘** | 32 GB 内存，30 GB 可用空间 | 32–64 GB 内存，80 GB 可用空间 |
 | **显卡驱动** | 支持 Vulkan 与 CUDA 12.x 的官方驱动 | 支持 Vulkan 与 CUDA 12.x 的最新官方驱动 |
 
-## 安装 ORCA Lab 26.11.1
+## 2. 安装 ORCA Lab 26.11.1
 
 ::::{tab-set}
 
@@ -47,7 +47,7 @@ PS> & "$env:USERPROFILE\.venv\orcalab\Scripts\Activate.ps1"
 
 ::::
 
-## 注册资产库与获取课程文件
+## 3. 注册资产库与获取课程文件
 
 1. 访问 [simassets.orca3d.cn](https://simassets.orca3d.cn/) 注册免费开发者账号。
 2. 打开 ORCA Lab，在顶部菜单 **用户 → 登录** 处登录同一账号。
@@ -58,7 +58,7 @@ $ git clone https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course.git
 $ cd Xbotics-ORCA-Course
 ```
 
-## 常见问题
+## 4. 常见问题
 
 :::{dropdown} 启动 ORCA Lab 后视口黑屏或闪退
 - **原因**：默认走了集成显卡，或驱动版本过旧不支持当前 Vulkan。

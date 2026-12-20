@@ -49,10 +49,11 @@ html[data-theme="dark"] .bd-article {
     margin-bottom: 0.75rem;
 }
 .bd-article h2 {
-    font-size: 1.42rem;
+    font-size: 1.4rem;
     margin-top: 2.5rem;
     margin-bottom: 0.95rem;
-    padding-bottom: 0.35rem;
+    padding: 0.1rem 0 0.35rem 0.75rem;
+    border-left: 4px solid var(--orca-accent);
     border-bottom: 1px solid var(--orca-line);
 }
 .bd-article h3 {
@@ -174,10 +175,10 @@ html[data-theme="dark"] .bd-article {
     margin-bottom: 0.35rem;
 }
 
-/* 课程总览：视觉阶段展示行（左视频 + 右核心产出与三课清单） */
+/* 课程总览：视觉阶段展示行（左视频 + 右核心产出与单行三课清单） */
 .orca-stage {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
     gap: 1.5rem;
     align-items: center;
     padding: 1.25rem 0;
@@ -197,23 +198,33 @@ html[data-theme="dark"] .bd-article {
     object-fit: cover;
 }
 .orca-stage-body h3 {
-    margin: 0.15rem 0 0.5rem !important;
-    font-size: 1.18rem;
+    margin: 0.15rem 0 0.45rem !important;
+    font-size: 1.16rem;
+    text-wrap: unset;
+}
+.orca-stage-body h3 a {
+    color: var(--orca-ink);
+    text-decoration: none;
+}
+.orca-stage-body h3 a:hover {
+    color: var(--orca-accent);
+    text-decoration: underline;
 }
 .orca-stage-body p {
-    font-size: 0.92rem;
+    font-size: 0.91rem;
     color: var(--orca-muted);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.7rem;
 }
 .orca-stage-list {
     list-style: none;
     padding: 0 !important;
     margin: 0 !important;
-    font-size: 0.92rem;
+    font-size: 0.89rem;
 }
 .orca-stage-list li {
     padding: 0.32rem 0;
     border-top: 1px dashed var(--orca-line);
+    white-space: nowrap;
 }
 .orca-stage-list li:first-child { border-top: none; }
 
@@ -344,6 +355,118 @@ html[data-theme="dark"] .bd-article {
     background: #1b1b1b;
 }
 
+/* 步进视频播放器（全宽视频 + 可点击步骤导航条） */
+.orca-step-player {
+    margin: 0.65rem 0 0;
+}
+.orca-step-player .orca-video {
+    margin: 0;
+    border-radius: 0.75rem 0.75rem 0 0;
+    box-shadow: none;
+}
+.orca-step-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.65rem 0.75rem;
+    background: var(--orca-surface);
+    border: 1px solid var(--orca-line);
+    border-top: none;
+    border-radius: 0 0 0.75rem 0.75rem;
+}
+.orca-step-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.34rem 0.7rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--orca-line);
+    background: #ffffff;
+    color: var(--orca-ink);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+html[data-theme="dark"] .orca-step-btn {
+    background: #1e293b;
+}
+.orca-step-btn span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--orca-line);
+    color: var(--orca-ink);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+.orca-step-btn:hover {
+    border-color: var(--orca-accent);
+}
+.orca-step-btn.is-active {
+    border-color: var(--orca-accent);
+    background: var(--orca-accent);
+    color: #ffffff;
+}
+.orca-step-btn.is-active span {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+/* UI 6 区图例与场景参数条 */
+.orca-legend-6 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem 1rem;
+    margin: 0.9rem 0 1.5rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--orca-line);
+    border-radius: 0.75rem;
+    background: var(--orca-surface);
+    font-size: 0.88rem;
+}
+.orca-legend-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+}
+.orca-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: #0284c7;
+}
+.orca-badge-hot { background: #ea580c; }
+
+.orca-spec-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0.85rem 0 1.4rem;
+}
+.orca-spec-item {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--orca-line);
+    border-radius: 0.65rem;
+    background: var(--orca-surface);
+    font-size: 0.88rem;
+}
+.orca-spec-item strong {
+    display: block;
+    color: var(--orca-accent);
+    margin-bottom: 0.15rem;
+}
+
 /* 无边框白底插图（自然融入白底页面，彻底去掉难看灰框） */
 .orca-fig {
     margin: 1.1rem 0 1.4rem;
@@ -352,6 +475,7 @@ html[data-theme="dark"] .bd-article {
     display: block;
     width: 100%;
     height: auto;
+    border-radius: 0.75rem;
 }
 
 /* 原生矢量几何图 + 解释双栏 */
@@ -430,9 +554,11 @@ html[data-theme="dark"] .bd-article {
 
 @media (max-width: 860px) {
     .orca-grid-2, .orca-grid-3, .orca-compare, .orca-shots,
-    .orca-stage, .orca-step-shots, .orca-split-geom {
+    .orca-stage, .orca-step-shots, .orca-split-geom,
+    .orca-legend-6, .orca-spec-strip {
         grid-template-columns: minmax(0, 1fr);
     }
+    .orca-stage-list li { white-space: normal; }
     .orca-frames, .orca-flow {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
