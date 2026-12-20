@@ -245,9 +245,9 @@
   </div>
   <div class="orca-step-bar">
     <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>打开资产库</button>
-    <button type="button" class="orca-step-btn" data-t="3.5"><span>2</span>切「资产包」搜新手实例</button>
-    <button type="button" class="orca-step-btn" data-t="12"><span>3</span>查看 39 个基础资产</button>
-    <button type="button" class="orca-step-btn" data-t="23.5"><span>4</span>点击确认免费订阅</button>
+    <button type="button" class="orca-step-btn" data-t="3.0"><span>2</span>切「资产包」搜新手实例</button>
+    <button type="button" class="orca-step-btn" data-t="12.0"><span>3</span>打开卡片并点订阅</button>
+    <button type="button" class="orca-step-btn" data-t="23.0"><span>4</span>弹窗确认免费订阅</button>
   </div>
 </div>
 :::
@@ -261,9 +261,9 @@
   </div>
   <div class="orca-step-bar">
     <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>切回 ORCA Lab</button>
-    <button type="button" class="orca-step-btn" data-t="4"><span>2</span>点「资产 → 同步资产」</button>
-    <button type="button" class="orca-step-btn" data-t="13.5"><span>3</span>等待自动拉取资产包</button>
-    <button type="button" class="orca-step-btn" data-t="34"><span>4</span>右下角提示同步完成</button>
+    <button type="button" class="orca-step-btn" data-t="5.8"><span>2</span>点「资产 → 同步资产」</button>
+    <button type="button" class="orca-step-btn" data-t="13.8"><span>3</span>等待自动拉取资产包</button>
+    <button type="button" class="orca-step-btn" data-t="33.0"><span>4</span>右下角提示同步完成</button>
   </div>
 </div>
 :::
@@ -303,9 +303,9 @@
   </div>
   <div class="orca-step-bar">
     <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>搜索「坡度」</button>
-    <button type="button" class="orca-step-btn" data-t="9"><span>2</span>拖入视口并选中</button>
-    <button type="button" class="orca-step-btn" data-t="14.5"><span>3</span>缩放改为 0.03</button>
-    <button type="button" class="orca-step-btn" data-t="25"><span>4</span>设位置与旋转 180°</button>
+    <button type="button" class="orca-step-btn" data-t="9.8"><span>2</span>拖入视口并选中</button>
+    <button type="button" class="orca-step-btn" data-t="14.2"><span>3</span>缩放改为 0.03</button>
+    <button type="button" class="orca-step-btn" data-t="23.0"><span>4</span>旋转 180° 并设位置</button>
   </div>
 </div>
 :::
@@ -319,8 +319,8 @@
   </div>
   <div class="orca-step-bar">
     <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>搜索 sphere</button>
-    <button type="button" class="orca-step-btn" data-t="4"><span>2</span>拖入视口并选中</button>
-    <button type="button" class="orca-step-btn" data-t="12"><span>3</span>设位置 (-1.35, 0, 0.43)</button>
+    <button type="button" class="orca-step-btn" data-t="4.0"><span>2</span>拖入视口并选中</button>
+    <button type="button" class="orca-step-btn" data-t="13.0"><span>3</span>设位置 (-1.35, 0, 0.43)</button>
   </div>
 </div>
 :::
@@ -334,9 +334,9 @@
   </div>
   <div class="orca-step-bar">
     <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>搜索「长方体」</button>
-    <button type="button" class="orca-step-btn" data-t="10"><span>2</span>拖入视口并选中</button>
-    <button type="button" class="orca-step-btn" data-t="16.5"><span>3</span>缩放 0.3、绕 y 转 -90°</button>
-    <button type="button" class="orca-step-btn" data-t="22.5"><span>4</span>设位置 (0.66, 0, 0.181)</button>
+    <button type="button" class="orca-step-btn" data-t="10.5"><span>2</span>拖入视口并选中</button>
+    <button type="button" class="orca-step-btn" data-t="16.5"><span>3</span>缩放改为 0.3</button>
+    <button type="button" class="orca-step-btn" data-t="21.8"><span>4</span>绕 y 旋转 -90° 竖立</button>
   </div>
 </div>
 :::
@@ -387,8 +387,9 @@
   </div>
   <div class="orca-step-bar">
     <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>文件 → 打开布局</button>
-    <button type="button" class="orca-step-btn" data-t="4"><span>2</span>弹窗确认切换</button>
-    <button type="button" class="orca-step-btn" data-t="8.5"><span>3</span>铺开 12 块完整赛道</button>
+    <button type="button" class="orca-step-btn" data-t="1.8"><span>2</span>选中布局 JSON</button>
+    <button type="button" class="orca-step-btn" data-t="4.8"><span>3</span>弹窗确认切换</button>
+    <button type="button" class="orca-step-btn" data-t="8.8"><span>4</span>铺开 12 块完整赛道</button>
   </div>
 </div>
 :::
@@ -402,9 +403,9 @@
   </div>
   <div class="orca-step-bar">
     <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>点绿色运行按钮</button>
-    <button type="button" class="orca-step-btn" data-t="3.5"><span>2</span>选 Empty Loop 启动</button>
-    <button type="button" class="orca-step-btn" data-t="13.5"><span>3</span>观察 12 块全倒</button>
-    <button type="button" class="orca-step-btn" data-t="21.5"><span>4</span>点停止无损复位</button>
+    <button type="button" class="orca-step-btn" data-t="3.6"><span>2</span>选 Empty Loop 启动</button>
+    <button type="button" class="orca-step-btn" data-t="12.8"><span>3</span>观察 12 块全倒</button>
+    <button type="button" class="orca-step-btn" data-t="22.0"><span>4</span>点停止无损复位</button>
   </div>
 </div>
 :::
@@ -417,8 +418,8 @@
 
 <div class="orca-step-shots">
   <div class="orca-step-card">
-    <div class="orca-step-head">第 1 步｜下拉框选「全部显示」，滚到底部点开「碰撞体」</div>
-    <img src="../_static/media/props-step1.png" alt="属性栏切全部显示并展开底部碰撞体">
+    <div class="orca-step-head">第 1 步｜点击顶部工具栏「递归显示」图标，点开底部「碰撞体」</div>
+    <img src="../_static/media/props-step1.png" alt="点击顶部工具栏递归显示并展开底部碰撞体">
   </div>
   <div class="orca-step-card">
     <div class="orca-step-head">第 2 步｜修改 <code>density</code>、<code>contype</code> 与 <code>Friction x</code></div>
@@ -439,9 +440,9 @@
   </div>
   <div class="orca-step-bar">
     <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>选中目标小球</button>
-    <button type="button" class="orca-step-btn" data-t="5.5"><span>2</span>切「全部显示」</button>
-    <button type="button" class="orca-step-btn" data-t="9.5"><span>3</span>滚到底部点开碰撞体</button>
-    <button type="button" class="orca-step-btn" data-t="13"><span>4</span>将 density 改为 2</button>
+    <button type="button" class="orca-step-btn" data-t="4.2"><span>2</span>点工具栏「递归显示」</button>
+    <button type="button" class="orca-step-btn" data-t="7.2"><span>3</span>滚到底部点开碰撞体</button>
+    <button type="button" class="orca-step-btn" data-t="12.5"><span>4</span>将 density 改为 2</button>
   </div>
 </div>
 :::
@@ -455,8 +456,8 @@
   </div>
   <div class="orca-step-bar">
     <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>选中铺设的地板</button>
-    <button type="button" class="orca-step-btn" data-t="5"><span>2</span>展开碰撞体找 Friction</button>
-    <button type="button" class="orca-step-btn" data-t="10"><span>3</span>将 Friction x 改为 0.05</button>
+    <button type="button" class="orca-step-btn" data-t="2.2"><span>2</span>展开碰撞体找 Friction</button>
+    <button type="button" class="orca-step-btn" data-t="9.0"><span>3</span>将 Friction x 改为 0.05</button>
   </div>
 </div>
 :::
@@ -532,8 +533,8 @@
 :::
 
 :::{dropdown} 属性栏里找不到 density 和 Friction
-- **原因**：选中了顶层节点，未展开底部的碰撞体（Collider）层级。
-- **处理**：按上方步骤将属性栏右上角下拉框选为 **全部显示**，滚到底部点开 **碰撞体** 即可修改。
+- **原因**：选中了顶层节点，未开启递归显示展开底部的碰撞体（Collider）层级。
+- **处理**：点击顶部工具栏的 **递归显示** 图标展开子级列表，滚到底部点开 **碰撞体** 即可修改。
 :::
 
 :::{dropdown} 转弯骨牌链在弯道中途断掉

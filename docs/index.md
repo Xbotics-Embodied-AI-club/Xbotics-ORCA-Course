@@ -76,7 +76,8 @@ setup
 :caption: 入门 · 物理仿真基础
 
 level-1/01-physics-basics
-level-1/roadmap
+level-1/02-script-control
+level-1/03-usd-import
 ```
 
 ```{toctree}

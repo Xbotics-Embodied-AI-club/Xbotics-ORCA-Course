@@ -30,7 +30,9 @@ uv run orcalab
 
 - `pyproject.toml` / `uv.lock`：一键同步 ORCA Lab 26.11.1 所需的全部依赖与国内安装源。
 - `docs/`：Sphinx 结构化课程文档源码（MyST Markdown + `sphinx-book-theme`），推送至 `main` 后由 GitHub Actions 自动构建并发布至 GitHub Pages。
-- `level-01/layouts/`：入门 01 实测通过的场景布局文件（`domino-scene.json` 12 块直排、`domino-ice-scene.json` 低摩擦对照、`domino-turn-scene.json` 16 块 90° 转弯）。
+- `level-01/layouts/`：入门 01–03 实测场景布局（`domino-scene.json`、`domino-ice-scene.json`、`domino-turn-scene.json`、`domino-obstacle-scene.json`、`domino-capstone-scene.json`）。
+- `level-01/scripts/`：入门 02 可运行控制脚本（`01_minimal_loop.py` 最小主循环与步长对照、`02_keyboard_ball.py` 键盘绕障控球与一键复位）。
+- `level-01/assets/`：入门 03 外部 OpenUSD 保龄球瓶模型对照（`bowling_pin_raw.usda` 未校准原件与 `bowling_pin_ready.usda` 物理标定件）。
 
 ## 本地构建文档
 

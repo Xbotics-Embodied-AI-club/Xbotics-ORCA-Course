@@ -320,7 +320,8 @@ html[data-theme="dark"] .bd-article {
     color: var(--orca-ink);
     border-bottom: 1px solid var(--orca-line);
 }
-.orca-compare-item video {
+.orca-compare-item video,
+.orca-compare-item img {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -357,6 +358,9 @@ html[data-theme="dark"] .bd-article {
 
 /* 步进视频播放器（全宽视频 + 可点击步骤导航条） */
 .orca-step-player {
+    margin: 1rem 0 1.5rem;
+}
+.sd-tab-content .orca-step-player {
     margin: 0.65rem 0 0;
 }
 .orca-step-player .orca-video {
@@ -390,6 +394,11 @@ html[data-theme="dark"] .bd-article {
 }
 html[data-theme="dark"] .orca-step-btn {
     background: #1e293b;
+}
+html[data-theme="dark"] .orca-step-btn.is-active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
 }
 .orca-step-btn span {
     display: inline-flex;

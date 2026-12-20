@@ -14,8 +14,8 @@
     <p>吃透步长、碰撞、质量与摩擦，再接 Python 控球与外部模型。</p>
     <ul class="orca-stage-list">
       <li><strong>01</strong> <a href="level-1/01-physics-basics.html">物理仿真基础操作</a> — 90° 转弯赛道与物理对照</li>
-      <li><strong>02</strong> <a href="level-1/roadmap.html">仿真程序与脚本控制</a> — Python 接管循环与键盘绕障</li>
-      <li><strong>03</strong> <a href="level-1/roadmap.html">外部三维资产导入</a> — USD 缩放与碰撞体修复</li>
+      <li><strong>02</strong> <a href="level-1/02-script-control.html">仿真程序与脚本控制</a> — Python 接管循环与键盘绕障</li>
+      <li><strong>03</strong> <a href="level-1/03-usd-import.html">外部三维资产导入</a> — USD 缩放与碰撞体修复</li>
     </ul>
   </div>
 </div>
