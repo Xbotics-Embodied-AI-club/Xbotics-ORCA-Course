@@ -1,4 +1,4 @@
-/* Xbotics × 松应 ORCA 课程文档样式（延续 Xbotics-MiniDuck-Course 极简克制视觉体系） */
+/* Xbotics × 松应 ORCA 课程文档样式（极简克制、视频与视觉优先、无冗余边框） */
 html[data-theme="light"] {
     --pst-font-family-base: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
         "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
@@ -19,6 +19,7 @@ html[data-theme="light"] {
     --orca-line: #dce4ef;
     --orca-accent: #204f85;
     --orca-accent-hover: #163555;
+    --orca-hot: #d95d16;
     --orca-warm: #fdf6ea;
     --orca-warm-border: #c58632;
     --orca-muted: #526071;
@@ -32,6 +33,7 @@ html[data-theme="dark"] .bd-article {
     --orca-line: #334257;
     --orca-accent: #9cc2f5;
     --orca-accent-hover: #c5ddff;
+    --orca-hot: #fb923c;
     --orca-warm: #362b1c;
     --orca-warm-border: #d49b4b;
     --orca-muted: #98a8bc;
@@ -43,36 +45,26 @@ html[data-theme="dark"] .bd-article {
     text-wrap: balance;
 }
 .bd-article h1 {
-    font-size: clamp(1.75rem, 3.2vw, 2.3rem);
-    margin-bottom: 0.9rem;
+    font-size: clamp(1.85rem, 3.4vw, 2.45rem);
+    margin-bottom: 0.75rem;
 }
 .bd-article h2 {
-    font-size: 1.4rem;
-    margin-top: 2.3rem;
-    margin-bottom: 0.9rem;
+    font-size: 1.42rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.95rem;
     padding-bottom: 0.35rem;
     border-bottom: 1px solid var(--orca-line);
 }
 .bd-article h3 {
     font-size: 1.12rem;
-    margin-top: 1.6rem;
+    margin-top: 1.65rem;
     margin-bottom: 0.6rem;
 }
-.bd-article p {
-    margin-bottom: 0.9rem;
-}
+.bd-article p { margin-bottom: 0.9rem; }
 
-/* 首页 Hero */
-.orca-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    gap: 1.5rem;
-    align-items: center;
-    padding: clamp(1.2rem, 2.8vw, 1.85rem);
-    margin: 1rem 0 1.8rem;
-    border: 1px solid var(--orca-line);
-    border-radius: 1rem;
-    background: var(--orca-surface);
+/* 开放式无框首页开篇 */
+.orca-open-hero {
+    margin: 0.4rem 0 2rem;
 }
 .orca-kicker {
     display: block;
@@ -80,30 +72,28 @@ html[data-theme="dark"] .bd-article {
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--orca-accent);
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.4rem;
 }
-.orca-lead {
-    font-size: clamp(1.3rem, 2.3vw, 1.65rem);
-    font-weight: 700;
-    line-height: 1.35;
-    color: var(--orca-ink);
-    margin: 0 0 0.7rem;
+.orca-hero-sub {
+    font-size: 1.06rem;
+    color: var(--orca-muted);
+    max-width: 44rem;
+    margin: 0 0 1.1rem;
 }
-.orca-hero p:last-child { margin-bottom: 0; }
 
 /* 按钮 */
 .orca-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin: 1rem 0 0;
+    gap: 0.65rem;
+    margin: 0.9rem 0 1.4rem;
 }
 .orca-btn {
     display: inline-flex;
     align-items: center;
-    padding: 0.48rem 0.95rem;
+    padding: 0.52rem 1.1rem;
     border-radius: 0.5rem;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 600;
     text-decoration: none !important;
     transition: background 0.15s ease, border-color 0.15s ease;
@@ -112,30 +102,41 @@ html[data-theme="dark"] .bd-article {
     background: var(--orca-accent);
     color: #ffffff !important;
 }
-.orca-btn-primary:hover {
-    background: var(--orca-accent-hover);
-}
+.orca-btn-primary:hover { background: var(--orca-accent-hover); }
 .orca-btn-secondary {
     background: transparent;
     color: var(--orca-accent) !important;
     border: 1px solid var(--orca-line);
 }
-.orca-btn-secondary:hover {
-    border-color: var(--orca-accent);
+.orca-btn-secondary:hover { border-color: var(--orca-accent); }
+
+/* 全宽无杂边视频 */
+.orca-video {
+    margin: 1rem 0 1.5rem;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    background: #0e1622;
+    box-shadow: 0 12px 32px rgba(15, 35, 65, 0.09);
+}
+.orca-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
 }
 
-/* 网格与卡片（统一一套极简样式） */
+/* 通用网格与卡片 */
 .orca-grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem;
-    margin: 1.1rem 0 1.4rem;
+    gap: 1.15rem;
+    margin: 1.1rem 0 1.5rem;
 }
 .orca-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
-    margin: 1.1rem 0 1.4rem;
+    margin: 1.1rem 0 1.5rem;
 }
 .orca-card {
     display: flex;
@@ -145,18 +146,19 @@ html[data-theme="dark"] .bd-article {
     overflow: hidden;
     background: var(--orca-surface);
 }
-.orca-card img {
+.orca-card img, .orca-card video {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
     display: block;
+    background: #0e1622;
 }
 .orca-card-body {
     padding: 0.95rem 1.05rem;
     flex: 1;
 }
 .orca-card h3 {
-    margin: 0.1rem 0 0.4rem !important;
+    margin: 0.1rem 0 0.35rem !important;
     font-size: 1.02rem;
 }
 .orca-card p {
@@ -172,26 +174,127 @@ html[data-theme="dark"] .bd-article {
     margin-bottom: 0.35rem;
 }
 
-/* 视频容器与对照视频 */
-.orca-video {
-    margin: 1rem 0 1.3rem;
-    border: 1px solid var(--orca-line);
-    border-radius: 0.8rem;
+/* 课程总览：视觉阶段展示行（左视频 + 右核心产出与三课清单） */
+.orca-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--orca-line);
+}
+.orca-stage:last-of-type { border-bottom: none; }
+.orca-stage-media {
+    border-radius: 0.75rem;
     overflow: hidden;
     background: #0e1622;
+    box-shadow: 0 8px 24px rgba(15, 35, 65, 0.08);
 }
-.orca-video video {
+.orca-stage-media video {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
 }
+.orca-stage-body h3 {
+    margin: 0.15rem 0 0.5rem !important;
+    font-size: 1.18rem;
+}
+.orca-stage-body p {
+    font-size: 0.92rem;
+    color: var(--orca-muted);
+    margin-bottom: 0.75rem;
+}
+.orca-stage-list {
+    list-style: none;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 0.92rem;
+}
+.orca-stage-list li {
+    padding: 0.32rem 0;
+    border-top: 1px dashed var(--orca-line);
+}
+.orca-stage-list li:first-child { border-top: none; }
 
+/* 真机 vs 仿真代差数字对比卡 */
+.orca-metric-card {
+    padding: 1.05rem 1.1rem;
+    border: 1px solid var(--orca-line);
+    border-radius: 0.8rem;
+    background: var(--orca-surface);
+}
+.orca-metric-old {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--orca-muted);
+    margin-bottom: 0.35rem;
+}
+.orca-metric-new {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--orca-accent);
+    margin-bottom: 0.35rem;
+}
+.orca-metric-card p {
+    font-size: 0.88rem;
+    color: var(--orca-muted);
+    margin: 0;
+}
+
+/* 原生 4 帧实拍时间步长条（替代幻灯片截图） */
+.orca-frames {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.1rem 0 1.2rem;
+}
+.orca-frame {
+    margin: 0;
+}
+.orca-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 0.55rem;
+}
+.orca-frame span {
+    display: block;
+    text-align: center;
+    margin-top: 0.4rem;
+    font-size: 0.86rem;
+    color: var(--orca-ink);
+    font-weight: 600;
+}
+
+/* 原生 4 步机制条 */
+.orca-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin: 1rem 0 1.3rem;
+}
+.orca-flow-step {
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--orca-line);
+    border-radius: 0.65rem;
+    background: var(--orca-surface);
+    font-size: 0.88rem;
+}
+.orca-flow-step strong {
+    display: block;
+    color: var(--orca-accent);
+    margin-bottom: 0.15rem;
+}
+
+/* 对照视频与操作视频卡片 */
 .orca-compare {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-    margin: 1rem 0 1.4rem;
+    margin: 1rem 0 1.5rem;
 }
 .orca-compare-item {
     border: 1px solid var(--orca-line);
@@ -214,46 +317,84 @@ html[data-theme="dark"] .bd-article {
     background: #101820;
 }
 
-/* 教学插图与并排实景图 */
-.orca-fig {
-    margin: 1.1rem 0 1.4rem;
+/* 步进高亮操作图 */
+.orca-step-shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin: 1rem 0 1.4rem;
+}
+.orca-step-card {
     border: 1px solid var(--orca-line);
     border-radius: 0.8rem;
     overflow: hidden;
-    background: #ffffff;
+    background: var(--orca-surface);
+}
+.orca-step-head {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--orca-ink);
+    border-bottom: 1px solid var(--orca-line);
+}
+.orca-step-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #1b1b1b;
+}
+
+/* 无边框白底插图（自然融入白底页面，彻底去掉难看灰框） */
+.orca-fig {
+    margin: 1.1rem 0 1.4rem;
 }
 .orca-fig img {
     display: block;
     width: 100%;
     height: auto;
 }
+
+/* 原生矢量几何图 + 解释双栏 */
+.orca-split-geom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: center;
+    margin: 1.1rem 0 1.5rem;
+}
+.orca-split-geom svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 并排纯 3D 实景图（无冗余灰条） */
 .orca-shots {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-    margin: 1.1rem 0 1.4rem;
+    margin: 1.1rem 0 1.5rem;
 }
 .orca-shots img {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    border: 1px solid var(--orca-line);
-    border-radius: 0.8rem;
+    border-radius: 0.75rem;
 }
 
-/* 轻量提示条 */
+/* 轻量高亮结论条 */
 .orca-note {
-    margin: 1.1rem 0 1.4rem;
-    padding: 0.85rem 1.05rem;
+    margin: 1.2rem 0 1.5rem;
+    padding: 0.9rem 1.1rem;
     border-left: 3px solid var(--orca-warm-border);
     border-radius: 0.45rem;
     background: var(--orca-warm);
-    font-size: 0.94rem;
+    font-size: 0.95rem;
 }
 .orca-note p:last-child { margin-bottom: 0; }
 
-/* 表格（留白舒展，去掉刺眼粗蓝线） */
+/* 表格 */
 .bd-article table.table {
     width: 100%;
     border-collapse: collapse;
@@ -272,6 +413,13 @@ html[data-theme="dark"] .bd-article {
     padding: 0.62rem 0.9rem;
     white-space: nowrap;
 }
+.bd-article table.table td {
+    padding: 0.62rem 0.9rem;
+    vertical-align: top;
+    border-top: 1px solid var(--orca-line);
+}
+.bd-article table.table td:first-child { white-space: nowrap; }
+
 .bd-article .sd-tab-set > input:checked + label {
     border-color: var(--orca-accent) !important;
     color: var(--orca-accent) !important;
@@ -279,17 +427,13 @@ html[data-theme="dark"] .bd-article {
 .bd-article .sd-tab-content {
     border-color: var(--orca-line) !important;
 }
-.bd-article table.table td {
-    padding: 0.62rem 0.9rem;
-    vertical-align: top;
-    border-top: 1px solid var(--orca-line);
-}
-.bd-article table.table td:first-child {
-    white-space: nowrap;
-}
 
 @media (max-width: 860px) {
-    .orca-hero, .orca-grid-2, .orca-grid-3, .orca-compare, .orca-shots {
+    .orca-grid-2, .orca-grid-3, .orca-compare, .orca-shots,
+    .orca-stage, .orca-step-shots, .orca-split-geom {
         grid-template-columns: minmax(0, 1fr);
+    }
+    .orca-frames, .orca-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
