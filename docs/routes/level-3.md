@@ -2,15 +2,9 @@
 
 聚焦真实工业与医疗桌面场景中的**双臂分拣任务**，完整走通「免 VR 脚本批量数采 → 纯实时观测闭环策略训练 → 固定 20 种子量化评测与归因提分」。
 
-<div class="orca-grid-2">
-  <figure class="orca-fig" style="margin:0;">
-    <img src="../_static/media/l3_dualarm_kitchen.jpg" alt="ORCA 双臂桌面协同操作仿真场景">
-    <figcaption>双臂桌面协同操作与多视角相机观测</figcaption>
-  </figure>
-  <figure class="orca-fig" style="margin:0;">
-    <img src="../_static/media/l3_dexterous_sort.jpg" alt="ORCA 灵巧手与夹爪精细分拣零件">
-    <figcaption>末端夹爪与灵巧手在复杂接触下的精细分拣</figcaption>
-  </figure>
+<div class="orca-shots">
+  <img src="../_static/media/l3_dualarm_kitchen.jpg" alt="ORCA 双臂桌面协同操作仿真场景">
+  <img src="../_static/media/l3_dexterous_sort.jpg" alt="ORCA 灵巧手与夹爪精细分拣零件">
 </div>
 
 ## 本级三课内容

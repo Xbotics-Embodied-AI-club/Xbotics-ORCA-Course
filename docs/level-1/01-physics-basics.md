@@ -15,7 +15,6 @@
   <video controls muted loop playsinline preload="metadata" poster="../_static/media/hero-poster.jpg">
     <source src="../_static/media/hero-showcase.mp4" type="video/mp4">
   </video>
-  <div class="orca-caption">ORCA 物理仿真能力集锦（32 秒）：多机运动 · 灵巧与双臂操作 · 颗粒流体与软体</div>
 </div>
 
 这 32 秒覆盖了物理仿真最核心的三类能力，全部可在一台装有 ORCA Lab 的电脑上运行：
@@ -114,10 +113,9 @@ $$
 
 ORCA Lab 默认 $\Delta t = 0.001\ \mathrm{s}$（每秒算 1000 步），每 20 步刷新 1 帧画面。小球滚坡推倒 12 块骨牌全程 2.6 秒，后台实际连续算了 2600 步。
 
-<figure class="orca-fig">
+<div class="orca-fig">
   <img src="../_static/media/fig-step-4frames.jpg" alt="小球滚坡推倒骨牌四帧推进与步长公式">
-  <figcaption>图 1：步长 Δt = 0.001 s 的推进过程——从松手（k = 0）到撞击首块骨牌（k = 1300）</figcaption>
-</figure>
+</div>
 
 每一步内部固定执行四步：**检测碰撞 → 求解接触力 → 更新速度与位置 → 时间前进 $\Delta t$**。
 
@@ -131,14 +129,12 @@ ORCA Lab 默认 $\Delta t = 0.001\ \mathrm{s}$（每秒算 1000 步），每 20 
     <video controls muted loop playsinline preload="metadata">
       <source src="../_static/media/opening.mp4" type="video/mp4">
     </video>
-    <div class="orca-compare-foot">小球与坡面接触体相互作用，产生支持力沿坡滚落。</div>
   </div>
   <div class="orca-compare-item">
     <div class="orca-compare-head">关闭碰撞（contype = 0）｜小球穿坡下落</div>
     <video controls muted loop playsinline preload="metadata">
       <source src="../_static/media/no-collision.mp4" type="video/mp4">
     </video>
-    <div class="orca-compare-foot">外观网格仍在渲染，但无接触力计算，重力直接拉穿坡面。</div>
   </div>
 </div>
 
@@ -146,10 +142,9 @@ ORCA Lab 默认 $\Delta t = 0.001\ \mathrm{s}$（每秒算 1000 步），每 20 
 
 打开 ORCA Lab 26.11.1，先熟悉六个核心工作区：
 
-<figure class="orca-fig">
+<div class="orca-fig">
   <img src="../_static/media/fig-ui-6zones.jpg" alt="ORCA Lab 26.11.1 界面六大分区标注">
-  <figcaption>图 2：ORCA Lab 26.11.1 编辑器六大功能分区</figcaption>
-</figure>
+</div>
 
 1. 点击底部资产栏绿色按钮 **打开资产库**（或访问 `simassets.orca3d.cn`）。
 2. 将类型切换为 **资产包**，搜索并免费订阅 **新手实例库配套资产**（39 个基础物理资产，约 738 MB）。
@@ -159,10 +154,9 @@ ORCA Lab 默认 $\Delta t = 0.001\ \mathrm{s}$（每秒算 1000 步），每 20 
 
 本课只用免费包里的三种资产（斜坡、小球、浅蓝色长方块），就能搭出完整赛道：
 
-<figure class="orca-fig">
+<div class="orca-fig">
   <img src="../_static/media/fig-scene-dims.jpg" alt="目标场景与小球、坡道、12块骨牌尺寸布局">
-  <figcaption>图 3：场景几何规格——小球半径 0.15 m（1.41 kg），坡顶高 0.28 m，骨牌高 0.36 m、间距 0.2 m</figcaption>
-</figure>
+</div>
 
 依次将物体从底部资产栏拖入视口，在右侧 **属性 → 变换** 中填入以下数值：
 
@@ -176,10 +170,9 @@ ORCA Lab 默认 $\Delta t = 0.001\ \mathrm{s}$（每秒算 1000 步），每 20 
 
 骨牌绕底边倾倒时，顶端扫过半径等于高度 $H = 0.36\ \mathrm{m}$ 的圆弧。只有满足间距 $d < H$ 才能碰到下一块；取 $d = 0.2\ \mathrm{m}$ 时，撞击点落在下一块 $0.30\ \mathrm{m}$ 高的中上部，既稳健又省力：
 
-<figure class="orca-fig">
+<div class="orca-fig">
   <img src="../_static/media/fig-domino-geom.jpg" alt="骨牌间距几何条件 d 小于 H 真比例示意图">
-  <figcaption>图 4：骨牌链传递的几何条件 d &lt; H（d = 0.2 m，撞击点高 0.30 m）</figcaption>
-</figure>
+</div>
 
 ### 一键载入完整布局并运行
 
@@ -194,10 +187,9 @@ ORCA Lab 默认 $\Delta t = 0.001\ \mathrm{s}$（每秒算 1000 步），每 20 
 
 在右侧属性栏将过滤框切为 **递归显示**，选中物体下方的 **碰撞体（Collider）**，即可修改密度（`density`）、质量（`mass`）、碰撞开关（`contype`）与摩擦系数（`Friction` 第一项）：
 
-<figure class="orca-fig">
+<div class="orca-fig">
   <img src="../_static/media/fig-physics-props.jpg" alt="ORCA Lab 属性栏递归显示定位碰撞体与物理参数">
-  <figcaption>图 5：打开「递归显示」定位碰撞体，直接修改密度、碰撞开关与摩擦系数</figcaption>
-</figure>
+</div>
 
 ### 实验一：小球太轻为何推不动重骨牌
 
@@ -212,14 +204,12 @@ ORCA Lab 默认 $\Delta t = 0.001\ \mathrm{s}$（每秒算 1000 步），每 20 
     <video controls muted loop playsinline preload="metadata">
       <source src="../_static/media/mass-heavy-ball.mp4" type="video/mp4">
     </video>
-    <div class="orca-compare-foot">动能远超翻倒门槛，完整触发 12 块重骨牌链式倒塌。</div>
   </div>
   <div class="orca-compare-item">
     <div class="orca-compare-head">0.028 kg 轻球（0.077 J &lt; 0.16 J）｜撞上弹回</div>
     <video controls muted loop playsinline preload="metadata">
       <source src="../_static/media/mass-light-ball.mp4" type="video/mp4">
     </video>
-    <div class="orca-compare-foot">动能不足以把骨牌重心抬过底棱，轻球弹回、骨牌不动。</div>
   </div>
 </div>
 
@@ -239,14 +229,12 @@ $\mu = 0.5$ 时底部抓地顺次翻倒；同时调低至 $\mu = 0.05$（也可�
     <video controls muted loop playsinline preload="metadata">
       <source src="../_static/media/fric-05.mp4" type="video/mp4">
     </video>
-    <div class="orca-compare-foot">静摩擦力提供支点，驱动骨牌绕底棱依次翻转。</div>
   </div>
   <div class="orca-compare-item">
     <div class="orca-compare-head">摩擦系数 μ = 0.05（&lt; 0.2）｜整排打滑漂移</div>
     <video controls muted loop playsinline preload="metadata">
       <source src="../_static/media/fric-005.mp4" type="video/mp4">
     </video>
-    <div class="orca-compare-foot">地板与骨牌摩擦同降至 0.05，整排像在冰面上一样滑走。</div>
   </div>
 </div>
 
@@ -266,7 +254,6 @@ $\mu = 0.5$ 时底部抓地顺次翻倒；同时调低至 $\mu = 0.05$（也可�
   <video controls muted loop playsinline preload="metadata">
     <source src="../_static/media/turn.mp4" type="video/mp4">
   </video>
-  <div class="orca-caption">参考效果：16 块骨牌 90° 转弯一次全倒</div>
 </div>
 
 ## 常见问题

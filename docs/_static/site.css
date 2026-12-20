@@ -186,13 +186,6 @@ html[data-theme="dark"] .bd-article {
     aspect-ratio: 16 / 9;
     object-fit: cover;
 }
-.orca-caption {
-    padding: 0.5rem 0.85rem;
-    font-size: 0.84rem;
-    color: var(--orca-muted);
-    background: var(--orca-surface);
-    border-top: 1px solid var(--orca-line);
-}
 
 .orca-compare {
     display: grid;
@@ -220,13 +213,8 @@ html[data-theme="dark"] .bd-article {
     object-fit: cover;
     background: #101820;
 }
-.orca-compare-foot {
-    padding: 0.5rem 0.85rem;
-    font-size: 0.84rem;
-    color: var(--orca-muted);
-}
 
-/* 教学插图 */
+/* 教学插图与并排实景图 */
 .orca-fig {
     margin: 1.1rem 0 1.4rem;
     border: 1px solid var(--orca-line);
@@ -239,12 +227,19 @@ html[data-theme="dark"] .bd-article {
     width: 100%;
     height: auto;
 }
-.orca-fig figcaption {
-    padding: 0.5rem 0.85rem;
-    font-size: 0.84rem;
-    color: var(--orca-muted);
-    background: var(--orca-surface);
-    border-top: 1px solid var(--orca-line);
+.orca-shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.1rem 0 1.4rem;
+}
+.orca-shots img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--orca-line);
+    border-radius: 0.8rem;
 }
 
 /* 轻量提示条 */
@@ -294,7 +289,7 @@ html[data-theme="dark"] .bd-article {
 }
 
 @media (max-width: 860px) {
-    .orca-hero, .orca-grid-2, .orca-grid-3, .orca-compare {
+    .orca-hero, .orca-grid-2, .orca-grid-3, .orca-compare, .orca-shots {
         grid-template-columns: minmax(0, 1fr);
     }
 }

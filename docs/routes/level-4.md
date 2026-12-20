@@ -2,15 +2,9 @@
 
 三节彼此独立的前沿专题，覆盖 **MCP 智能体自动造景**、**配置驱动自动化评测** 与 **多物理场及自定义实时求解器**，可按研究或工程需要任意单选。
 
-<div class="orca-grid-2">
-  <figure class="orca-fig" style="margin:0;">
-    <img src="../_static/media/l4_scene_tabletop.jpg" alt="AI 智能体生成多物体交互工作台场景">
-    <figcaption>内置 MCP 智能体自动生成并纠偏多物体交互工作台</figcaption>
-  </figure>
-  <figure class="orca-fig" style="margin:0;">
-    <img src="../_static/media/l4_multiphys_fluid.jpg" alt="颗粒流体与刚体耦合多物理场实时仿真">
-    <figcaption>颗粒、流体与软体耦合多物理场实时求解</figcaption>
-  </figure>
+<div class="orca-shots">
+  <img src="../_static/media/l4_scene_tabletop.jpg" alt="AI 智能体生成多物体交互工作台场景">
+  <img src="../_static/media/l4_multiphys_fluid.jpg" alt="颗粒流体与刚体耦合多物理场实时仿真">
 </div>
 
 ## 三节独立专题

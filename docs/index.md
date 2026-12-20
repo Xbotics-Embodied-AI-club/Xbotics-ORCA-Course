@@ -15,7 +15,6 @@
     <video controls muted loop playsinline preload="metadata" poster="_static/media/hero-poster.jpg">
       <source src="_static/media/hero-showcase.mp4" type="video/mp4">
     </video>
-    <div class="orca-caption">32 秒演示：MicroDuck 群控、仓库协同、灵巧手分拣、双臂操作与多物理场</div>
   </div>
 </div>
 

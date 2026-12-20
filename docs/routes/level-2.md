@@ -2,15 +2,9 @@
 
 围绕 14 自由度双足机器人 **MicroDuck**，用三节课走通「关节 PD 控制 → 地形与多传感器感知 → 并行强化学习训练与高保真回放」全流程。
 
-<div class="orca-grid-2">
-  <figure class="orca-fig" style="margin:0;">
-    <img src="../_static/media/l2_microduck_swarm.jpg" alt="ORCA Lab 中 16 只彩色 MicroDuck 纯仿真运动控制">
-    <figcaption>ORCA Lab 纯仿真下的 MicroDuck 多机运动控制</figcaption>
-  </figure>
-  <figure class="orca-fig" style="margin:0;">
-    <img src="../_static/media/l2_microduck_parallel.jpg" alt="MicroDuck 多环境并行强化学习训练">
-    <figcaption>多环境并行强化学习训练与复杂地形行走</figcaption>
-  </figure>
+<div class="orca-shots">
+  <img src="../_static/media/l2_microduck_swarm.jpg" alt="ORCA Lab 中 16 只彩色 MicroDuck 纯仿真运动控制">
+  <img src="../_static/media/l2_microduck_parallel.jpg" alt="MicroDuck 多环境并行强化学习训练">
 </div>
 
 ## 本级三课内容
