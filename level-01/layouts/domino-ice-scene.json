@@ -1,0 +1,336 @@
+{
+    "version": "4.0",
+    "level": {
+        "name": "orcalab_day",
+        "path": "orcalab_day",
+        "package_reference": {
+            "name": "OrcaLab Engine",
+            "tech_name": "__engine__",
+            "author": "",
+            "project_name": ""
+        }
+    },
+    "viewport_camera_transform": {
+        "position": [
+            0.47138655185699463,
+            -2.6616311073303223,
+            1.5353140830993652
+        ],
+        "rotation": [
+            0.9876854662721646,
+            -0.15645233181609491,
+            4.587573606937866e-05,
+            -0.00029236870605871143
+        ]
+    },
+    "actors": [
+        {
+            "name": "ball",
+            "path": "/ball",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    -1.35,
+                    0.0,
+                    0.43
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": 1.0
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/sphere_usda"
+        },
+        {
+            "name": "domino_01",
+            "path": "/domino_01",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    0.66,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_02",
+            "path": "/domino_02",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    0.8600000000000001,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_03",
+            "path": "/domino_03",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    1.06,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_04",
+            "path": "/domino_04",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    1.2600000000000002,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_05",
+            "path": "/domino_05",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    1.46,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_06",
+            "path": "/domino_06",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    1.6600000000000001,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_07",
+            "path": "/domino_07",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    1.8600000000000003,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_08",
+            "path": "/domino_08",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    2.06,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_09",
+            "path": "/domino_09",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    2.2600000000000002,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_10",
+            "path": "/domino_10",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    2.46,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_11",
+            "path": "/domino_11",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    2.66,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "domino_12",
+            "path": "/domino_12",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    2.8600000000000003,
+                    0.0,
+                    0.192
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865475,
+                    0.0
+                ],
+                "scale": 0.3
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "slope",
+            "path": "/slope",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    1.16,
+                    -0.9,
+                    0.0
+                ],
+                "rotation": [
+                    6.123233995736766e-17,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "scale": 0.03
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/terrain_slope_10_usda"
+        },
+        {
+            "name": "ice",
+            "path": "/ice",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    1.9,
+                    0.0,
+                    0.01
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": 0.6
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/floor_usda"
+        }
+    ],
+    "package_references": [
+        {
+            "name": "新手实例库配套资产",
+            "tech_name": "orcaplaygroundassets",
+            "author": "Orca",
+            "project_name": "default_project"
+        }
+    ]
+}

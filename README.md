@@ -1,0 +1,28 @@
+# ORCA 物理 AI 仿真课程（Xbotics × 松应科技）
+
+面向学生与具身智能开发者的**「三级九课 + 特色课」**纯仿真系统教程，基于 **ORCA Lab 26.11.1** 与免费云端资产库构建，支持 Ubuntu / Windows 双系统，零硬件门槛走通从物理仿真基础到强化学习、模仿学习闭环与多物理场求解的完整链路。
+
+- **在线结构化教程**：https://xbotics-embodied-ai-club.github.io/Xbotics-ORCA-Course/
+- **锁定软件版本**：ORCA Lab 26.11.1（官方下载：<https://www.orca3d.cn/download.html>）
+- **云端资产库**：<https://simassets.orca3d.cn/>
+
+## 课程体系
+
+| 级别 | 主题 | 课次 | 阶段独立产出 |
+| --- | --- | --- | --- |
+| **第一级 · 入门** | 物理仿真基础 | 入门 01–03 | 可玩可控的滚球撞骨牌闯关赛道（零代码 → 键盘绕障 → 自导三维道具） |
+| **第二级 · 中级** | 机器人控制与学习 | 中级 01–03 | MicroDuck 双足机器人复杂地形强化学习行走策略（配合 MiniDuck 网页仿真台） |
+| **第三级 · 高级** | 具身智能应用开发 | 高级 01–03 | 双臂药品分拣数据集、纯实时闭环 ACT 策略与 20 回合评测提分报告 |
+| **特色课 · 前沿** | 智能场景与多物理场 | 特色 01–03 | MCP 智能体自然语言造景、自动化评测框架与柔体/流体/自研求解器 |
+
+## 仓库目录
+
+- `docs/`：Sphinx 结构化课程文档源码（MyST Markdown + `sphinx-book-theme`），推送至 `main` 后由 GitHub Actions 自动构建并发布至 GitHub Pages。
+- `level-01/layouts/`：入门 01 实测通过的场景布局文件（`domino-scene.json` 12 块直排、`domino-ice-scene.json` 低摩擦对照、`domino-turn-scene.json` 16 块 90° 转弯挑战）。
+
+## 本地构建文档
+
+```bash
+uv run --no-project --python 3.12 --with-requirements docs/requirements.txt \
+  sphinx-build -E -a -b html docs docs/_build/html
+```
