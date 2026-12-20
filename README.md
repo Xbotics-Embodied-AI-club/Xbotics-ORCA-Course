@@ -1,6 +1,6 @@
 # ORCA 物理 AI 仿真课程（Xbotics × 松应科技）
 
-面向学生与具身智能开发者的**「三级九课 + 特色课」**纯仿真系统教程，基于 **ORCA Lab 26.11.1** 与免费云端资产库构建，支持 Ubuntu / Windows 双系统，零硬件门槛走通从物理仿真基础到强化学习、模仿学习闭环与多物理场求解的完整链路。
+面向学生与具身智能开发者的 12 节纯仿真系统教程，基于 **ORCA Lab 26.11.1** 与免费云端资产库构建，支持 Ubuntu 与 Windows 双系统，零硬件门槛走通从物理仿真基础到强化学习、模仿学习闭环与多物理场求解的完整链路。
 
 - **在线结构化教程**：https://xbotics-embodied-ai-club.github.io/Xbotics-ORCA-Course/
 - **锁定软件版本**：ORCA Lab 26.11.1（官方下载：<https://www.orca3d.cn/download.html>）

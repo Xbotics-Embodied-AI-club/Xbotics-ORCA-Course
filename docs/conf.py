@@ -1,4 +1,4 @@
-"""松应科技 × Xbotics ORCA 物理 AI 仿真课程结构化文档配置。"""
+"""Xbotics × 松应科技 ORCA 物理 AI 仿真课程文档配置。"""
 
 project = "ORCA 物理 AI 仿真课程"
 author = "Xbotics 具身智能社区 × 松应科技"
@@ -36,7 +36,6 @@ html_theme_options = {
     "repository_branch": "main",
     "path_to_docs": "docs",
     "use_repository_button": True,
-    "use_issues_button": True,
     "navbar_persistent": [],
     "show_toc_level": 2,
     "show_navbar_depth": 2,
