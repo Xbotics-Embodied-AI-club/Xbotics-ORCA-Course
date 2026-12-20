@@ -2,7 +2,7 @@
 
 <div class="orca-meta">
   <div><strong>排期与时长</strong>：第 7 周开讲 · 预计 60–90 分钟</div>
-  <div><strong>先决条件</strong>：完成 [中级 02：地形与多传感器](02-terrain-sensors.md)</div>
+  <div><strong>先决条件</strong>：完成 <a href="02-terrain-sensors.html">中级 02：地形与多传感器</a></div>
 </div>
 
 采用「外部并行强化学习训练 + ORCA Lab 高保真闭环回放」的训验分离架构，防课堂卡算力，跑通从奖励函数设计到复杂地形稳定行走的完整链路。

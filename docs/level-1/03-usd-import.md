@@ -2,7 +2,7 @@
 
 <div class="orca-meta">
   <div><strong>排期与时长</strong>：第 4 周开讲 · 预计 60 分钟</div>
-  <div><strong>先决条件</strong>：完成 [入门 02：仿真程序与脚本控制](02-script-control.md)</div>
+  <div><strong>先决条件</strong>：完成 <a href="02-script-control.html">入门 02：仿真程序与脚本控制</a></div>
 </div>
 
 学会将外部三维模型（USD）正确导入 ORCA Lab，解决常见的尺寸错乱、掉穿地面与碰撞体缺失问题，融入骨牌赛道形成入门级完整作品。

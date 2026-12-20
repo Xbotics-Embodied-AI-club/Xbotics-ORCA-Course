@@ -1,8 +1,8 @@
 # 入门 01：物理仿真基础操作
 
 <div class="orca-meta">
-  <div><strong>课程定位</strong>：面向 C 端开发者的首节公开直播课（60 分钟 · 零代码入门）</div>
-  <div><strong>节奏配比</strong>：前半程 <strong>32 分钟（53%）</strong> 趋势与课程吸引力 + 后半程 <strong>28 分钟</strong> 零代码动手</div>
+  <div><strong>课程定位</strong>：面向开发者的首节公开入门课（60 分钟 · 零代码上手）</div>
+  <div><strong>节奏配比</strong>：前半程 <strong>32 分钟</strong> 行业趋势与全课作品全景 + 后半程 <strong>28 分钟</strong> 零代码物理实操</div>
   <div><strong>前置条件</strong>：装好 ORCA Lab 26.11.1 并登录账号（见 <a href="../overview/setup.html">环境准备</a>），无需编程与力学基础</div>
   <div><strong>本课产出</strong>：亲手搭出滚球撞 12 块骨牌赛道、完成 3 组物理对照、挑战 16 块 90° 转弯赛道</div>
 </div>
@@ -22,7 +22,7 @@
   <video controls muted loop playsinline preload="metadata" poster="../_static/media/hero-poster.jpg">
     <source src="../_static/media/hero-showcase.mp4" type="video/mp4">
   </video>
-  <div class="orca-video-caption">ORCA 物理仿真能力集锦（32 秒无水印版）：运动群控 · 灵巧与双臂操作 · 颗粒流体与软体多物理场</div>
+  <div class="orca-video-caption">ORCA 物理仿真能力集锦（32 秒）：运动群控 · 灵巧与双臂操作 · 颗粒流体与软体多物理场</div>
 </div>
 
 这 32 秒背后其实是具身智能仿真里最核心的三类能力——**一台装了免费 ORCA Lab 的电脑就能全部跑起来**：

@@ -2,7 +2,7 @@
 
 <div class="orca-meta">
   <div><strong>排期与时长</strong>：第 10 周开讲 · 预计 60–90 分钟</div>
-  <div><strong>先决条件</strong>：完成 [高级 02：ACT 闭环与 VLA 选修](02-act-closed-loop.md)</div>
+  <div><strong>先决条件</strong>：完成 <a href="02-act-closed-loop.html">高级 02：ACT 闭环与 VLA 选修</a></div>
 </div>
 
 摆脱「跑一次成功就算行」的演示思维，建立固定 20 组随机种子的量化批量评测与四象限失败归因体系，用真实数据证明策略提分。

@@ -129,7 +129,7 @@ overview/setup
 :hidden:
 :caption: 第一级 · 入门：物理仿真基础
 
-level-1/index
+本级概览 <level-1/index>
 level-1/01-physics-basics
 level-1/02-script-control
 level-1/03-usd-import
@@ -139,7 +139,7 @@ level-1/03-usd-import
 :hidden:
 :caption: 第二级 · 中级：机器人控制与学习
 
-level-2/index
+本级概览 <level-2/index>
 level-2/01-motion-control
 level-2/02-terrain-sensors
 level-2/03-rl-training
@@ -149,7 +149,7 @@ level-2/03-rl-training
 :hidden:
 :caption: 第三级 · 高级：具身智能应用开发
 
-level-3/index
+本级概览 <level-3/index>
 level-3/01-data-collection
 level-3/02-act-closed-loop
 level-3/03-batch-eval
@@ -159,7 +159,7 @@ level-3/03-batch-eval
 :hidden:
 :caption: 特色课 · 前沿拓展
 
-level-4/index
+本级概览 <level-4/index>
 level-4/01-agent-scene
 level-4/02-auto-eval
 level-4/03-multiphysics-solver

@@ -2,7 +2,7 @@
 
 <div class="orca-meta">
   <div><strong>排期与时长</strong>：第 9 周开讲 · 预计 60–90 分钟</div>
-  <div><strong>先决条件</strong>：完成 [高级 01：操作基础与批量数采](01-data-collection.md)</div>
+  <div><strong>先决条件</strong>：完成 <a href="01-data-collection.html">高级 01：操作基础与批量数采</a></div>
 </div>
 
 必修主线聚焦双臂 ACT 模仿学习训练与纯实时观测闭环部署，彻底杜绝依赖参考轨迹的伪闭环；课后提供 VLA 与视觉语言导航进阶参考包。

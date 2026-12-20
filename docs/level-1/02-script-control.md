@@ -2,7 +2,7 @@
 
 <div class="orca-meta">
   <div><strong>排期与时长</strong>：第 3 周开讲 · 预计 60 分钟</div>
-  <div><strong>先决条件</strong>：完成 [入门 01：物理仿真基础操作](01-physics-basics.md)，具备基础 Python 语法</div>
+  <div><strong>先决条件</strong>：完成 <a href="01-physics-basics.html">入门 01：物理仿真基础操作</a>，具备基础 Python 语法</div>
 </div>
 
 承接入门 01 的骨牌赛道，从零代码图形界面切入 Python 脚本接管仿真主循环，掌握步长稳定性与实时键盘控球绕障。
