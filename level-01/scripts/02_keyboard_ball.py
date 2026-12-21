@@ -8,9 +8,9 @@
      对比忘记清零外力导致的失控飞出：
        uv run python level-01/scripts/02_keyboard_ball.py --no-clear-force
 
-按键说明：
-  W / S（或 ↑ / ↓）：沿 ±y 方向绕开障碍物
-  D / A（或 → / ←）：沿 ±x 方向推向或远离骨牌链
+按键说明（采用方向键，避免与 ORCA Lab 的「鼠标右键 + W/A/S/D」视角移动冲突）：
+  ↑ / ↓：沿 ±y 方向绕开障碍物
+  → / ←：沿 ±x 方向推向或远离骨牌链
   R：清空外力并一键无损复位全场景
   Esc：结束脚本
 """
@@ -38,13 +38,9 @@ def find_ball_body(env: OrcaGymEulerEnv) -> str:
 
 
 def compute_force(keys: dict[str, int], magnitude: float) -> np.ndarray:
-    """将键盘方向状态映射为世界坐标系下的水平外力向量 (Fx, Fy, 0)。"""
-    fx = float(keys.get("D", 0) or keys.get("Right", 0)) - float(
-        keys.get("A", 0) or keys.get("Left", 0)
-    )
-    fy = float(keys.get("W", 0) or keys.get("Up", 0)) - float(
-        keys.get("S", 0) or keys.get("Down", 0)
-    )
+    """将方向键状态映射为世界坐标系下的水平外力向量 (Fx, Fy, 0)。"""
+    fx = float(keys.get("Right", 0)) - float(keys.get("Left", 0))
+    fy = float(keys.get("Up", 0)) - float(keys.get("Down", 0))
     vec = np.array([fx, fy, 0.0], dtype=np.float64)
     norm = float(np.linalg.norm(vec))
     if norm > 0.0:
@@ -89,7 +85,7 @@ def main() -> None:
         mode_label = "未清零外力（失控对照）" if args.no_clear_force else "正常清零外力"
         print(
             f"已连接 {ball_body} | 模式：{mode_label} | 推力 {args.force:.1f} N\n"
-            "请单击 ORCA Lab 视口：W/A/S/D 控球绕障，R 一键复位，Esc 退出。"
+            "请单击 ORCA Lab 视口：方向键 ↑/↓/←/→ 控球绕障，R 一键复位，Esc 退出。"
         )
 
         reset_latch = False

@@ -1,6 +1,6 @@
 # 入门 02：仿真程序与脚本控制
 
-撤掉斜坡、摆上红色障碍物，用 30 行 Python 接管 ORCA Lab 物理时钟，按 `W/A/S/D` 控球走 S 形绕障推倒 12 块骨牌，再按 `R` 一键无损复位。中级双足控制与高级策略推理都跑在同一套主循环之上。
+撤掉斜坡、摆上红色障碍物，用 30 行 Python 接管 ORCA Lab 物理时钟，按方向键 `↑ / ↓ / ← / →` 控球走 S 形绕障推倒 12 块骨牌，再按 `R` 一键无损复位。中级双足控制与高级策略推理都跑在同一套主循环之上。
 
 <div class="orca-video">
   <video controls muted loop playsinline preload="metadata" poster="../_static/media/l2-hero-keyboard.jpg">
@@ -30,7 +30,7 @@
 <div class="orca-spec-strip">
   <div class="orca-spec-item"><strong>平地障碍赛道</strong><code>domino-obstacle-scene.json</code>，红色障碍块 \(0.48\ \mathrm{m}\)</div>
   <div class="orca-spec-item"><strong>实时控制节拍</strong>步长 \(\Delta t = 0.002\ \mathrm{s}\)，每 10 步采样一次（\(50\ \mathrm{Hz}\)）</div>
-  <div class="orca-spec-item"><strong>交互控制</strong><code>W/A/S/D</code> 水平施力绕障，<code>R</code> 清零外力一键复位</div>
+  <div class="orca-spec-item"><strong>交互控制</strong>方向键 <code>↑/↓/←/→</code> 水平施力绕障，<code>R</code> 清零外力一键复位</div>
 </div>
 
 ## 1. 切入手动启动模式与脚本主循环
@@ -162,12 +162,12 @@ uv run python level-01/scripts/01_minimal_loop.py --time-step 0.06
 
 | 按键 | 物理动作 | 方向映射 |
 | --- | --- | --- |
-| `W` / `S`（或 `↑` / `↓`） | 沿前后方向绕开红色障碍块 | $\pm y$ 水平推力 |
-| `D` / `A`（或 `→` / `←`） | 推向骨牌链或反向制动 | $\pm x$ 水平推力 |
+| `↑` / `↓` | 沿前后方向绕开红色障碍块 | $\pm y$ 水平推力 |
+| `→` / `←` | 推向骨牌链或反向制动 | $\pm x$ 水平推力 |
 | `R` | 清空外力并瞬时复位全场景 | `clear_all_forces()` + `reset_simulation()` |
 | `Esc` | 清空外力并退出脚本 | 释放连接，不关闭 ORCA Lab |
 
-脚本通过 `KeyboardInput(KeyboardInputSourceType.ORCASTUDIO, addr)` 直接读取 ORCA Lab 视口按键，无需另开图形窗口。同时按下两个方向键时先做单位化 $\mathbf{F} = F_0 \frac{\mathbf{d}}{\|\mathbf{d}\|}$，避免斜向合力增大 $\sqrt{2}$ 倍。对半径 $r = 0.15\ \mathrm{m}$、质量 $m = 1.41\ \mathrm{kg}$ 的实心滚球，施加 $F = 6.0\ \mathrm{N}$ 水平推力时，无滑滚动的水平加速度为：
+ORCA Lab 将 **`鼠标右键 + W/A/S/D`** 绑定为三维视角漫游，因此控制脚本统一采用方向键 **`↑ / ↓ / ← / →`**，运行中随时按右键调视角也不会误推小球（与后续中级双足遥操按键保持一致）。脚本通过 `KeyboardInput(KeyboardInputSourceType.ORCASTUDIO, addr)` 直接读取视口按键，无需另开图形窗口。同时按下两个方向键时先做单位化 $\mathbf{F} = F_0 \frac{\mathbf{d}}{\|\mathbf{d}\|}$，避免斜向合力增大 $\sqrt{2}$ 倍。对半径 $r = 0.15\ \mathrm{m}$、质量 $m = 1.41\ \mathrm{kg}$ 的实心滚球，施加 $F = 6.0\ \mathrm{N}$ 水平推力时，无滑滚动的水平加速度为：
 
 $$
 a = \frac{5}{7}\,\frac{F}{m} = \frac{5}{7} \times \frac{6.0}{1.41} \approx 3.0\ \mathrm{m/s^2}
@@ -199,7 +199,7 @@ env.render()
 ### 3.2 启动联调与控球操作
 
 1. 在 ORCA Lab 停止上一步的仿真，打开平地障碍赛道 `level-01/layouts/domino-obstacle-scene.json`，同样按第 1.1 节选择 **`无仿真程序（手动启动）`** 启动。
-2. 在仓库根目录运行控球脚本，然后**左键单击一次 ORCA Lab 三维视口获取焦点**，即可用 `W/A/S/D` 绕障撞倒 12 块骨牌，按 `R` 复位重来：
+2. 在仓库根目录运行控球脚本，然后**左键单击一次 ORCA Lab 三维视口获取焦点**，即可用方向键 `↑ / ↓ / ← / →` 绕障撞倒 12 块骨牌，按 `R` 复位重来：
 
 ```bash
 uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
@@ -242,7 +242,7 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 
 底层物理引擎会把 `apply_body_force` 写进持久外力缓存（`xfrc_applied`）。松开按键后如果不主动调用 `clear_body_force`，上次写进去的推力会在后面每一步 $\Delta t$ 里继续推着球跑。
 
-下面两组实录使用相同的按键序列（轻点 `W` $0.36\ \mathrm{s}$ 再点 `S` $0.36\ \mathrm{s}$ 后松开所有按键）：
+下面两组实录使用相同的按键序列（轻点 `↑` $0.36\ \mathrm{s}$ 再点 `↓` $0.36\ \mathrm{s}$ 后松开所有按键）：
 
 ```bash
 # 正常清零外力：松手后小球停住
@@ -279,9 +279,9 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0 --no-clear-force
 - **处理**：点击右上角「停止」，重新点击「运行」并按第 1.1 节选中 **`无仿真程序（手动启动）`**，待左下角显示 `运行时模式 (RunTime)` 后再运行脚本。
 :::
 
-:::{dropdown} 终端已连上，但按 W / A / S / D 小球不动
+:::{dropdown} 终端已连上，但按方向键小球不动
 - **原因**：键盘焦点停留在终端窗口，ORCA Lab 视口未收到按键事件。
-- **处理**：左键单击一次 ORCA Lab 三维视口空白处（不要按住右键，右键加 `W/A/S/D` 用于移动摄像机），再按方向键控球。
+- **处理**：左键单击一次 ORCA Lab 三维视口空白处，再按 `↑ / ↓ / ← / →` 控球（按住右键加 `W/A/S/D` 用于移动摄像机，不影响小球）。
 :::
 
 :::{dropdown} 按 R 复位后小球立刻自己滑走

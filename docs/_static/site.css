@@ -643,7 +643,8 @@ html[data-theme="dark"] .orca-step-btn.is-active {
 .orca-fig {
     margin: 1.1rem 0 1.4rem;
 }
-.orca-fig img {
+.orca-fig img,
+.orca-fig svg {
     display: block;
     width: 100%;
     height: auto;
@@ -745,5 +746,23 @@ html[data-theme="dark"] .orca-step-btn.is-active {
     .orca-stage-list li { white-space: normal; }
     .orca-frames, .orca-flow {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bd-article table.table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .bd-article .highlight,
+    .bd-article div[class^="highlight-"],
+    .bd-article pre,
+    .bd-article .sd-tab-content,
+    .bd-article .math,
+    .bd-article mjx-container[display="true"] {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    .bd-main,
+    .bd-article-container {
+        overflow-x: clip;
     }
 }
