@@ -10,11 +10,11 @@
 
 <div class="orca-goal-strip">
   <div class="orca-spec-item">
-    <strong>学习目标</strong>
+    <strong>学习目标 · 这节课你能带走</strong>
     <ul>
-      <li>用 Python 连接 <code>localhost:50051</code> 接管主循环</li>
-      <li>验证步长 \(\Delta t\) 与控制频率对接触精度的影响</li>
-      <li>实现视口键盘读入、外力清零与一键复位</li>
+      <li>可运行的最小主循环与键盘控球脚本（<code>01/02_*.py</code>）</li>
+      <li>平地红色障碍赛道布局（<code>domino-obstacle-scene.json</code>）</li>
+      <li>用 Python 接管步长、实时施力清零与一键复位的本领</li>
     </ul>
   </div>
   <div class="orca-spec-item">
@@ -60,7 +60,7 @@ from orca_gym.environment.euler.orca_gym_euler_env import OrcaGymEulerEnv
 # 连接正在等待的 ORCA Lab 视口，配置物理步长与每帧子步数
 env = OrcaGymEulerEnv(
     frame_skip=10,                  # 每次推进 10 个物理步
-    orcagym_addr="localhost:50051", # ORCA Lab 本地 gRPC 地址
+    orcagym_addr="localhost:50051", # ORCA Lab 本地通信端口
     agent_names=["MinimalLoop"],
     time_step=0.002,                # 物理步长 Δt = 2 ms（500 Hz）
     render_mode="human",
@@ -179,7 +179,7 @@ env.render()
 
 ### 4.1 外力清零对照：忘记清零为何失控
 
-在底层求解器中，`apply_body_force` 写入的是持久外力缓冲区 `xfrc_applied`。若松开按键后未调用 `clear_body_force`，上一拍写入的外力会在后续每个 $\Delta t$ 内持续施加。
+底层物理引擎会把 `apply_body_force` 写进持久外力缓存（`xfrc_applied`）。松开按键后如果不主动调用 `clear_body_force`，上次写进去的推力会在后面每一步 $\Delta t$ 里继续推着球跑。
 
 下面两组实录使用相同的按键序列（轻点 `W` $0.36\ \mathrm{s}$ 再点 `S` $0.36\ \mathrm{s}$ 后松开所有按键）：
 

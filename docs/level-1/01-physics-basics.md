@@ -1,29 +1,29 @@
 # 入门 01：物理仿真基础操作
 
-一台装了免费 ORCA Lab 的独显电脑，就能直接跑双足群控、双臂分拣和流体耦合。这节课先带你弄清物理 AI 为何向仿真集中、12 节课分别能做出什么作品，再零代码搭出第一条滚球骨牌赛道。
+**零基础、不买真机、不用写一行代码**：只要有一台带 NVIDIA 独显的普通电脑，就能在免费物理仿真器 ORCA Lab 里跑出机器人世界。这节课先用直观的画面和实数讲清物理仿真为什么越来越重要、学完今天和整套 12 课分别能带走哪些实实在在的作品，再带你亲手搭出第一条滚球撞骨牌赛道。
 
 <div class="orca-goal-strip">
   <div class="orca-spec-item">
-    <strong>学习目标</strong>
+    <strong>学习目标 · 这节课你能带走</strong>
     <ul>
-      <li>理解物理步长 \(\Delta t\)、刚体接触与碰撞体分离机制</li>
-      <li>完成免费资产包订阅同步、零代码搭建 12 块骨牌赛道</li>
-      <li>通过质量与摩擦对照实验验证物理参数对结果的影响</li>
+      <li>在自己电脑上跑通免费仿真器与 39 个云端 3D 资产</li>
+      <li>12 块直排与 16 块转弯骨牌赛道（<code>.json</code> + 录屏）</li>
+      <li>看懂步长、碰撞外壳、重量与摩擦 4 个底层物理开关</li>
     </ul>
   </div>
   <div class="orca-spec-item">
-    <strong>先决条件（Ubuntu / Windows 通用）</strong>
+    <strong>零基础先决条件（Ubuntu / Windows 通用）</strong>
     <ul>
-      <li>零仿真基础可学（已有仿真经验可跳至入门 02 或中级）</li>
-      <li>已按 <a href="../setup.html">环境安装</a> 用 <code>uv sync</code> 装好 ORCA Lab 26.11.1</li>
-      <li>已注册 <a href="https://simassets.orca3d.cn/">simassets.orca3d.cn</a> 免费账号（承接中级双足）</li>
+      <li>无需机器人与编程基础（有经验可直跳入门 02）</li>
+      <li>已按 <a href="../setup.html">环境安装</a> 一行 <code>uv sync</code> 装好 ORCA Lab 26.11.1</li>
+      <li>已注册 <a href="https://simassets.orca3d.cn/">simassets.orca3d.cn</a> 免费开发者账号</li>
     </ul>
   </div>
 </div>
 
-## 1. 一台电脑里正在发生什么
+## 1. 一台普通电脑里，现在能跑出什么
 
-下面这段 32 秒实录全部运行在 ORCA 物理仿真引擎中，覆盖双足群控、双臂操作与多物理场交互。
+下面这段 32 秒画面全部在一台独显电脑的 ORCA 物理仿真器里实时算出来，没有任何预录动画：
 
 <div class="orca-video">
   <video controls muted loop playsinline preload="metadata" poster="../_static/media/hero-poster.jpg">
@@ -31,7 +31,7 @@
   </video>
 </div>
 
-一台配备 RTX 4060 以上显卡的普通电脑，即可运行具身智能最常见的三类物理场景：
+拆开来看，今天一台配备 RTX 4060 以上显卡的电脑，已经能把机器人最核心的三类物理场景全部跑起来：
 
 <div class="orca-grid-3">
   <div class="orca-card">
@@ -39,9 +39,9 @@
       <source src="../_static/media/case-ducks.mp4" type="video/mp4">
     </video>
     <div class="orca-card-body">
-      <span class="orca-kicker">运动控制</span>
-      <span class="orca-card-title">16 只双足小鸭子群体前滚翻</span>
-      <p>16 台双足机器人同屏蹬地翻转与落地缓冲，每一帧接触力都由刚体动力学实时计算。</p>
+      <span class="orca-kicker">双足运动</span>
+      <span class="orca-card-title">16 只双足小鸭子一起前滚翻</span>
+      <p>16 台机器人同时蹬地、翻转、落地缓冲，每次撞地受力都由引擎按牛顿力学实时算出来。</p>
     </div>
   </div>
   <div class="orca-card">
@@ -49,9 +49,9 @@
       <source src="../_static/media/case-manip.mp4" type="video/mp4">
     </video>
     <div class="orca-card-body">
-      <span class="orca-kicker">灵巧操作</span>
+      <span class="orca-kicker">双臂抓放</span>
       <span class="orca-card-title">双臂厨房摆盘与灵巧手分拣</span>
-      <p>引擎精确求解指尖摩擦与夹爪接触，支撑多物体抓取与桌面协同操作。</p>
+      <p>实时算出手指摩擦力和夹爪接触，机器人可以把零散物品抓起来、放稳、排整齐。</p>
     </div>
   </div>
   <div class="orca-card">
@@ -59,41 +59,41 @@
       <source src="../_static/media/case-multiphys.mp4" type="video/mp4">
     </video>
     <div class="orca-card-body">
-      <span class="orca-kicker">多物理场</span>
-      <span class="orca-card-title">刚体、颗粒流体与软体耦合</span>
-      <p>数万颗沙粒、液体和软体与刚体同场耦合，实时计算形变与流动。</p>
+      <span class="orca-kicker">复杂材质</span>
+      <span class="orca-card-title">沙粒、液体、软体与硬物同场交互</span>
+      <p>数万颗沙粒、流动的液体、柔软物体和刚性零件放在同一个场景里互相推挤变形。</p>
     </div>
   </div>
 </div>
 
-## 2. 未来是什么趋势：物理 AI 为何押注仿真
+## 2. 未来是什么趋势：为什么机器人都在仿真里练
 
-大语言模型靠互联网上万亿级现成文本起步，具身智能走进现实世界面对的却是另一件事：互联网上没有物理交互数据。
+ChatGPT 一类大语言模型能快速成熟，是因为互联网上本来就免费存着海量人类文字。机器人走进现实世界面对的却是另一件事：**互联网上没有教机器人「动手做事」的物理数据**。
 
-机器人拿起纸杯该用多大力、踩到湿瓷砖怎样保持平衡，靠爬网页学不会，只能在物理交互里反复试错。只靠真机采集和训练，行业卡在三道硬门槛上：
+拿一只纸杯该用多大劲才不会捏扁、踩在湿瓷砖上怎么迈脚才不会摔倒，靠读网页学不会，只能靠在物理世界里反复试错。如果只靠真机一台一台去采、去摔，会撞上三道硬门槛：
 
 <div class="orca-grid-3">
   <div class="orca-metric-card">
-    <span class="orca-kicker">数据规模</span>
-    <span class="orca-metric-old">真机遥操作：50–100 条轨迹 / 天</span>
-    <span class="orca-metric-new">单卡百倍并行采数</span>
-    <p>一张显卡同时运行上百个平行场景，脚本全天自动合成多视角轨迹，产量提升两个数量级。</p>
+    <span class="orca-kicker">采数据太慢</span>
+    <span class="orca-metric-old">真机手把手示范：一天约 50–100 次</span>
+    <span class="orca-metric-new">单卡仿真并行：速度高两个数量级</span>
+    <p>一张显卡能同时开上百个一模一样的虚拟考场，脚本 24 小时不停录动作，产量翻上百倍。</p>
   </div>
   <div class="orca-metric-card">
-    <span class="orca-kicker">试错成本</span>
-    <span class="orca-metric-old">真机摔倒：舵机损坏、停机维修数天</span>
-    <span class="orca-metric-new">零损耗一键复位</span>
-    <p>强化学习前期机器人会摔倒上万次，仿真把真机一年的试错压缩到一小时内零成本跑完。</p>
+    <span class="orca-kicker">真机摔不起</span>
+    <span class="orca-metric-old">真机摔一次：坏电机、停机修几天</span>
+    <span class="orca-metric-new">仿真零损耗：按一下立刻重来</span>
+    <p>机器人学走路前期会摔上万次，仿真把真机一年摔不完的跟头压缩到一小时里零成本练完。</p>
   </div>
   <div class="orca-metric-card">
-    <span class="orca-kicker">评测复现</span>
-    <span class="orca-metric-old">真机测试：换光换地波动大、难复现</span>
-    <span class="orca-metric-new">域随机化 + 20 种子评测</span>
-    <p>随机化质量、摩擦与光照条件，再用 20 组固定随机种子直接衡量每次策略改动是否提分。</p>
+    <span class="orca-kicker">测试难对比</span>
+    <span class="orca-metric-old">真机换灯光换地板，结果忽高忽低</span>
+    <span class="orca-metric-new">随机化训练 + 20 组固定考题打分</span>
+    <p>训练时自动随机换光照、重量和地面滑度，评测时用 20 组相同考题客观对比算法有没有变强。</p>
   </div>
 </div>
 
-2025–2026 年，头部机器人实验室和具身赛事（双足运控、双臂分拣、电力巡检）都集中到了同一条研发路线：**Real2Sim2Real**。
+2025–2026 年，全球机器人实验室和主流具身赛事（双足行走、双臂分拣、电力巡检）都把研发主线集中到了同一条路：**Real2Sim2Real**（把真实场景搬进仿真里大规模练好，再把本领带回真机）。
 
 <div class="orca-stage" style="border-bottom:none; padding-top:0.5rem;">
   <div class="orca-stage-media">
@@ -103,87 +103,129 @@
   </div>
   <div class="orca-stage-body">
     <span class="orca-kicker">Real2Sim2Real 研发主线</span>
-    <h3>仿真成为具身智能训练与验证主战场</h3>
+    <h3>先把真实世界搬进电脑练熟，再回现实</h3>
     <ul class="orca-stage-list">
-      <li><strong>1. Real → Sim</strong>：按真实尺寸与物理参数建立场景和机器人</li>
-      <li><strong>2. Sim 规模训练</strong>：并行 RL、脚本批量采数与固定种子评测</li>
-      <li><strong>3. Sim → Real</strong>：在域随机化中跑稳后再迁移部署</li>
+      <li><strong>1. Real → Sim</strong>：按真实尺寸、重量和摩擦建出虚拟场景与机器人</li>
+      <li><strong>2. Sim 规模训练</strong>：成百上千场景并行试错、自动采数据、固定考题评测</li>
+      <li><strong>3. Sim → Real</strong>：在各种随机扰动下练稳后，再把策略部署到实体机器</li>
     </ul>
   </div>
 </div>
 
-## 3. 学这个有什么用：12 课总体路线与作品
+## 3. 学完能带走什么：今天 + 整套 12 课的具体收获
 
-掌握物理仿真可以直接落地到求职、科研和竞赛三个方向：
+很多同学最关心两件事：**今天花一小时能做出什么？整套 12 课学完手里能留下哪些具体作品？**
+
+### 3.1 今天这 1 节课（60 分钟）立刻带走 3 样东西
 
 <div class="orca-grid-3">
   <div class="orca-card">
     <div class="orca-card-body">
-      <span class="orca-kicker">求职与转行</span>
-      <span class="orca-card-title">对齐具身算法岗高频工程要求</span>
-      <p>覆盖物理建模、RL 训练验证、模仿学习数据管线与 20 种子归因，学完带走 4 套可运行 GitHub 工程。</p>
+      <span class="orca-kicker">带走 ① · 跑通平台</span>
+      <span class="orca-card-title">本地 ORCA Lab + 39 个免费 3D 资产</span>
+      <p>完成账号登录、免费资产包订阅和同步，以后做任何仿真场景都能直接拖资产开干。</p>
     </div>
   </div>
   <div class="orca-card">
     <div class="orca-card-body">
-      <span class="orca-kicker">高校科研与毕设</span>
-      <span class="orca-card-title">零硬件费用搭建实验基线</span>
-      <p>用个人独显电脑与 ORCA Lab 免费资产库，就能直接跑双足运控、双臂操作与对照实验。</p>
+      <span class="orca-kicker">带走 ② · 第一个可运行作品</span>
+      <span class="orca-card-title">12 块直排 + 16 块 90° 转弯骨牌赛道</span>
+      <p>亲手搭出并保存完整的赛道场景文件（<code>.json</code>）与一次全倒演示录屏，随时打开重放。</p>
     </div>
   </div>
   <div class="orca-card">
     <div class="orca-card-body">
-      <span class="orca-kicker">具身仿真竞赛</span>
-      <span class="orca-card-title">复用标准化采数与评测工具链</span>
-      <p>直接套用免 VR 脚本采数、固定种子自动评测模板与 MCP 自动造景，把时间花在策略改进上。</p>
+      <span class="orca-kicker">带走 ③ · 底层物理直觉</span>
+      <span class="orca-card-title">排查仿真穿模、推不动、打滑的方法</span>
+      <p>用 3 组对照实验看清步长、碰撞体、质量和摩擦系数怎样左右结果，遇到仿真异常知道往哪查。</p>
     </div>
   </div>
 </div>
 
-整套 12 节课从零代码建立物理直觉起步，逐步过渡到独立完成机器人控制、模仿学习与评测，再对接科研实验和具身赛事。全课分为四个阶段，每一级产出一件可运行作品（完整视频演示见 [课程总览](../curriculum.md)）：
+### 3.2 整套 12 课学完，具体带走 4 套可运行工程
+
+全套 12 节课按「零代码入门 → 控制双足走路 → 训练双臂抓放 → AI 自动搭景与评测」四级递进，每一级都有明确的文件交付和落地用途（视频预览见 [课程总览](../curriculum.md)）：
 
 <div class="orca-grid-2">
   <div class="orca-card">
     <img src="../_static/media/l1_domino_turn.jpg" alt="入门级 16 块骨牌 90 度转弯赛道">
     <div class="orca-card-body">
-      <span class="orca-kicker">入门 01–03 · 物理仿真基础</span>
-      <span class="orca-card-title">滚球骨牌闯关赛道</span>
-      <p>01 零代码物理对照 → 02 Python 键盘控球绕障 → 03 自导 USD 保龄球瓶通关复位。</p>
+      <span class="orca-kicker">第 1 件作品 · 入门 01–03（物理仿真基础）</span>
+      <span class="orca-card-title">可交互滚球骨牌闯关赛道</span>
+      <ul class="orca-takeaway-list">
+        <li><strong>具体文件</strong>：直排/转弯/障碍赛道 <code>.json</code>、30 行 Python 键盘控球与一键复位脚本、自制双红纹保龄球瓶 <code>.usda</code> 与通关录屏</li>
+        <li><strong>学会的本领</strong>：独立搭建场景、调节物理参数、用 Python 接管仿真时钟，并把外部 3D 模型修好放进仿真器</li>
+      </ul>
     </div>
   </div>
   <div class="orca-card">
     <img src="../_static/media/l2_microduck_parallel.jpg" alt="中级 MicroDuck 并行强化学习训练">
     <div class="orca-card-body">
-      <span class="orca-kicker">中级 01–03 · 机器人控制与学习</span>
-      <span class="orca-card-title">MicroDuck 复杂地形行走策略</span>
-      <p>01 14 自由度 PD 调优 → 02 斜坡与低摩擦多传感 → 03 并行 RL 训练与 ORCA Lab 闭环回放。</p>
+      <span class="orca-kicker">第 2 件作品 · 中级 01–03（双足控制与强化学习）</span>
+      <span class="orca-card-title">MicroDuck 复杂地形自主行走策略</span>
+      <ul class="orca-takeaway-list">
+        <li><strong>具体文件</strong>：14 关节控制脚本与跟踪曲线图、斜坡/粗糙/低摩擦组合地形与相机姿态采集脚本、能连续稳走 10 秒以上的强化学习策略权重与多视角视频</li>
+        <li><strong>学会的本领</strong>：听懂并调好关节刚度阻尼，从手动控制一路走到改奖励函数训练强化学习，可直接作课程设计或毕设基线</li>
+      </ul>
     </div>
   </div>
   <div class="orca-card">
     <img src="../_static/media/l3_dualarm_kitchen.jpg" alt="高级双臂桌面操作闭环">
     <div class="orca-card-body">
-      <span class="orca-kicker">高级 01–03 · 具身智能应用开发</span>
-      <span class="orca-card-title">双臂药品分拣 ACT 闭环与提分报告</span>
-      <p>01 免 VR 采集清洗 ≥50 条轨迹 → 02 ACT 实时闭环与 VLA/VLN 选修 → 03 20 种子归因复测。</p>
+      <span class="orca-kicker">第 3 件作品 · 高级 01–03（双臂操作与模仿学习）</span>
+      <span class="orca-card-title">双臂药品分拣模仿学习闭环与提分报告</span>
+      <ul class="orca-takeaway-list">
+        <li><strong>具体文件</strong>：免 VR 脚本自动采集并清洗的 ≥50 条分拣数据集、纯实时看图执行的模仿学习（ACT）权重与代码、20 组固定考题的成功率对比与失败归因报告（附 VLA/导航选修代码）</li>
+        <li><strong>学会的本领</strong>：跑通机器人算法岗日常的「采数 → 洗数据 → 训模型 → 定量查错提分」全流程，直接放进简历和 GitHub 作品集</li>
+      </ul>
     </div>
   </div>
   <div class="orca-card">
     <img src="../_static/media/l4_scene_tabletop.jpg" alt="特色课 AI 智能体多物体桌面造景">
     <div class="orca-card-body">
-      <span class="orca-kicker">特色 01–03 · 前沿专题（按需选学）</span>
-      <span class="orca-card-title">AI 造景 + Harness 评测 + 多物理场</span>
-      <p>01 MCP 自然语言造景纠偏 · 02 Harness 多变体自动评测 · 03 柔体流体对照与自研求解器。</p>
+      <span class="orca-kicker">第 4 件作品 · 特色 01–03（前沿工具与多物理场）</span>
+      <span class="orca-card-title">AI 自动搭景、自动评测与底层物理扩展</span>
+      <ul class="orca-takeaway-list">
+        <li><strong>具体文件</strong>：用自然语言指挥 AI 自动搭 8 物体桌面并修穿模的对比报告（MCP）、一套无人值守连跑 10 轮打分的评测模板（Harness）、柔体叠衣/流体倒水对照或自写热传导/电磁求解器源码</li>
+        <li><strong>学会的本领</strong>：告别纯手工搭场景和肉眼盯评测，并具备切入布料、液体和自定义物理引擎开发的起点</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+### 3.3 不同目标的学员，怎么把这些作品用起来
+
+<div class="orca-grid-3">
+  <div class="orca-card">
+    <div class="orca-card-body">
+      <span class="orca-kicker">求职与转行</span>
+      <span class="orca-card-title">面试直接打开作品跑给面试官看</span>
+      <p>4 套 GitHub 工程覆盖物理建模、强化学习行走、模仿学习抓放与 20 题量化评测，直接对应具身算法与仿真工程师的常见岗位要求。</p>
+    </div>
+  </div>
+  <div class="orca-card">
+    <div class="orca-card-body">
+      <span class="orca-kicker">高校学生与毕设</span>
+      <span class="orca-card-title">零设备费搭好论文与毕设基线</span>
+      <p>不用等实验室采购几十万实体机器人，在自己的独显电脑上就能直接做双足控制、双臂抓放与对照实验，代码和视频全部可复现。</p>
+    </div>
+  </div>
+  <div class="orca-card">
+    <div class="orca-card-body">
+      <span class="orca-kicker">准备参加机器人竞赛</span>
+      <span class="orca-card-title">直接套用采数、造景与打分模板</span>
+      <p>把免 VR 脚本批量采数、固定考题自动评测和 AI 辅助造景直接搬进比赛项目，把精力集中在改策略和拉高成功率上。</p>
     </div>
   </div>
 </div>
 
 <div class="orca-note">
-  <p>很多策略在仿真里成功率很高，换个环境就失效，常见根源在最底层的四个物理量：<strong>时间步长、碰撞体、质量与摩擦系数</strong>。下面不写一行代码，直接用一条滚球骨牌赛道把它们跑明白。</p>
+  <p>前面看到的双足行走、双臂抓放听起来复杂，底层其实都跑在四个最基本的物理规则上：<strong>时间步长、碰撞外壳、重量与摩擦力</strong>。接下来不写代码，直接用一条滚球撞骨牌赛道把它们亲手跑明白。</p>
 </div>
 
-## 4. 仿真器怎样推进物理时间
+## 4. 仿真器怎样让物体「动起来」
 
-物理引擎把连续时间切成离散的**物理步长 $\Delta t$**。在 ORCA Lab 默认循环中，$\Delta t = 0.001\ \mathrm{s}$（每秒计算 1000 步），每计算 20 步刷新 1 帧画面：
+物理仿真器就像拍高速电影：把连续流动的时间切成极小的碎片，每一小片叫一个**物理步长 $\Delta t$**。在 ORCA Lab 里，默认每一步只有 $\Delta t = 0.001\ \mathrm{s}$（千分之一秒，每秒算 1000 步），每算完 20 步才在屏幕上刷新 1 帧画面：
 
 <div class="orca-frames">
   <figure class="orca-frame">
@@ -204,18 +246,28 @@
   </figure>
 </div>
 
-小球从坡顶滚下并推倒全部 12 块骨牌耗时 $2.6\ \mathrm{s}$，后台连续求解了 **2600 步**。每推进一个 $\Delta t$，引擎顺序完成四步，并按 $x_{k+1} = x_k + v_{k+1}\,\Delta t$ 更新刚体位置：
+小球从坡顶滚下并推倒全部 12 块骨牌，眼睛看起来只有 $2.6\ \mathrm{s}$，后台其实连续算了 **2600 步**。每走一小步 $\Delta t$，引擎都按固定四步算出每个物体的新位置：
 
 <div class="orca-flow">
-  <div class="orca-flow-step"><strong>① 检测碰撞</strong>判断哪些几何体发生接触</div>
-  <div class="orca-flow-step"><strong>② 求解接触力</strong>算出支持力、挤压与摩擦</div>
-  <div class="orca-flow-step"><strong>③ 更新速度</strong>按牛顿定律更新速度 \(v\)</div>
-  <div class="orca-flow-step"><strong>④ 推进位置</strong>算出新位置并前进 \(\Delta t\)</div>
+  <div class="orca-flow-step"><strong>① 看谁碰到了谁</strong>检查哪些物体表面接触</div>
+  <div class="orca-flow-step"><strong>② 算清接触力</strong>算出支撑、碰撞与摩擦力</div>
+  <div class="orca-flow-step"><strong>③ 算出新速度</strong>按受力更新物体速度 \(v\)</div>
+  <div class="orca-flow-step"><strong>④ 挪到新位置</strong>向前推进一小步 \(\Delta t\)</div>
 </div>
 
-### 4.1 外观网格与物理碰撞体分离
+位置更新用的就是中学里的「路程 = 速度 × 时间」：
 
-同一个物体在仿真器里有两套分开的几何：<strong>外观网格（Visual Mesh）</strong>负责屏幕渲染，<strong>物理碰撞体（Collider）</strong>负责接触受力。将小球碰撞开关设为 `contype = 0` 后，画面上仍然能看见小球，它却会直接穿过坡道下落：
+$$
+x_{k+1} = x_k + v_{k+1}\,\Delta t
+$$
+
+例如小球此刻速度 $v = 1.0\ \mathrm{m/s}$、步长 $\Delta t = 0.001\ \mathrm{s}$，这一步就会向前挪动 $1.0 \times 0.001 = 0.001\ \mathrm{m}$（1 毫米），连着算几千步就成了流畅的滚动。
+
+### 4.1 看得见的「皮肤」≠ 算碰撞的「隐形外壳」
+
+初学者最常困惑的问题是「两个物体明明碰上了，为什么会穿过去」。这是因为仿真器给每个物体配了两层分开的形状：**外观网格（Visual Mesh）**像穿在身上的皮肤，只管屏幕显示好不好看；**物理碰撞体（Collider）**像套在外面的隐形硬壳，专门用来算会不会挡住别的物体。
+
+把小球的碰撞开关（`contype`）改成 `0`，相当于拆掉隐形外壳：眼睛依然看得见小球，它却会直接穿过斜坡掉下去：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
@@ -232,9 +284,9 @@
   </div>
 </div>
 
-## 5. 界面分区与免费资产同步
+## 5. 认识界面与同步免费资产
 
-启动 ORCA Lab 26.11.1 后，主界面分为六个区域：
+打开 ORCA Lab 26.11.1 后，界面上一共六个常用区域，记住它们的位置就能顺手操作：
 
 <div class="orca-fig">
   <img src="../_static/media/ui-zones.jpg" alt="ORCA Lab 26.11.1 界面六大功能分区标注">
@@ -242,14 +294,14 @@
 
 <div class="orca-legend-6">
   <div class="orca-legend-item"><span class="orca-badge orca-badge-hot">1</span><div><strong>菜单栏</strong>：打开布局、同步资产、登录账号</div></div>
-  <div class="orca-legend-item"><span class="orca-badge">2</span><div><strong>大纲</strong>：查看与选中场景内全部物体</div></div>
-  <div class="orca-legend-item"><span class="orca-badge">3</span><div><strong>三维视口</strong>：实时预览、拖拽与旋转视角</div></div>
-  <div class="orca-legend-item"><span class="orca-badge">4</span><div><strong>属性栏</strong>：调节物体变换与碰撞体参数</div></div>
-  <div class="orca-legend-item"><span class="orca-badge">5</span><div><strong>资产栏</strong>：搜索资产、点击「打开资产库」</div></div>
-  <div class="orca-legend-item"><span class="orca-badge orca-badge-hot">6</span><div><strong>运行 / 停止</strong>：启动仿真与瞬时复位</div></div>
+  <div class="orca-legend-item"><span class="orca-badge">2</span><div><strong>大纲</strong>：查看并选中场景里的每个物体</div></div>
+  <div class="orca-legend-item"><span class="orca-badge">3</span><div><strong>三维视口</strong>：拖拽物体、旋转缩放观察视角</div></div>
+  <div class="orca-legend-item"><span class="orca-badge">4</span><div><strong>属性栏</strong>：修改位置、大小、重量与摩擦</div></div>
+  <div class="orca-legend-item"><span class="orca-badge">5</span><div><strong>资产栏</strong>：搜现成 3D 物体、点「打开资产库」</div></div>
+  <div class="orca-legend-item"><span class="orca-badge orca-badge-hot">6</span><div><strong>运行 / 停止</strong>：启动仿真与一键回到初始位置</div></div>
 </div>
 
-按下面两步订阅免费资产包「新手实例库配套资产」并同步到本地：
+先免费订阅云端资产包「新手实例库配套资产」，再同步到本地软件里，就能拿到斜坡、小球和骨牌等 39 个基础物体：
 
 ::::{tab-set}
 
@@ -289,19 +341,19 @@
 
 ## 6. 零代码搭建骨牌赛道
 
-免费包中的斜坡、小球和浅蓝色长方块可以拼出目标赛道：
+用免费包里的斜坡、小球和浅蓝色长方块，可以拼出下面这条滚球骨牌赛道：
 
 <div class="orca-fig">
   <img src="../_static/media/scene.jpg" alt="小球、坡道与 12 块骨牌目标场景">
 </div>
 
 <div class="orca-spec-strip">
-  <div class="orca-spec-item"><strong>小球</strong>半径 \(r = 0.15\ \mathrm{m}\)，质量 \(1.41\ \mathrm{kg}\)</div>
-  <div class="orca-spec-item"><strong>坡道</strong>坡顶高 \(0.28\ \mathrm{m}\)，统一缩放 \(0.03\)</div>
+  <div class="orca-spec-item"><strong>小球</strong>半径 \(r = 0.15\ \mathrm{m}\)，重 \(1.41\ \mathrm{kg}\)</div>
+  <div class="orca-spec-item"><strong>坡道</strong>坡顶高 \(0.28\ \mathrm{m}\)，缩放 \(0.03\)</div>
   <div class="orca-spec-item"><strong>12 块骨牌</strong>高 \(H = 0.36\ \mathrm{m}\)，厚 \(t = 0.06\ \mathrm{m}\)，间距 \(d = 0.2\ \mathrm{m}\)</div>
 </div>
 
-依次从底部资产栏拖入视口，在右侧 **属性 → 变换** 中填入下表参数：
+ORCA Lab 默认用米作长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、$z$ 轴垂直向上（比如 $z = 0.43$ 表示物体中心离地面 $43\ \mathrm{cm}$）。从底部资产栏依次拖入视口，在右侧 **属性 → 变换** 填入下表数值：
 
 | 物体 | 资产关键词 | 统一缩放 | 旋转（$x, y, z$） | 位置（$x, y, z$） |
 | --- | --- | --- | --- | --- |
@@ -384,14 +436,14 @@
     <text x="400" y="232" text-anchor="start" font-size="16" font-weight="600" fill="#ea580c">撞击高 <tspan font-family="Times New Roman, STIXGeneral, serif" font-weight="400" font-size="18">0.30 m</tspan></text>
   </svg>
   <div>
-    <p>前一块骨牌绕底边向前倾倒时，顶端扫过半径等于高度 \(H = 0.36\ \mathrm{m}\) 的圆弧。间距满足 \(d &lt; H\) 才能碰到下一块。</p>
-    <p>取 \(d = 0.2\ \mathrm{m}\) 时，撞击点落在下一块 \(0.30\ \mathrm{m}\) 高的中上部，既稳健又省力。</p>
+    <p>前一块骨牌向前倾倒时，顶端会划出一段半径等于自身高度 \(H = 0.36\ \mathrm{m}\) 的圆弧。两块距离必须小于身高（\(d &lt; H\)），前一块才够得着下一块。</p>
+    <p>间距取 \(d = 0.2\ \mathrm{m}\) 时，刚好撞在下一块 \(0.30\ \mathrm{m}\) 高的中上部，既不容易碰空，推倒又最省力。</p>
   </div>
 </div>
 
-### 6.2 载入 12 块布局、运行与复位
+### 6.2 载入 12 块完整布局、运行与复位
 
-载入课程布局 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)，点击运行并选择 **`Empty Loop Simulation`**，点击停止后全部物体无损复位：
+学会摆单个物体后，直接打开仓库里排好的 12 块骨牌布局 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)，点运行选 **`Empty Loop Simulation`**，点停止即可一键回到开局状态：
 
 ::::{tab-set}
 
@@ -429,9 +481,9 @@
 
 ::::
 
-## 7. 调节物理参数与两组对照实验
+## 7. 调节重量与摩擦：两组直观对照实验
 
-选中物体后默认只显示顶层变换属性。展开底层的**碰撞体（Collider）**，即可修改密度、碰撞开关与摩擦系数：
+选中物体后，右侧属性栏默认只露出位置和大小。点开顶部工具栏的 **递归显示** 展开底层 **碰撞体（Collider）**，就能直接改密度（控制重量）、碰撞开关与摩擦系数：
 
 <div class="orca-step-shots">
   <div class="orca-step-card">
@@ -479,13 +531,13 @@
 
 ::::
 
-### 7.1 质量对照：轻球为何推不动重骨牌
+### 7.1 重量对照：小球太轻为何推不动重骨牌
 
-将 12 块骨牌密度调至 `5000`（每块重 $6.48\ \mathrm{kg}$），单块翻倒需抬高重心 $\Delta h = 2.5\ \mathrm{mm}$，门槛能量 $E_{\min} = mg\Delta h \approx 0.16\ \mathrm{J}$。$1.41\ \mathrm{kg}$ 默认球坡底动能 $3.9\ \mathrm{J}$，足以推倒整排骨牌；$0.028\ \mathrm{kg}$ 轻球仅 $0.077\ \mathrm{J}$，撞上即弹回：
+把 12 块骨牌的密度调到 `5000` 后，每块重达 $6.48\ \mathrm{kg}$。要推倒这样一块重骨牌，必须把它的重心抬高 $\Delta h = 2.5\ \mathrm{mm}$，至少需要 $E_{\min} = mg\Delta h \approx 0.16\ \mathrm{J}$ 的撞击能量。默认 $1.41\ \mathrm{kg}$ 的球滚到坡底带了 $3.9\ \mathrm{J}$ 能量，轻松全倒；把小球密度改小成 $0.028\ \mathrm{kg}$ 的「乒乓球」后，能量只剩 $0.077\ \mathrm{J}$，撞上就被弹回：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
-    <div class="orca-compare-head">\(1.41\ \mathrm{kg}\) 小球（\(3.9\ \mathrm{J} \ge 0.16\ \mathrm{J}\)）｜推倒全部骨牌</div>
+    <div class="orca-compare-head">\(1.41\ \mathrm{kg}\) 默认球（\(3.9\ \mathrm{J} \ge 0.16\ \mathrm{J}\)）｜推倒全部骨牌</div>
     <video controls muted loop playsinline preload="metadata">
       <source src="../_static/media/mass-heavy-ball.mp4" type="video/mp4">
     </video>
@@ -498,9 +550,11 @@
   </div>
 </div>
 
-### 7.2 摩擦对照：地面太滑为何整排漂移
+### 7.2 摩擦对照：地面太滑为何整排骨牌漂移不倒
 
-两物体接触时默认取较大摩擦系数，需要**同时改地板与骨牌的 `Friction x`**（也可直接载入 `level-01/layouts/domino-ice-scene.json`）。推力作用在 $h = 0.15\ \mathrm{m}$ 处时，先翻倒而非先打滑的条件为 $\mu > t / (2h) = 0.2$：
+推一块立着的骨牌时，脚底得有足够摩擦力「扒住地面」，它才会往前翻倒；地面像冰面一样滑时，整排骨牌来不及翻，直接一起向前平移滑走。
+
+仿真器计算两物体接触摩擦时默认取较大值，因此要**同时把地板和骨牌的 `Friction x` 改低**（也可直接载入 `level-01/layouts/domino-ice-scene.json`）。推力打在 $h = 0.15\ \mathrm{m}$ 高处时，先翻倒而非先打滑的临界条件是 $\mu > t / (2h) = 0.2$：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
@@ -518,12 +572,12 @@
 </div>
 
 <div class="orca-note">
-  <p>真实场景里的瓷砖、地毯和灰尘会让脚底摩擦系数在 \(0.3\) 到 \(1.0\) 之间波动。中级与高级课中的<strong>域随机化</strong>，正是通过随机化质量与摩擦参数，让策略适应物理偏差。</p>
+  <p>现实里瓷砖、地毯和灰尘会让脚底摩擦系数在 \(0.3\) 到 \(1.0\) 之间波动。后面中级和高级课训练机器人时，我们会刻意在仿真里随机变换物体重量和地面滑度（域随机化），让机器人提前适应各种地面。</p>
 </div>
 
 ## 8. 挑战任务：16 块骨牌 90° 转弯赛道
 
-在直排赛道基础上搭建 **16 块骨牌 90° 转弯链**（参考布局：[`level-01/layouts/domino-turn-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)）：
+把直排赛道升级成 **16 块骨牌 90° 转弯链**（参考布局：[`level-01/layouts/domino-turn-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)）：
 
 - **排布结构**：前段直排 5 块 + 半径 $R = 0.8\ \mathrm{m}$ 圆弧段 6 块 + 后段直排 5 块。
 - **转角与间距**：圆弧段每块比前一块多绕 $z$ 轴旋转 $15^\circ$，相邻间距保持 $d = 0.2\ \mathrm{m}$。
@@ -538,17 +592,17 @@
 ## 9. 常见问题
 
 :::{dropdown} 点击运行后小球悬在空中不动
-- **原因**：启动弹窗里选了「无仿真程序（手动启动）」，未启动物理主循环。
+- **原因**：启动弹窗里选了「无仿真程序（手动启动）」，还没有启动物理时钟。
 - **处理**：停止后重新点击运行，在弹窗中选中 **`Empty Loop Simulation`**。
 :::
 
 :::{dropdown} 只改了骨牌摩擦到 0.05，骨牌依然翻倒不打滑
-- **原因**：两物体接触取摩擦系数较大值，地板仍为默认高摩擦。
+- **原因**：两物体接触默认取较大摩擦系数，地板还是默认高摩擦。
 - **处理**：铺设地板并将**地板与骨牌的 `Friction x` 同时改为 `0.05`**。
 :::
 
 :::{dropdown} 属性栏里找不到 density 和 Friction
-- **原因**：选中了顶层节点，未开启递归显示展开底部的碰撞体层级。
+- **原因**：选中了物体顶层，还没有展开底部的碰撞体层级。
 - **处理**：点击顶部工具栏的 **递归显示** 图标展开子级列表，滚到底部点开 **碰撞体** 修改。
 :::
 

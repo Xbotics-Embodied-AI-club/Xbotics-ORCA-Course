@@ -2,7 +2,7 @@
 
 <div class="orca-open-hero">
   <span class="orca-kicker">XBOTICS × 松应科技 · ORCA LAB 26.11.1 纯仿真开源课程</span>
-  <p class="orca-hero-sub">在一台配备 NVIDIA 独显的电脑上，从零代码物理引擎起步，一路做出双足强化学习、双臂模仿学习闭环与 AI 自动造景。</p>
+  <p class="orca-hero-sub">零基础起步，只需要一台带 NVIDIA 独显的电脑：从不用写代码的物理赛道开始，一步步做出会自己走路的双足机器人、会分拣物品的双臂机器人，以及用一句话让 AI 搭场景的工具。</p>
   <div class="orca-actions">
     <a class="orca-btn orca-btn-primary" href="level-1/01-physics-basics.html">从入门 01 开始</a>
     <a class="orca-btn orca-btn-secondary" href="curriculum.html">看 12 课作品</a>
@@ -15,42 +15,60 @@
   </div>
 </div>
 
-## 1. 四级路线：每一级带走一件可运行作品
+## 1. 学完四级课程，你能具体带走什么
+
+每一级都对应一件完整可运行的作品，学完手里留得下代码、场景、模型和演示视频：
 
 <div class="orca-grid-2">
   <div class="orca-card">
     <img src="_static/media/l1_domino_turn.jpg" alt="入门级 16 块骨牌 90 度转弯赛道">
     <div class="orca-card-body">
-      <span class="orca-kicker">入门 · 3 课</span>
-      <h3><a href="level-1/01-physics-basics.html">物理仿真基础：滚球骨牌闯关赛道</a></h3>
-      <p>零代码掌握步长、碰撞和质量摩擦规律，接 Python 键盘控球并导入外部三维道具。</p>
+      <span class="orca-kicker">入门 · 第 1–3 课（零基础可直接上手）</span>
+      <h3><a href="level-1/01-physics-basics.html">滚球骨牌物理闯关赛道</a></h3>
+      <p>零代码搞懂碰撞、重量与摩擦，再接 Python 键盘控球并导入自己选的 3D 道具。</p>
+      <ul class="orca-takeaway-list">
+        <li><strong>带走文件</strong>：直排/转弯/障碍赛道场景文件（<code>.json</code>）、键盘控球脚本（<code>.py</code>）、自制 3D 球瓶文件（<code>.usda</code>）</li>
+        <li><strong>能做什么</strong>：独立在仿真器里搭场景、调物理参数、写 Python 控制循环，并把外部 3D 模型修好放进仿真</li>
+      </ul>
     </div>
   </div>
 
   <div class="orca-card">
     <img src="_static/media/l2_microduck_swarm.jpg" alt="中级 MicroDuck 纯仿真运动控制">
     <div class="orca-card-body">
-      <span class="orca-kicker">中级 · 3 课</span>
-      <h3><a href="routes/level-2.html">机器人控制与学习：MicroDuck 双足行走</a></h3>
-      <p>拆解 14 自由度 PD 控制与组合地形多传感观测，跑通并行强化学习训练与闭环回放。</p>
+      <span class="orca-kicker">中级 · 第 4–6 课</span>
+      <h3><a href="routes/level-2.html">MicroDuck 双足复杂地形行走</a></h3>
+      <p>让 14 个关节的小鸭子机器人先听指挥动起来，再接上相机与姿态传感，自己学会走过斜坡和滑地。</p>
+      <ul class="orca-takeaway-list">
+        <li><strong>带走文件</strong>：关节控制脚本与跟踪曲线图、斜坡与低摩擦组合地形脚本、能连续稳走 10 秒以上的行走策略权重与回放视频</li>
+        <li><strong>能做什么</strong>：走通双足机器人控制与强化学习训练全流程，可直接用作课程设计、毕设基线或面试演示作品</li>
+      </ul>
     </div>
   </div>
 
   <div class="orca-card">
     <img src="_static/media/l3_dualarm_kitchen.jpg" alt="高级双臂桌面协同操作仿真">
     <div class="orca-card-body">
-      <span class="orca-kicker">高级 · 3 课</span>
-      <h3><a href="routes/level-3.html">具身智能应用：双臂药品分拣模仿学习</a></h3>
-      <p>免 VR 脚本批量采数清洗、训练纯实时闭环 ACT 策略，并用 20 组固定种子归因提分。</p>
+      <span class="orca-kicker">高级 · 第 7–9 课</span>
+      <h3><a href="routes/level-3.html">双臂药品分拣模仿学习项目</a></h3>
+      <p>不用买 VR 头显，用脚本自动采集演示数据、训练看图抓放的双臂策略，并系统排查失败原因把成功率拉高。</p>
+      <ul class="orca-takeaway-list">
+        <li><strong>带走文件</strong>：≥50 条清洗后的双臂分拣数据集、实时看图执行的模仿学习（ACT）模型权重、20 组固定考题的评测提分报告</li>
+        <li><strong>能做什么</strong>：掌握具身算法岗常用的采数、清洗、训练和定量评测闭环，直接写进简历和 GitHub 作品集</li>
+      </ul>
     </div>
   </div>
 
   <div class="orca-card">
     <img src="_static/media/l4_multiphys_fluid.jpg" alt="特色课颗粒流体与刚体耦合多物理场">
     <div class="orca-card-body">
-      <span class="orca-kicker">特色课 · 3 课</span>
-      <h3><a href="routes/level-4.html">前沿专题：AI 造景、Harness 评测与多物理场</a></h3>
-      <p>MCP 自然语言造景与物理纠偏、Harness 自动化评测框架，以及柔体流体与自研求解器。</p>
+      <span class="orca-kicker">特色课 · 第 10–12 课（按需单选）</span>
+      <h3><a href="routes/level-4.html">AI 造景、自动评测与多物理场</a></h3>
+      <p>用自然语言让 AI 自动搭桌面并修穿模，搭一套无人值守的批量评测框架，并上手布料、流体与自写物理求解器。</p>
+      <ul class="orca-takeaway-list">
+        <li><strong>带走文件</strong>：AI 与手动搭景耗时对比报告、多变体无人自动评测模板（Harness）、叠衣/倒水对照实验或自写热传导/电磁求解器源码</li>
+        <li><strong>能做什么</strong>：把单次手工实验升级为自动化批量造景与回归评测，并具备扩展非刚体和底层物理的能力</li>
+      </ul>
     </div>
   </div>
 </div>

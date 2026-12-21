@@ -10,11 +10,11 @@
 
 <div class="orca-goal-strip">
   <div class="orca-spec-item">
-    <strong>学习目标</strong>
+    <strong>学习目标 · 这节课你能带走</strong>
     <ul>
-      <li>本地导入外部 OpenUSD 资产到 ORCA Lab</li>
-      <li>修复单位缩放、刚体质量惯量与凸分解碰撞体</li>
-      <li>通过跌落稳定性检验并串通入门综合赛道</li>
+      <li>未校准与物理标定两版 3D 球瓶文件（<code>.usda</code>）</li>
+      <li>入门综合通关赛道布局（<code>domino-capstone-scene.json</code>）</li>
+      <li>修复任意外部 3D 模型缩放、刚体与碰撞体的完整方法</li>
     </ul>
   </div>
   <div class="orca-spec-item">
