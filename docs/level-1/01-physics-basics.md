@@ -381,6 +381,8 @@ ORCA Lab 默认用米作长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 | **小球** | `sphere_usda` | `1.0` | `(0, 0, 0)` | `(-1.35, 0, 0.43)` |
 | **首块骨牌** | 浅蓝色长方体块 | `0.3` | `(0, -90°, 0)` | `(0.66, 0, 0.181)` |
 
+熟悉界面后照上表填数即可，初次操作可对照下面分步视频拖放：
+
 ::::{tab-set}
 
 :::{tab-item} ① 放置坡道
@@ -503,11 +505,14 @@ ORCA Lab 默认用米作长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ## 7. 调节重量与摩擦：两组直观对照实验
 
-选中物体后，右侧属性栏默认只露出位置和大小。点开顶部工具栏的 **递归显示** 展开底层 **碰撞体（Collider）**，就能直接改密度（控制重量）、碰撞开关与摩擦系数：
+选中物体后，右侧属性栏默认只露出位置和大小，展开底层 **碰撞体（Collider）** 即可修改密度（重量）、碰撞开关与摩擦系数。下方提供 **图文版** 与 **视频版** 两种操作指引，按阅读习惯二选一查看：
 
+::::{tab-set}
+
+:::{tab-item} 图文版｜两步定位参数
 <div class="orca-step-shots">
   <div class="orca-step-card">
-    <div class="orca-step-head">第 1 步｜点工具栏「递归显示」，展开底部「碰撞体」</div>
+    <div class="orca-step-head">第 1 步｜点工具栏「递归显示」，展开「碰撞体」</div>
     <img src="../_static/media/props-step1.png" alt="点击顶部工具栏递归显示并展开底部碰撞体">
   </div>
   <div class="orca-step-card">
@@ -515,10 +520,9 @@ ORCA Lab 默认用米作长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
     <img src="../_static/media/props-step2.png" alt="高亮标出密度、碰撞开关与摩擦系数第一项">
   </div>
 </div>
+:::
 
-::::{tab-set}
-
-:::{tab-item} ① 展开碰撞体修改密度（density）
+:::{tab-item} 视频版｜① 改密度（density）
 <div class="orca-step-player">
   <div class="orca-video">
     <video controls muted loop playsinline preload="metadata" poster="../_static/media/op-density.jpg">
@@ -534,7 +538,7 @@ ORCA Lab 默认用米作长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 </div>
 :::
 
-:::{tab-item} ② 同时修改地板与骨牌摩擦（Friction x）
+:::{tab-item} 视频版｜② 改摩擦（Friction x）
 <div class="orca-step-player">
   <div class="orca-video">
     <video controls muted loop playsinline preload="metadata" poster="../_static/media/op-friction.jpg">
