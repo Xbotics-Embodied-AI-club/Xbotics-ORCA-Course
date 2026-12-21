@@ -35,6 +35,9 @@ uv sync
 
 # 4. 启动 ORCA Lab（主视口显示棋盘格地面即安装成功）
 uv run orcalab
+
+# 5. （中级 03 并行强化学习训练按需加装，入门与回放无需此步）
+uv sync --extra rl
 ```
 :::
 
@@ -55,6 +58,9 @@ uv sync
 
 # 4. 启动 ORCA Lab（主视口可流畅旋转视角即安装成功）
 uv run orcalab
+
+# 5. （中级 03 并行强化学习训练按需加装，入门与回放无需此步）
+uv sync --extra rl
 ```
 :::
 

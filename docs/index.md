@@ -42,7 +42,7 @@
     <img src="_static/media/l2_microduck_swarm.jpg" alt="中级 MicroDuck 纯仿真运动控制">
     <div class="orca-card-body">
       <span class="orca-kicker">中级 · 第 4–6 课</span>
-      <h3><a href="routes/level-2.html">MicroDuck 双足复杂地形行走</a></h3>
+      <h3><a href="level-2/01-joint-pd-control.html">MicroDuck 双足复杂地形行走</a></h3>
       <p>让 14 关节双足小鸭子先听指挥动起来，再接相机与传感学会走过斜坡滑地。</p>
       <div class="orca-outcome-box">
         <span class="orca-outcome-label">学习成果</span>
@@ -122,7 +122,9 @@ level-1/03-usd-import
 :hidden:
 :caption: 中级 · 双足控制与强化学习
 
-课程内容与产出（01–03） <routes/level-2>
+level-2/01-joint-pd-control
+level-2/02-terrain-sensors
+level-2/03-rl-locomotion
 ```
 
 ```{toctree}
