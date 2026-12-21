@@ -463,6 +463,12 @@ html[data-theme="dark"] .orca-step-btn.is-active {
     gap: 0.85rem;
     margin: 0.85rem 0 1.4rem;
 }
+.orca-goal-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0.85rem 0 1.4rem;
+}
 .orca-spec-item {
     padding: 0.7rem 0.9rem;
     border: 1px solid var(--orca-line);
@@ -473,6 +479,13 @@ html[data-theme="dark"] .orca-step-btn.is-active {
 .orca-spec-item strong {
     display: block;
     color: var(--orca-accent);
+    margin-bottom: 0.15rem;
+}
+.orca-spec-item ul {
+    margin: 0.2rem 0 0;
+    padding-left: 1.15rem;
+}
+.orca-spec-item li {
     margin-bottom: 0.15rem;
 }
 
@@ -564,7 +577,7 @@ html[data-theme="dark"] .orca-step-btn.is-active {
 @media (max-width: 860px) {
     .orca-grid-2, .orca-grid-3, .orca-compare, .orca-shots,
     .orca-stage, .orca-step-shots, .orca-split-geom,
-    .orca-legend-6, .orca-spec-strip {
+    .orca-legend-6, .orca-spec-strip, .orca-goal-strip {
         grid-template-columns: minmax(0, 1fr);
     }
     .orca-stage-list li { white-space: normal; }

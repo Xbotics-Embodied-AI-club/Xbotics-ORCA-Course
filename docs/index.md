@@ -2,10 +2,10 @@
 
 <div class="orca-open-hero">
   <span class="orca-kicker">XBOTICS × 松应科技 · ORCA LAB 26.11.1 纯仿真开源课程</span>
-  <p class="orca-hero-sub">不用买几十万真机，在一台配备独显的电脑上，从零代码物理引擎起步，一路做出双足强化学习、双臂模仿学习闭环与 AI 自动造景。</p>
+  <p class="orca-hero-sub">在一台配备 NVIDIA 独显的电脑上，从零代码物理引擎起步，一路做出双足强化学习、双臂模仿学习闭环与 AI 自动造景。</p>
   <div class="orca-actions">
     <a class="orca-btn orca-btn-primary" href="level-1/01-physics-basics.html">从入门 01 开始</a>
-    <a class="orca-btn orca-btn-secondary" href="curriculum.html">看 12 课真作品</a>
+    <a class="orca-btn orca-btn-secondary" href="curriculum.html">看 12 课作品</a>
     <a class="orca-btn orca-btn-secondary" href="setup.html">环境安装</a>
   </div>
   <div class="orca-video">
@@ -23,7 +23,7 @@
     <div class="orca-card-body">
       <span class="orca-kicker">入门 · 3 课</span>
       <h3><a href="level-1/01-physics-basics.html">物理仿真基础：滚球骨牌闯关赛道</a></h3>
-      <p>零代码摸透步长、碰撞、质量与摩擦，再接 Python 键盘控球与外部模型导入。</p>
+      <p>零代码掌握步长、碰撞和质量摩擦规律，接 Python 键盘控球并导入外部三维道具。</p>
     </div>
   </div>
 
@@ -32,7 +32,7 @@
     <div class="orca-card-body">
       <span class="orca-kicker">中级 · 3 课</span>
       <h3><a href="routes/level-2.html">机器人控制与学习：MicroDuck 双足行走</a></h3>
-      <p>14 自由度 PD 关节控制、组合地形与多传感感知，跑通并行强化学习训练与回放。</p>
+      <p>拆解 14 自由度 PD 控制与组合地形多传感观测，跑通并行强化学习训练与闭环回放。</p>
     </div>
   </div>
 
@@ -40,8 +40,8 @@
     <img src="_static/media/l3_dualarm_kitchen.jpg" alt="高级双臂桌面协同操作仿真">
     <div class="orca-card-body">
       <span class="orca-kicker">高级 · 3 课</span>
-      <h3><a href="routes/level-3.html">具身智能应用：双臂分拣模仿学习闭环</a></h3>
-      <p>免 VR 脚本批量采数清洗、纯实时闭环 ACT 策略，与 20 种子量化归因提分。</p>
+      <h3><a href="routes/level-3.html">具身智能应用：双臂药品分拣模仿学习</a></h3>
+      <p>免 VR 脚本批量采数清洗、训练纯实时闭环 ACT 策略，并用 20 组固定种子归因提分。</p>
     </div>
   </div>
 
@@ -49,8 +49,8 @@
     <img src="_static/media/l4_multiphys_fluid.jpg" alt="特色课颗粒流体与刚体耦合多物理场">
     <div class="orca-card-body">
       <span class="orca-kicker">特色课 · 3 课</span>
-      <h3><a href="routes/level-4.html">前沿专题：AI 造景、自动评测与多物理场</a></h3>
-      <p>MCP 自然语言自动造景、无人值守评测框架，以及柔体流体与自研实时求解器。</p>
+      <h3><a href="routes/level-4.html">前沿专题：AI 造景、Harness 评测与多物理场</a></h3>
+      <p>MCP 自然语言造景与物理纠偏、Harness 自动化评测框架，以及柔体流体与自研求解器。</p>
     </div>
   </div>
 </div>
