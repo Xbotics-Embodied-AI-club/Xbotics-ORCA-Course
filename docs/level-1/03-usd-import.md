@@ -61,7 +61,7 @@
   </div>
 </div>
 
-`level-01/assets/` 下提供同一只保龄球瓶的两个版本用于对照：
+`level-01/assets/` 下提供同一只保龄球瓶的两个 OpenUSD 文本格式三维资产文件（`.usda`）用于对照：
 
 - [`bowling_pin_raw.usda`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_raw.usda)：未经校准的外部导出（厘米尺寸 $H = 38.1$，无刚体、无碰撞体）。
 - [`bowling_pin_ready.usda`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_ready.usda)：米制标定（$H = 0.381\ \mathrm{m}$）、配置刚体与质量惯量，并拆分出 `guide` 专用凸分解碰撞网格。
@@ -148,6 +148,8 @@ def Xform "BowlingPin" (
   </div>
 </div>
 
+按相同步骤把对照用的 `bowling_pin_raw.usda` 也导入本地导入栏，接下来依次对比单位缩放、刚体与碰撞体三项配置的作用。
+
 ## 3. 单位缩放校准（38 m 巨物与 0.381 m 实尺对照）
 
 直接导入未校准的 `bowling_pin_raw.usda` 并拖入赛道终点，由于原文件按厘米导出（高度 `38.1`），默认 `uniformScale = 1.0` 下会显示为 $38.1\ \mathrm{m}$ 的巨型柱体。把属性栏的 `uniformScale` 改为 `0.01`，才能恢复为与 $0.36\ \mathrm{m}$ 骨牌匹配的 $0.381\ \mathrm{m}$ 球瓶：
@@ -217,7 +219,7 @@ def Xform "BowlingPin" (
 
 将入门 01 的骨牌赛道、入门 02 的键盘控球脚本与本课的保龄球瓶合在同一场景中，两步即可复现页面顶部的完整演示：
 
-1. 在 ORCA Lab 中通过 `资产 → 导入本地资产…` 导入 `level-01/assets/bowling_pin_ready.usda`，保持默认命名空间 **`bowling_pin_ready`**。
+1. 确认第 2 节已按默认命名空间 **`bowling_pin_ready`** 导入 `level-01/assets/bowling_pin_ready.usda`（若已在本地导入栏中，无需重复导入）。
 2. 通过 `文件 → 打开布局` 载入 [`level-01/layouts/domino-capstone-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-capstone-scene.json)，以 **`无仿真程序（手动启动）`** 启动仿真，并在终端运行：
 
 ```bash

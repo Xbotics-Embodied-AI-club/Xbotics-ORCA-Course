@@ -5,7 +5,7 @@
   2. 点击右上角「运行」，在弹窗中选择「无仿真程序（手动启动）」并启动。
   3. 在终端运行本脚本：
        uv run python level-01/scripts/01_minimal_loop.py --time-step 0.002
-       uv run python level-01/scripts/01_minimal_loop.py --time-step 0.03
+       uv run python level-01/scripts/01_minimal_loop.py --time-step 0.06
 """
 
 from __future__ import annotations
