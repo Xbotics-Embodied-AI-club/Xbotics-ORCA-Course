@@ -1,6 +1,6 @@
 # 入门 03：外部三维资产导入与配置
 
-建模软件导出的三维文件直接放进物理仿真器，常见三种失效：厘米或毫米单位放大百倍变成巨物、缺少刚体悬在半空、缺少碰撞体直接穿模。本课先带你把自己在 **SolidWorks / Blender** 里建好的模型导出并转成带物理属性的 `.usda` 文件，再以一只双红纹保龄球瓶逐项验证缩放、刚体与碰撞体，放进骨牌赛道终点通关。
+建模软件导出的三维文件直接放进物理仿真器，常见三种失效：厘米或毫米单位放大百倍变成巨物、缺少刚体悬在半空、缺少碰撞体直接穿模。本课先带你把自己在 **SolidWorks** 里建好的零件导出并转成带物理属性的 `.usda` 文件，再以一只双红纹保龄球瓶逐项验证缩放、刚体与碰撞体，放进骨牌赛道终点通关。
 
 <div class="orca-video">
   <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-capstone-strike.jpg">
@@ -12,7 +12,7 @@
   <div class="orca-spec-item">
     <strong>学习成果</strong>
     <ul>
-      <li>将 SolidWorks / Blender 自建模型导出并转为 <code>.usda</code> 的工具与流程</li>
+      <li>将 SolidWorks 自建零件导出并转为 <code>.usda</code> 的完整流程与工具</li>
       <li>未校准与物理标定两版 3D 保龄球瓶道具文件及通关赛道配置</li>
       <li>独立校准外部 3D 模型单位、刚体惯量与碰撞体并通过跌落验收的能力</li>
     </ul>
@@ -28,14 +28,14 @@
 </div>
 
 <div class="orca-spec-strip">
-  <div class="orca-spec-item"><strong>CAD 导出转 USD</strong>SolidWorks <code>.stl</code> / Blender <code>.obj</code> / <code>.usda</code> → 物理就绪 <code>.usda</code></div>
+  <div class="orca-spec-item"><strong>CAD 导出转 USD</strong>SolidWorks <code>.stl</code> → 物理就绪 <code>.usda</code></div>
   <div class="orca-spec-item"><strong>米制物理标定</strong>高 \(H = 0.381\ \mathrm{m}\)，质量 \(m = 0.10\ \mathrm{kg}\)，质心 \(z = 0.145\ \mathrm{m}\)</div>
   <div class="orca-spec-item"><strong>碰撞体分离</strong>视觉渲染网格 + <code>guide</code> 凸分解碰撞网格</div>
 </div>
 
 ## 1. 外部三维模型为何不能直接用于仿真
 
-从 SolidWorks、Blender 或模型网站导出的三维文件通常只包含外观几何，缺少物理求解器必需的三项定义：
+从 SolidWorks 等机械 CAD 软件导出的三维文件通常只包含外观几何，缺少物理求解器必需的三项定义：
 
 <div class="orca-grid-3">
   <div class="orca-card">
@@ -96,21 +96,19 @@ def Xform "BowlingPin" (
 }
 ```
 
-## 2. 把自己的模型导出并生成 `.usda`（SolidWorks / Blender 全流程）
+## 2. 从 SolidWorks 导出零件并生成 `.usda`
 
-**SolidWorks、Fusion 360、Creo** 等机械 CAD 不支持直接保存 `.usda`，而 **Blender** 直接导出的 `.usda` 默认也不带刚体与碰撞声明。要把自己画的零件真正放进 ORCA Lab 跑物理仿真，只需走下面这条标准转换链：
+**SolidWorks** 等机械 CAD 软件不支持直接保存 `.usda`。要把自己画的零件放进 ORCA Lab 跑物理仿真，只需走下面这条标准转换链：
 
 <div class="orca-fig">
-  <svg viewBox="0 0 920 185" role="img" aria-label="从 SolidWorks 或 Blender 导出并转为物理就绪 usda 再导入 ORCA Lab 的完整流程">
+  <svg viewBox="0 0 920 185" role="img" aria-label="从 SolidWorks 导出 STL 并转为物理就绪 usda 再导入 ORCA Lab 的完整流程">
     <rect x="0" y="0" width="920" height="185" rx="12" fill="#ffffff"/>
     <rect x="10" y="16" width="210" height="152" rx="10" fill="#f6f8fc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <text x="115" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#204f85">① 建模软件导出网格</text>
-    <rect x="26" y="56" width="178" height="44" rx="6" fill="#ffffff" stroke="#204f85" stroke-width="1.4"/>
-    <text x="115" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">SolidWorks / CAD</text>
-    <text x="115" y="92" text-anchor="middle" font-size="11.5" fill="#526071">另存为 .stl（保留原点）</text>
-    <rect x="26" y="110" width="178" height="44" rx="6" fill="#ffffff" stroke="#204f85" stroke-width="1.4"/>
-    <text x="115" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Blender 4.x / 网模</text>
-    <text x="115" y="146" text-anchor="middle" font-size="11.5" fill="#526071">导出 .obj 或原生 .usda</text>
+    <text x="115" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#204f85">① SolidWorks 导出网格</text>
+    <rect x="24" y="58" width="182" height="94" rx="8" fill="#ffffff" stroke="#204f85" stroke-width="1.4"/>
+    <text x="115" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">另存为 Binary .stl</text>
+    <text x="115" y="106" text-anchor="middle" font-size="12" fill="#334155">单位 Millimeters · Fine</text>
+    <text x="115" y="128" text-anchor="middle" font-size="12" fill="#334155">勾选不转换正坐标空间</text>
     <line x1="220" y1="92" x2="262" y2="92" stroke="#204f85" stroke-width="2"/>
     <polygon points="262,86 274,92 262,98" fill="#204f85"/>
     <rect x="274" y="16" width="256" height="152" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
@@ -136,33 +134,54 @@ def Xform "BowlingPin" (
   </svg>
 </div>
 
-按你使用的建模软件选择对应步骤：
+**第 1 步｜在 SolidWorks 中导出 `.stl`**
 
-::::{tab-set}
+打开你的 SolidWorks 零件（以保龄球瓶 `bowling_pin.SLDPRT` 为例），按下面 4 步将模型另存为二进制 `.stl`：
 
-:::{tab-item} ① SolidWorks / CAD 导出 STL 转 USDA
-**第 1 步｜在 SolidWorks 中导出 `.stl`**（点击任意步骤图可放大查看）
-
-<div class="orca-step-shots orca-step-shots-1610">
-  <div class="orca-step-card">
-    <div class="orca-step-head">第 1 步｜File → Save As（文件 → 另存为）</div>
-    <img src="../_static/media/steps/sw-export-1.jpg" alt="在 SolidWorks 中打开零件并点击 File 菜单下的 Save As" loading="lazy">
+<div class="orca-step-player" data-mode="video">
+  <div class="orca-guide-bar">
+    <span class="orca-guide-hint">操作指引（按阅读习惯二选一）</span>
+    <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
+      <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
+      <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
+    </div>
   </div>
-  <div class="orca-step-card">
-    <div class="orca-step-head">第 2 步｜类型选 STL (*.stl)，点 Options…</div>
-    <img src="../_static/media/steps/sw-export-2.jpg" alt="在另存为窗口将保存类型切换为 STL 并点击 Options 按钮" loading="lazy">
+  <div class="orca-pane-video">
+    <div class="orca-video">
+      <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-op-sw-export.jpg">
+        <source src="../_static/media/l3-op-sw-export.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="orca-step-bar">
+      <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>文件 → 另存为</button>
+      <button type="button" class="orca-step-btn" data-t="5.7"><span>2</span>选 STL 点 Options</button>
+      <button type="button" class="orca-step-btn" data-t="15.7"><span>3</span>设毫米与原点选项</button>
+      <button type="button" class="orca-step-btn" data-t="25.0"><span>4</span>核对网格点 Yes</button>
+    </div>
   </div>
-  <div class="orca-step-card">
-    <div class="orca-step-head">第 3 步｜设 Binary / 毫米 / Fine 与原点选项</div>
-    <img src="../_static/media/steps/sw-export-3.jpg" alt="在 STL 输出选项中设置 Binary、Millimeters、Fine 并勾选不转换到正坐标空间" loading="lazy">
-  </div>
-  <div class="orca-step-card">
-    <div class="orca-step-head">第 4 步｜核对三角面数与二进制格式后点 Yes</div>
-    <img src="../_static/media/steps/sw-export-4.jpg" alt="在 SolidWorks STL 网格预览弹窗中核对三角面数与二进制格式后点击 Yes 保存" loading="lazy">
+  <div class="orca-pane-image" hidden>
+    <div class="orca-step-shots orca-step-shots-1610">
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 1 步｜File → Save As（文件 → 另存为）</div>
+        <img src="../_static/media/steps/sw-export-1.jpg" alt="在 SolidWorks 中打开零件并点击 File 菜单下的 Save As" loading="lazy">
+      </div>
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 2 步｜类型选 STL (*.stl)，点 Options…</div>
+        <img src="../_static/media/steps/sw-export-2.jpg" alt="在另存为窗口将保存类型切换为 STL 并点击 Options 按钮" loading="lazy">
+      </div>
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 3 步｜设 Binary / 毫米 / Fine 与原点选项</div>
+        <img src="../_static/media/steps/sw-export-3.jpg" alt="在 STL 输出选项中设置 Binary、Millimeters、Fine 并勾选不转换到正坐标空间" loading="lazy">
+      </div>
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 4 步｜核对三角面数与二进制格式后点 Yes</div>
+        <img src="../_static/media/steps/sw-export-4.jpg" alt="在 SolidWorks STL 网格预览弹窗中核对三角面数与二进制格式后点击 Yes 保存" loading="lazy">
+      </div>
+    </div>
   </div>
 </div>
 
-按上图第 3 步核对四项关键导出设置（中英文界面对应）：
+按上面第 3 步核对四项关键导出设置（中英文界面对应）：
 
 | SolidWorks STL 选项 | 推荐设置 | 原因 |
 | --- | --- | --- |
@@ -190,28 +209,6 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
 运行后终端会打印换算后的真实米制尺寸、封闭体积、质心坐标与主转动惯量，方便立即核对比例是否正确。如果希望同时生成一个「无刚体、无碰撞体」的对照文件，在命令末尾追加 `--raw` 即可。
 
 > **带多个电机关节的完整机器人装配体**：单件道具直接按上面导出 `.stl` 最快；如果是多连杆带关节的机器人整机，需在 SolidWorks 中使用 **`SW2URDF`** 插件导出 URDF，再通过松应资产库网页端「工具中心」一键转换为机器人仿真资产（中级课程继续展开）。
-:::
-
-:::{tab-item} ② Blender 4.x 导出 .usda / .obj
-**第 1 步｜在 Blender 中统一单位并归零变换**
-
-1. 在 Blender 中直接建模，或通过 `File → Import` 导入 `.stl` / `.obj` / `.fbx` / `.glb`。
-2. 在右侧 **`Scene Properties → Units`** 确认 `Unit System = Metric`、`Unit Scale = 1.0`。
-3. 选中模型，按 **`Ctrl + A → All Transforms`** 将缩放归为 `1.0`、旋转归为 `0°`，并把物体底面移至 $Z = 0$。
-
-**第 2 步｜导出并补全物理属性（二选一）**
-
-- **方式 A（单色刚体最省事）**：点击 `File → Export → Wavefront (.obj)`（勾选 `Triangulated Mesh`，设 `Up Axis = Z`），再用仓库脚本一键生成带质量、惯量与 `guide` 碰撞体的 `.usda`：
-
-```bash
-uv run python level-01/scripts/mesh_to_usda.py my_model.obj \
-    --unit m --up-axis Z --mass 0.15 --out my_model_ready.usda
-```
-
-- **方式 B（保留复杂多材质与贴图）**：点击 **`File → Export → Universal Scene Description (.usd)`**，文件名**直接写 `.usda` 后缀**（Blender 自动输出可读文本版），右侧勾选 **`Export Materials`** 与 **`Triangulate Meshes`**，确认 **`Up Axis = Z`**。导出后用 VS Code 打开该 `.usda`，对照第 1 节模板在根 `Xform` 补上 `PhysicsRigidBodyAPI`、`PhysicsMassAPI` 以及一份 `purpose = "guide"` 的碰撞网格。
-:::
-
-::::
 
 <div class="orca-note">
   <p>手里暂无自建模型时，既可以直接拿仓库里的 <code>bowling_pin_sw_mm.stl</code> 体验完整转换，也可以在松应资产库（<code>simassets.orca3d.cn</code>）使用文生 3D / 图生 3D 生成单件道具后再导出处理。</p>
@@ -349,13 +346,13 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 
 单击视口后按方向键 `↑ / ↓ / ← / →` 绕过红色障碍块，推倒 12 块骨牌与终点 3 只保龄球瓶；按 `R` 键后内置资产与本地导入的 USD 资产一同无损复位。
 
-## 8. 挑战任务：把自己的 SolidWorks / Blender 模型放进闯关赛道
+## 8. 挑战任务：把自己的 SolidWorks 模型放进闯关赛道
 
 独立完成入门级综合作品，串联三课技能：
 
-- **导出并转换自建道具**：在 SolidWorks 或 Blender 中自选 1 件简单刚体道具（如自画保龄球瓶、奖杯或积木靶标），按第 2 节导出 `.stl` / `.obj` 并用 `mesh_to_usda.py` 转成物理就绪 `.usda`，导入 ORCA Lab 通过 $z = 0.25\ \mathrm{m}$ 跌落稳定性检验。
+- **导出并转换自建道具**：在 SolidWorks 中自选 1 件简单刚体道具（如自画保龄球瓶、奖杯或积木靶标），按第 2 节导出 `.stl` 并用 `mesh_to_usda.py` 转成物理就绪 `.usda`，导入 ORCA Lab 通过 $z = 0.25\ \mathrm{m}$ 跌落稳定性检验。
 - **完整闯关链路**：将该道具融入个人骨牌障碍赛道终点，实现「方向键控球绕障 → 撞倒骨牌链 → 撞倒自导终点道具 → 按 `R` 一键复位」。
-- **交付清单**：原始 `.stl`/`.obj` 与转换后的 `.usda` 文件、最终赛道场景配置文件、控制脚本与完整通关录屏。
+- **交付清单**：原始 `.stl` 与转换后的 `.usda` 文件、最终赛道场景配置文件、控制脚本与完整通关录屏。
 
 完成入门级后，可进入下一阶段：[中级 · 双足控制与强化学习](../routes/level-2.md)，在 14 自由度双足机器人 MicroDuck 上完成 PD 关节控制、多传感器接入与并行强化学习训练。
 

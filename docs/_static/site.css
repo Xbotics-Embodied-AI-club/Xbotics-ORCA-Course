@@ -368,9 +368,6 @@ html[data-theme="dark"] .bd-article {
     gap: 0.9rem;
     margin: 0;
 }
-.sd-tab-content > .orca-step-shots {
-    margin: 0.75rem 0 1.2rem;
-}
 .orca-step-shots-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.75rem;
