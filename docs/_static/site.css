@@ -157,6 +157,8 @@ html[data-theme="dark"] .bd-article {
 .orca-card-body {
     padding: 0.95rem 1.05rem;
     flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 .orca-card h3 {
     margin: 0.1rem 0 0.35rem !important;
@@ -174,24 +176,30 @@ html[data-theme="dark"] .bd-article {
     color: var(--orca-ink);
     margin-bottom: 0.35rem;
 }
-.orca-takeaway-list {
-    list-style: none;
-    padding: 0 !important;
-    margin: 0.55rem 0 0 !important;
+.orca-outcome-box {
+    margin-top: 0.7rem;
+    padding-top: 0.6rem;
     border-top: 1px dashed var(--orca-line);
-    padding-top: 0.5rem !important;
+}
+.orca-outcome-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--orca-accent);
+    margin-bottom: 0.32rem;
+}
+.orca-outcome-list {
+    margin: 0 !important;
+    padding-left: 1.15rem !important;
     font-size: 0.86rem;
     color: var(--orca-ink);
 }
-.orca-takeaway-list li {
-    margin-bottom: 0.28rem;
+.orca-outcome-list li {
+    margin-bottom: 0.24rem;
     line-height: 1.55;
 }
-.orca-takeaway-list li:last-child {
+.orca-outcome-list li:last-child {
     margin-bottom: 0;
-}
-.orca-takeaway-list strong {
-    color: var(--orca-accent);
 }
 
 /* 课程总览：视觉阶段展示行（左视频 + 右核心产出与单行三课清单） */
@@ -327,13 +335,17 @@ html[data-theme="dark"] .bd-article {
     margin: 1rem 0 1.5rem;
 }
 .orca-compare-item {
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--orca-line);
     border-radius: 0.8rem;
     overflow: hidden;
     background: var(--orca-surface);
 }
 .orca-compare-head {
-    padding: 0.5rem 0.85rem;
+    display: block;
+    padding: 0.56rem 0.85rem;
+    line-height: 1.45;
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--orca-ink);
@@ -346,6 +358,7 @@ html[data-theme="dark"] .bd-article {
     aspect-ratio: 16 / 9;
     object-fit: cover;
     background: #101820;
+    margin-top: auto;
 }
 
 /* 步进高亮操作图 */
@@ -356,22 +369,28 @@ html[data-theme="dark"] .bd-article {
     margin: 1rem 0 1.4rem;
 }
 .orca-step-card {
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--orca-line);
     border-radius: 0.8rem;
     overflow: hidden;
     background: var(--orca-surface);
 }
 .orca-step-head {
-    padding: 0.55rem 0.9rem;
+    display: block;
+    padding: 0.6rem 0.9rem;
+    line-height: 1.45;
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--orca-ink);
     border-bottom: 1px solid var(--orca-line);
+    white-space: nowrap;
 }
 .orca-step-card img {
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 724 / 691;
+    object-fit: cover;
     background: #1b1b1b;
 }
 

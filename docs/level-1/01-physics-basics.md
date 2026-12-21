@@ -4,10 +4,10 @@
 
 <div class="orca-goal-strip">
   <div class="orca-spec-item">
-    <strong>学习目标 · 这节课你能带走</strong>
+    <strong>学习成果</strong>
     <ul>
       <li>在自己电脑上跑通免费仿真器与 39 个云端 3D 资产</li>
-      <li>12 块直排与 16 块转弯骨牌赛道（<code>.json</code> + 录屏）</li>
+      <li>12 块直排与 16 块转弯骨牌赛道（场景配置文件与录屏）</li>
       <li>看懂步长、碰撞外壳、重量与摩擦 4 个底层物理开关</li>
     </ul>
   </div>
@@ -121,21 +121,21 @@ ChatGPT 一类大语言模型能快速成熟，是因为互联网上本来就免
 <div class="orca-grid-3">
   <div class="orca-card">
     <div class="orca-card-body">
-      <span class="orca-kicker">带走 ① · 跑通平台</span>
+      <span class="orca-kicker">学习成果 ① · 跑通平台</span>
       <span class="orca-card-title">本地 ORCA Lab + 39 个免费 3D 资产</span>
       <p>完成账号登录、免费资产包订阅和同步，以后做任何仿真场景都能直接拖资产开干。</p>
     </div>
   </div>
   <div class="orca-card">
     <div class="orca-card-body">
-      <span class="orca-kicker">带走 ② · 第一个可运行作品</span>
+      <span class="orca-kicker">学习成果 ② · 第一个可运行作品</span>
       <span class="orca-card-title">12 块直排 + 16 块 90° 转弯骨牌赛道</span>
-      <p>亲手搭出并保存完整的赛道场景文件（<code>.json</code>）与一次全倒演示录屏，随时打开重放。</p>
+      <p>亲手搭出并保存完整的赛道场景配置文件与一次全倒演示录屏，随时打开重放。</p>
     </div>
   </div>
   <div class="orca-card">
     <div class="orca-card-body">
-      <span class="orca-kicker">带走 ③ · 底层物理直觉</span>
+      <span class="orca-kicker">学习成果 ③ · 底层物理直觉</span>
       <span class="orca-card-title">排查仿真穿模、推不动、打滑的方法</span>
       <p>用 3 组对照实验看清步长、碰撞体、质量和摩擦系数怎样左右结果，遇到仿真异常知道往哪查。</p>
     </div>
@@ -152,10 +152,15 @@ ChatGPT 一类大语言模型能快速成熟，是因为互联网上本来就免
     <div class="orca-card-body">
       <span class="orca-kicker">第 1 件作品 · 入门 01–03（物理仿真基础）</span>
       <span class="orca-card-title">可交互滚球骨牌闯关赛道</span>
-      <ul class="orca-takeaway-list">
-        <li><strong>具体文件</strong>：直排/转弯/障碍赛道 <code>.json</code>、30 行 Python 键盘控球与一键复位脚本、自制双红纹保龄球瓶 <code>.usda</code> 与通关录屏</li>
-        <li><strong>学会的本领</strong>：独立搭建场景、调节物理参数、用 Python 接管仿真时钟，并把外部 3D 模型修好放进仿真器</li>
-      </ul>
+      <div class="orca-outcome-box">
+        <span class="orca-outcome-label">学习成果</span>
+        <ul class="orca-outcome-list">
+          <li>直排、转弯与障碍骨牌赛道场景配置文件与通关录屏</li>
+          <li>30 行 Python 键盘实时控球与一键复位控制脚本</li>
+          <li>自制双红纹保龄球瓶 3D 道具（含缩放与碰撞配置）</li>
+          <li>独立搭场景、调参数、脚本控物与导入外部模型能力</li>
+        </ul>
+      </div>
     </div>
   </div>
   <div class="orca-card">
@@ -163,10 +168,15 @@ ChatGPT 一类大语言模型能快速成熟，是因为互联网上本来就免
     <div class="orca-card-body">
       <span class="orca-kicker">第 2 件作品 · 中级 01–03（双足控制与强化学习）</span>
       <span class="orca-card-title">MicroDuck 复杂地形自主行走策略</span>
-      <ul class="orca-takeaway-list">
-        <li><strong>具体文件</strong>：14 关节控制脚本与跟踪曲线图、斜坡/粗糙/低摩擦组合地形与相机姿态采集脚本、能连续稳走 10 秒以上的强化学习策略权重与多视角视频</li>
-        <li><strong>学会的本领</strong>：听懂并调好关节刚度阻尼，从手动控制一路走到改奖励函数训练强化学习，可直接作课程设计或毕设基线</li>
-      </ul>
+      <div class="orca-outcome-box">
+        <span class="orca-outcome-label">学习成果</span>
+        <ul class="orca-outcome-list">
+          <li>14 关节控制脚本与刚度阻尼跟踪曲线对比图</li>
+          <li>斜坡、粗糙地面与低摩擦地形及相机姿态采集脚本</li>
+          <li>能在复杂地形稳走 10 秒以上的强化学习策略权重</li>
+          <li>从手动调参到改奖励训策略的完整流程，可作毕设基线</li>
+        </ul>
+      </div>
     </div>
   </div>
   <div class="orca-card">
@@ -174,10 +184,15 @@ ChatGPT 一类大语言模型能快速成熟，是因为互联网上本来就免
     <div class="orca-card-body">
       <span class="orca-kicker">第 3 件作品 · 高级 01–03（双臂操作与模仿学习）</span>
       <span class="orca-card-title">双臂药品分拣模仿学习闭环与提分报告</span>
-      <ul class="orca-takeaway-list">
-        <li><strong>具体文件</strong>：免 VR 脚本自动采集并清洗的 ≥50 条分拣数据集、纯实时看图执行的模仿学习（ACT）权重与代码、20 组固定考题的成功率对比与失败归因报告（附 VLA/导航选修代码）</li>
-        <li><strong>学会的本领</strong>：跑通机器人算法岗日常的「采数 → 洗数据 → 训模型 → 定量查错提分」全流程，直接放进简历和 GitHub 作品集</li>
-      </ul>
+      <div class="orca-outcome-box">
+        <span class="orca-outcome-label">学习成果</span>
+        <ul class="orca-outcome-list">
+          <li>免 VR 脚本自动采集并清洗的 ≥50 条双臂分拣数据集</li>
+          <li>纯实时看图执行的模仿学习（ACT）策略（附 VLA/导航）</li>
+          <li>20 组固定考题的成功率对比表与失败归因报告</li>
+          <li>跑通算法岗常用的采数、训练与评测闭环，可写入简历</li>
+        </ul>
+      </div>
     </div>
   </div>
   <div class="orca-card">
@@ -185,10 +200,15 @@ ChatGPT 一类大语言模型能快速成熟，是因为互联网上本来就免
     <div class="orca-card-body">
       <span class="orca-kicker">第 4 件作品 · 特色 01–03（前沿工具与多物理场）</span>
       <span class="orca-card-title">AI 自动搭景、自动评测与底层物理扩展</span>
-      <ul class="orca-takeaway-list">
-        <li><strong>具体文件</strong>：用自然语言指挥 AI 自动搭 8 物体桌面并修穿模的对比报告（MCP）、一套无人值守连跑 10 轮打分的评测模板（Harness）、柔体叠衣/流体倒水对照或自写热传导/电磁求解器源码</li>
-        <li><strong>学会的本领</strong>：告别纯手工搭场景和肉眼盯评测，并具备切入布料、液体和自定义物理引擎开发的起点</li>
-      </ul>
+      <div class="orca-outcome-box">
+        <span class="orca-outcome-label">学习成果</span>
+        <ul class="orca-outcome-list">
+          <li>自然语言 AI 搭 8 物体桌面并修穿模的对比报告（MCP）</li>
+          <li>无人值守连跑 10 轮自动打分的评测模板（Harness）</li>
+          <li>柔体叠衣、流体倒水对照或自写热传导/电磁求解器</li>
+          <li>具备批量造景、持续回归评测与非刚体物理开发起点</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>
@@ -443,7 +463,7 @@ ORCA Lab 默认用米作长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ### 6.2 载入 12 块完整布局、运行与复位
 
-学会摆单个物体后，直接打开仓库里排好的 12 块骨牌布局 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)，点运行选 **`Empty Loop Simulation`**，点停止即可一键回到开局状态：
+学会摆单个物体后，直接打开仓库里排好的 12 块骨牌场景配置文件 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)，点运行选 **`Empty Loop Simulation`**，点停止即可一键回到开局状态：
 
 ::::{tab-set}
 
@@ -456,7 +476,7 @@ ORCA Lab 默认用米作长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   </div>
   <div class="orca-step-bar">
     <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>文件 → 打开布局</button>
-    <button type="button" class="orca-step-btn" data-t="1.8"><span>2</span>选中布局 JSON</button>
+    <button type="button" class="orca-step-btn" data-t="1.8"><span>2</span>选中场景配置文件</button>
     <button type="button" class="orca-step-btn" data-t="4.8"><span>3</span>弹窗确认切换</button>
     <button type="button" class="orca-step-btn" data-t="8.8"><span>4</span>铺开 12 块完整赛道</button>
   </div>
@@ -487,7 +507,7 @@ ORCA Lab 默认用米作长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 <div class="orca-step-shots">
   <div class="orca-step-card">
-    <div class="orca-step-head">第 1 步｜点击顶部工具栏「递归显示」图标，点开底部「碰撞体」</div>
+    <div class="orca-step-head">第 1 步｜点工具栏「递归显示」，展开底部「碰撞体」</div>
     <img src="../_static/media/props-step1.png" alt="点击顶部工具栏递归显示并展开底部碰撞体">
   </div>
   <div class="orca-step-card">
@@ -581,7 +601,7 @@ ORCA Lab 默认用米作长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 - **排布结构**：前段直排 5 块 + 半径 $R = 0.8\ \mathrm{m}$ 圆弧段 6 块 + 后段直排 5 块。
 - **转角与间距**：圆弧段每块比前一块多绕 $z$ 轴旋转 $15^\circ$，相邻间距保持 $d = 0.2\ \mathrm{m}$。
-- **交付与验收**：默认摩擦下一次推倒全部 16 块骨牌，再将地板与骨牌摩擦同降至 $\mu = 0.05$ 复现整排打滑；保存赛道布局 JSON 与运行录屏。
+- **交付与验收**：默认摩擦下一次推倒全部 16 块骨牌，再将地板与骨牌摩擦同降至 $\mu = 0.05$ 复现整排打滑；保存场景配置文件与运行录屏。
 
 <div class="orca-video" style="max-width:780px;">
   <video controls muted loop playsinline preload="metadata">

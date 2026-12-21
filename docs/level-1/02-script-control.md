@@ -10,10 +10,10 @@
 
 <div class="orca-goal-strip">
   <div class="orca-spec-item">
-    <strong>学习目标 · 这节课你能带走</strong>
+    <strong>学习成果</strong>
     <ul>
-      <li>可运行的最小主循环与键盘控球脚本（<code>01/02_*.py</code>）</li>
-      <li>平地红色障碍赛道布局（<code>domino-obstacle-scene.json</code>）</li>
+      <li>可运行的最小主循环与键盘控球 Python 脚本</li>
+      <li>平地红色障碍骨牌赛道场景配置文件</li>
       <li>用 Python 接管步长、实时施力清零与一键复位的本领</li>
     </ul>
   </div>
