@@ -365,30 +365,36 @@ html[data-theme="dark"] .bd-article {
 .orca-step-shots {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem;
-    margin: 1rem 0 1.4rem;
-}
-.sd-tab-content .orca-step-shots {
-    margin: 0.6rem 0 0.2rem;
     gap: 0.9rem;
+    margin: 0;
+}
+.orca-step-shots-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
 }
 .orca-step-card {
     display: flex;
     flex-direction: column;
     border: 1px solid var(--orca-line);
-    border-radius: 0.8rem;
+    border-radius: 0.65rem;
     overflow: hidden;
     background: var(--orca-surface);
 }
 .orca-step-head {
     display: block;
-    padding: 0.6rem 0.9rem;
+    padding: 0.52rem 0.78rem;
     line-height: 1.45;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: var(--orca-ink);
     border-bottom: 1px solid var(--orca-line);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.orca-step-shots-3 .orca-step-head {
+    padding: 0.48rem 0.62rem;
+    font-size: 0.8rem;
 }
 .orca-step-card img {
     display: block;
@@ -396,41 +402,112 @@ html[data-theme="dark"] .bd-article {
     aspect-ratio: 724 / 691;
     object-fit: cover;
     background: #1b1b1b;
+    cursor: zoom-in;
+    transition: opacity 0.15s ease;
+}
+.orca-step-shots-1610 .orca-step-card img {
+    aspect-ratio: 16 / 10;
+}
+.orca-step-card img:hover {
+    opacity: 0.94;
 }
 
-/* 步进视频播放器（全宽视频 + 可点击步骤导航条） */
+/* 统一操作指引容器（支持视频版 / 图文版二选一） */
 .orca-step-player {
     margin: 1rem 0 1.5rem;
+    border: 1px solid var(--orca-line);
+    border-radius: 0.8rem;
+    overflow: hidden;
+    background: var(--orca-surface);
 }
 .sd-tab-content .orca-step-player {
-    margin: 0.65rem 0 0;
+    margin: 0.5rem 0 0;
+}
+.orca-guide-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.48rem 0.8rem;
+    border-bottom: 1px solid var(--orca-line);
+    background: var(--orca-surface);
+}
+.orca-guide-hint {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--orca-muted);
+}
+.orca-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.18rem;
+    padding: 0.16rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--orca-line);
+    background: #ffffff;
+}
+html[data-theme="dark"] .orca-mode-switch {
+    background: #0f172a;
+}
+.orca-mode-btn {
+    padding: 0.24rem 0.78rem;
+    border: none;
+    border-radius: 0.36rem;
+    background: transparent;
+    color: var(--orca-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.orca-mode-btn:hover {
+    color: var(--orca-ink);
+}
+.orca-mode-btn.is-active {
+    background: var(--orca-accent);
+    color: #ffffff;
+}
+html[data-theme="dark"] .orca-mode-btn.is-active {
+    background: #2563eb;
+    color: #ffffff;
+}
+.orca-pane-video[hidden],
+.orca-pane-image[hidden] {
+    display: none !important;
+}
+.orca-pane-image {
+    padding: 0.85rem;
+    background: var(--pst-color-background);
 }
 .orca-step-player .orca-video {
     margin: 0;
-    border-radius: 0.75rem 0.75rem 0 0;
+    border-radius: 0;
     box-shadow: none;
 }
 .orca-step-bar {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
     gap: 0.45rem;
-    padding: 0.65rem 0.75rem;
+    padding: 0.58rem 0.7rem;
     background: var(--orca-surface);
-    border: 1px solid var(--orca-line);
-    border-top: none;
-    border-radius: 0 0 0.75rem 0.75rem;
+    border-top: 1px solid var(--orca-line);
 }
 .orca-step-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 0.4rem;
-    padding: 0.34rem 0.7rem;
+    min-width: 0;
+    padding: 0.36rem 0.58rem;
     border-radius: 0.45rem;
     border: 1px solid var(--orca-line);
     background: #ffffff;
     color: var(--orca-ink);
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     cursor: pointer;
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
@@ -446,12 +523,13 @@ html[data-theme="dark"] .orca-step-btn.is-active {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.25rem;
-    height: 1.25rem;
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
     border-radius: 50%;
     background: var(--orca-line);
     color: var(--orca-ink);
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 700;
 }
 .orca-step-btn:hover {
@@ -465,6 +543,36 @@ html[data-theme="dark"] .orca-step-btn.is-active {
 .orca-step-btn.is-active span {
     background: rgba(255, 255, 255, 0.25);
     color: #ffffff;
+}
+
+/* 图文版点击放大查看弹层 */
+.orca-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 1.5rem;
+    background: rgba(10, 16, 28, 0.88);
+    cursor: zoom-out;
+}
+.orca-lightbox[hidden] {
+    display: none !important;
+}
+.orca-lightbox img {
+    max-width: min(94vw, 1180px);
+    max-height: 82vh;
+    border-radius: 0.6rem;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.5);
+}
+.orca-lightbox-cap {
+    color: #f1f5f9;
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-align: center;
 }
 
 /* UI 6 区图例与场景参数条 */
@@ -618,9 +726,21 @@ html[data-theme="dark"] .orca-step-btn.is-active {
 
 @media (max-width: 860px) {
     .orca-grid-2, .orca-grid-3, .orca-compare, .orca-shots,
-    .orca-stage, .orca-step-shots, .orca-split-geom,
+    .orca-stage, .orca-step-shots, .orca-step-shots-3, .orca-split-geom,
     .orca-legend-6, .orca-spec-strip, .orca-goal-strip {
         grid-template-columns: minmax(0, 1fr);
+    }
+    .orca-step-head {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+    .orca-step-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .orca-guide-bar {
+        flex-wrap: wrap;
+        gap: 0.45rem;
     }
     .orca-stage-list li { white-space: normal; }
     .orca-frames, .orca-flow {

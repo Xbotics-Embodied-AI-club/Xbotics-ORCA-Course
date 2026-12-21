@@ -105,17 +105,46 @@ def Xform "BowlingPin" (
 
 通过菜单 **`资产 → 导入本地资产…`** 导入 `.usda` 文件时，ORCA Lab 26.11.1 会解析层级、材质和物理碰撞体，并默认勾选 **`过滤 Guide 网格`**，使 `purpose = "guide"` 的碰撞网格只参与物理计算而不参与渲染：
 
-<div class="orca-step-player">
-  <div class="orca-video">
-    <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-op-import-usd.jpg">
-      <source src="../_static/media/l3-op-import-usd.mp4" type="video/mp4">
-    </video>
+<div class="orca-step-player" data-mode="video">
+  <div class="orca-guide-bar">
+    <span class="orca-guide-hint">操作指引（按阅读习惯二选一）</span>
+    <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
+      <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
+      <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
+    </div>
   </div>
-  <div class="orca-step-bar">
-    <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>资产 → 导入本地资产</button>
-    <button type="button" class="orca-step-btn" data-t="6.5"><span>2</span>选中 bowling_pin_ready</button>
-    <button type="button" class="orca-step-btn" data-t="11.2"><span>3</span>核对 Guide 过滤并导入</button>
-    <button type="button" class="orca-step-btn" data-t="25.5"><span>4</span>本地导入栏查看资产</button>
+  <div class="orca-pane-video">
+    <div class="orca-video">
+      <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-op-import-usd.jpg">
+        <source src="../_static/media/l3-op-import-usd.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="orca-step-bar">
+      <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>导入本地资产</button>
+      <button type="button" class="orca-step-btn" data-t="6.5"><span>2</span>选球瓶文件</button>
+      <button type="button" class="orca-step-btn" data-t="11.2"><span>3</span>核对过滤并导入</button>
+      <button type="button" class="orca-step-btn" data-t="25.5"><span>4</span>本地导入栏查看</button>
+    </div>
+  </div>
+  <div class="orca-pane-image" hidden>
+    <div class="orca-step-shots orca-step-shots-1610">
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 1 步｜点顶部菜单「资产 → 导入本地资产」</div>
+        <img src="../_static/media/steps/l3-import-1.jpg" alt="点击顶部菜单资产选择导入本地资产" loading="lazy">
+      </div>
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 2 步｜选中 <code>bowling_pin_ready.usda</code> 打开</div>
+        <img src="../_static/media/steps/l3-import-2.jpg" alt="在文件选择窗口选中 bowling_pin_ready.usda 并打开" loading="lazy">
+      </div>
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 3 步｜核对「过滤 Guide 网格」并点导入</div>
+        <img src="../_static/media/steps/l3-import-3.jpg" alt="确认场景大纲、命名空间与过滤 Guide 网格勾选后点击导入" loading="lazy">
+      </div>
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 4 步｜在底部「本地导入」栏查看球瓶资产</div>
+        <img src="../_static/media/steps/l3-import-4.jpg" alt="在底部资产栏本地导入分类下找到 bowling_pin_ready 资产" loading="lazy">
+      </div>
+    </div>
   </div>
 </div>
 

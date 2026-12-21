@@ -119,17 +119,46 @@ uv run python level-01/scripts/01_minimal_loop.py --time-step 0.06
 
 载入障碍赛道 [`level-01/layouts/domino-obstacle-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-obstacle-scene.json)，以「无仿真程序（手动启动）」运行后从终端连入脚本：
 
-<div class="orca-step-player">
-  <div class="orca-video">
-    <video controls muted loop playsinline preload="metadata" poster="../_static/media/l2-op-manual-start.jpg">
-      <source src="../_static/media/l2-op-manual-start.mp4" type="video/mp4">
-    </video>
+<div class="orca-step-player" data-mode="video">
+  <div class="orca-guide-bar">
+    <span class="orca-guide-hint">操作指引（按阅读习惯二选一）</span>
+    <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
+      <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
+      <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
+    </div>
   </div>
-  <div class="orca-step-bar">
-    <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>点绿色运行按钮</button>
-    <button type="button" class="orca-step-btn" data-t="2.8"><span>2</span>选「无仿真程序」启动</button>
-    <button type="button" class="orca-step-btn" data-t="13.5"><span>3</span>终端连入控球绕障</button>
-    <button type="button" class="orca-step-btn" data-t="26.8"><span>4</span>按 R 复位并停止仿真</button>
+  <div class="orca-pane-video">
+    <div class="orca-video">
+      <video controls muted loop playsinline preload="metadata" poster="../_static/media/l2-op-manual-start.jpg">
+        <source src="../_static/media/l2-op-manual-start.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="orca-step-bar">
+      <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>点绿色运行按钮</button>
+      <button type="button" class="orca-step-btn" data-t="2.8"><span>2</span>选无仿真程序</button>
+      <button type="button" class="orca-step-btn" data-t="13.5"><span>3</span>终端连入绕障</button>
+      <button type="button" class="orca-step-btn" data-t="26.8"><span>4</span>按 R 复位停止</button>
+    </div>
+  </div>
+  <div class="orca-pane-image" hidden>
+    <div class="orca-step-shots orca-step-shots-1610">
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 1 步｜点右上角绿色「运行」按钮</div>
+        <img src="../_static/media/steps/l2-manual-1.jpg" alt="点击右上角绿色运行按钮打开启动弹窗" loading="lazy">
+      </div>
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 2 步｜选「无仿真程序（手动启动）」并启动</div>
+        <img src="../_static/media/steps/l2-manual-2.jpg" alt="选中无仿真程序手动启动并点击启动按钮" loading="lazy">
+      </div>
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 3 步｜终端连入脚本，键盘绕障推倒骨牌</div>
+        <img src="../_static/media/steps/l2-manual-3.jpg" alt="进入运行时模式后运行脚本键盘控球绕障推倒全部骨牌" loading="lazy">
+      </div>
+      <div class="orca-step-card">
+        <div class="orca-step-head">第 4 步｜按 <code>R</code> 一键复位，点右上角「停止」</div>
+        <img src="../_static/media/steps/l2-manual-4.jpg" alt="按 R 键无损复位全场景后点击停止退出运行" loading="lazy">
+      </div>
+    </div>
   </div>
 </div>
 
