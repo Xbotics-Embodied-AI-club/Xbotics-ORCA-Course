@@ -141,24 +141,47 @@ def Xform "BowlingPin" (
 ::::{tab-set}
 
 :::{tab-item} ① SolidWorks / CAD 导出 STL 转 USDA
-**第 1 步｜在 SolidWorks 中导出 `.stl`**
+**第 1 步｜在 SolidWorks 中导出 `.stl`**（点击任意步骤图可放大查看）
 
-1. 尽量把零件的参考坐标系设为 **Z 轴朝上**（若原模型为 Y 轴朝上，下一步加 `--up-axis Y` 即可自动翻正）。
-2. 点击顶部菜单 **`文件 → 另存为`**，保存类型选 **`STL (*.stl)`**，再点击窗口下方的 **`选项…`** 按钮，按表核对四项设置：
+<div class="orca-step-shots orca-step-shots-1610">
+  <div class="orca-step-card">
+    <div class="orca-step-head">第 1 步｜File → Save As（文件 → 另存为）</div>
+    <img src="../_static/media/steps/sw-export-1.jpg" alt="在 SolidWorks 中打开零件并点击 File 菜单下的 Save As" loading="lazy">
+  </div>
+  <div class="orca-step-card">
+    <div class="orca-step-head">第 2 步｜类型选 STL (*.stl)，点 Options…</div>
+    <img src="../_static/media/steps/sw-export-2.jpg" alt="在另存为窗口将保存类型切换为 STL 并点击 Options 按钮" loading="lazy">
+  </div>
+  <div class="orca-step-card">
+    <div class="orca-step-head">第 3 步｜设 Binary / 毫米 / Fine 与原点选项</div>
+    <img src="../_static/media/steps/sw-export-3.jpg" alt="在 STL 输出选项中设置 Binary、Millimeters、Fine 并勾选不转换到正坐标空间" loading="lazy">
+  </div>
+  <div class="orca-step-card">
+    <div class="orca-step-head">第 4 步｜核对三角面数与二进制格式后点 Yes</div>
+    <img src="../_static/media/steps/sw-export-4.jpg" alt="在 SolidWorks STL 网格预览弹窗中核对三角面数与二进制格式后点击 Yes 保存" loading="lazy">
+  </div>
+</div>
+
+按上图第 3 步核对四项关键导出设置（中英文界面对应）：
 
 | SolidWorks STL 选项 | 推荐设置 | 原因 |
 | --- | --- | --- |
-| **输出为** | `二进制（Binary）` | 体积小、读取快（转换脚本同样兼容 ASCII） |
-| **单位** | `毫米`（或 `米`） | 记住所选单位，下一步通过 `--unit mm` / `--unit m` 精确换算 |
-| **分辨率** | `精细`（或自定义控制在 5000 面以内） | 曲面圆滑且凸分解耗时短 |
-| **输出坐标系** | **勾选「不将 STL 输出数据转换到正坐标空间」** | 防止 SolidWorks 自动平移模型导致原点漂移 |
+| **输出为（Output as）** | `Binary`（二进制） | 体积小、读取快（转换脚本同样兼容 ASCII） |
+| **单位（Unit）** | `Millimeters`（毫米）或 `Meters`（米） | 记住所选单位，下一步用 `--unit mm` / `--unit m` 精确换算 |
+| **分辨率（Resolution）** | `Fine`（精细） | 曲面圆滑，单件约数千面，凸分解耗时短 |
+| **输出坐标** | 勾选 **`Do not translate STL output data to positive space`**（不将 STL 输出数据转换到正坐标空间） | 保留模型原始原点，防止导出时自动平移 |
 
 **第 2 步｜一行命令转为物理就绪 `.usda`**
 
-仓库已提供纯 Python 转换脚本 [`level-01/scripts/mesh_to_usda.py`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/scripts/mesh_to_usda.py)（零额外插件依赖），以及按 SolidWorks 毫米标准导出的示例文件 [`level-01/assets/bowling_pin_sw_mm.stl`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_sw_mm.stl)。把输入路径换成你自己的 `.stl` 即可直接生成：
+仓库已提供纯 Python 转换脚本 [`level-01/scripts/mesh_to_usda.py`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/scripts/mesh_to_usda.py)（零额外插件依赖），以及毫米级示例文件 [`level-01/assets/bowling_pin_sw_mm.stl`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_sw_mm.stl)。SolidWorks 默认建模坐标系通常为 **Y 轴朝上**（如图左下角坐标系），转换自己导出的零件时传入 **`--up-axis Y`** 即可自动旋正为 ORCA Lab 的 Z 轴朝上；仓库示例 `bowling_pin_sw_mm.stl` 已预先设为 Z 轴朝上：
 
 ```bash
-# 将 SolidWorks 毫米级 STL 转为米制、Z 轴朝上、质量 0.10 kg、带凸分解碰撞体的 .usda
+# 转换自己从 SolidWorks 默认坐标系（mm、Y 轴朝上）导出的零件：
+uv run python level-01/scripts/mesh_to_usda.py my_part.stl \
+    --unit mm --up-axis Y --mass 0.10 --name MyPart \
+    --out level-01/assets/my_part_ready.usda
+
+# 或直接试跑仓库自带的 Z 轴朝上毫米示例：
 uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm.stl \
     --unit mm --up-axis Z --mass 0.10 --name BowlingPinSW \
     --out level-01/assets/bowling_pin_sw_ready.usda
