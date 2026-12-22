@@ -144,6 +144,82 @@ def bind_microduck(env: OrcaGymEulerEnv, preferred_prefix: str = "") -> DuckBind
     )
 
 
+def bind_all_microducks(env: OrcaGymEulerEnv) -> list[DuckBinding]:
+    """发现并绑定当前 ORCA Lab 场景中的全部 MicroDuck 机器人（按名称排序）。"""
+    act_names = list(env.model.get_actuator_dict().keys())
+    prefixes = sorted({an[: -len("_left_hip_yaw")] for an in act_names if an.endswith("_left_hip_yaw")})
+    if not prefixes:
+        raise RuntimeError(
+            "当前 ORCA Lab 场景未找到 MicroDuck 机器人，请先载入 level-02/layouts/ 中的 MicroDuck 布局。"
+        )
+    return [bind_microduck(env, preferred_prefix=p) for p in prefixes]
+
+
+def reset_ducks(
+    env: OrcaGymEulerEnv,
+    ducks: Sequence[DuckBinding],
+    poses: Sequence[tuple[Sequence[float], float]],
+    joint_pose: np.ndarray = DEFAULT_POSE,
+) -> None:
+    """将场景中的多只 MicroDuck 同时复位到指定位置、偏航角与标准站姿，并清空速度。"""
+    env.reset_simulation()
+    qpos = env.data.qpos.copy()
+    for duck, (root_xyz, yaw_rad) in zip(ducks, poses):
+        cy, sy = np.cos(0.5 * yaw_rad), np.sin(0.5 * yaw_rad)
+        qpos[duck.root_qpos_adr : duck.root_qpos_adr + 7] = [
+            float(root_xyz[0]),
+            float(root_xyz[1]),
+            float(root_xyz[2]),
+            float(cy),
+            0.0,
+            0.0,
+            float(sy),
+        ]
+        qpos[duck.qpos_indices] = np.asarray(joint_pose, dtype=np.float64)
+    env.set_joint_qpos(qpos)
+    env.set_joint_qvel(np.zeros_like(env.data.qvel))
+    env.mj_forward()
+    env.render()
+
+
+def pd_ctrl_multi(
+    env: OrcaGymEulerEnv,
+    ducks: Sequence[DuckBinding],
+    q_targets: Sequence[np.ndarray],
+    kps: Sequence[float],
+    kds: Sequence[float],
+    tau_limit: float = DEFAULT_TAU_LIMIT,
+) -> tuple[np.ndarray, list[np.ndarray]]:
+    """同时计算多只 MicroDuck 的软件 PD 控制量并合并为一条执行器输入向量。"""
+    ctrl = np.zeros(env.model.nu, dtype=np.float32)
+    taus: list[np.ndarray] = []
+    for duck, q_t, kp, kd in zip(ducks, q_targets, kps, kds):
+        q = env.data.qpos[duck.qpos_indices]
+        dq = env.data.qvel[duck.qvel_indices]
+        tau = np.clip(kp * (q_t - q) - kd * dq, -tau_limit, tau_limit)
+        ctrl[duck.actuator_indices] = (q + tau).astype(np.float32)
+        taus.append(tau)
+    return ctrl, taus
+
+
+def step_pd_substeps(
+    env: OrcaGymEulerEnv,
+    ducks: Sequence[DuckBinding],
+    q_targets: Sequence[np.ndarray],
+    kps: Sequence[float],
+    kds: Sequence[float],
+    tau_limit: float = DEFAULT_TAU_LIMIT,
+    substeps: int = FRAME_SKIP,
+) -> list[np.ndarray]:
+    """以 200 Hz 逐子步刷新软件 PD 力矩并推进物理，避免 20 ms 内单位增益偏置产生寄生刚度。"""
+    last_taus: list[np.ndarray] = []
+    for _ in range(substeps):
+        ctrl, last_taus = pd_ctrl_multi(env, ducks, q_targets, kps, kds, tau_limit=tau_limit)
+        env.do_simulation(ctrl, 1)
+    env.render()
+    return last_taus
+
+
 def reset_duck(
     env: OrcaGymEulerEnv,
     duck: DuckBinding,

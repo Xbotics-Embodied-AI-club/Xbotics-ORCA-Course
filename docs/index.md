@@ -42,15 +42,15 @@
     <img src="_static/media/l2_microduck_swarm.jpg" alt="中级 MicroDuck 纯仿真运动控制">
     <div class="orca-card-body">
       <span class="orca-kicker">中级 · 第 4–6 课</span>
-      <h3><a href="level-2/01-joint-pd-control.html">MicroDuck 双足复杂地形行走</a></h3>
-      <p>让 14 关节双足小鸭子先听指挥动起来，再接相机与传感学会走过斜坡滑地。</p>
+      <h3><a href="level-2/01-joint-pd-control.html">MicroDuck 双足运控、特技与 AI 编舞</a></h3>
+      <p>从三鸭同屏 PD 调参起步，搭组合越野赛道接多传感，最终玩转踢球、前滚翻、在线编舞齐舞与 5 分钟从零训练。</p>
       <div class="orca-outcome-box">
         <span class="orca-outcome-label">学习成果</span>
         <ul class="orca-outcome-list">
-          <li>14 关节控制脚本与刚度阻尼跟踪曲线对比图</li>
-          <li>斜坡、粗糙地面与低摩擦组合地形及多传感采集脚本</li>
-          <li>可在复杂地形连续稳走 10 秒以上的强化学习策略权重</li>
-          <li>走通双足控制与强化学习全流程，用于毕设或面试</li>
+          <li>三机同屏 PD 擂台脚本、跟踪曲线对比图与三鸭编队人浪舞</li>
+          <li>带起终点门架的斜坡、凸丘与蓝冰组合赛道及三路同步传感脚本</li>
+          <li>5 合 1 多技能策略回放、在线编舞 3 鸭齐舞与 5 分钟自研 ONNX 策略</li>
+          <li>走通双足控制与强化学习全流程，用于毕设、竞赛或面试作品集</li>
         </ul>
       </div>
     </div>

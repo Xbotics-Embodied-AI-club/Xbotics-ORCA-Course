@@ -1880,6 +1880,7 @@ dependencies = [
     { name = "av" },
     { name = "matplotlib" },
     { name = "msgpack" },
+    { name = "mujoco" },
     { name = "numba" },
     { name = "onnxruntime" },
     { name = "orca-gym" },
@@ -1890,7 +1891,6 @@ dependencies = [
 
 [package.optional-dependencies]
 rl = [
-    { name = "mujoco" },
     { name = "mujoco-warp" },
     { name = "onnx" },
     { name = "torch" },
@@ -1902,7 +1902,7 @@ requires-dist = [
     { name = "av", specifier = "==19.0.2" },
     { name = "matplotlib", specifier = ">=3.9" },
     { name = "msgpack", specifier = ">=1.2.4" },
-    { name = "mujoco", marker = "extra == 'rl'", specifier = ">=3.5.0" },
+    { name = "mujoco", specifier = ">=3.5.0" },
     { name = "mujoco-warp", marker = "extra == 'rl'", specifier = ">=3.5.0" },
     { name = "numba" },
     { name = "onnx", marker = "extra == 'rl'", specifier = ">=1.16" },

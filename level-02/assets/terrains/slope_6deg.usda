@@ -15,8 +15,8 @@ def Xform "Slope6Deg"
             def Shader "Shader"
             {
                 uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.860, 0.540, 0.240)
-                float inputs:roughness = 0.72
+                color3f inputs:diffuseColor = (0.880, 0.560, 0.200)
+                float inputs:roughness = 0.65
                 token outputs:surface
             }
         }

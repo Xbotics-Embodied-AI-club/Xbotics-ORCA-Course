@@ -1,0 +1,182 @@
+{
+    "version": "4.0",
+    "level": {
+        "name": "orcalab_day",
+        "path": "orcalab_day",
+        "package_reference": {
+            "name": "OrcaLab Engine",
+            "tech_name": "__engine__",
+            "author": "",
+            "project_name": ""
+        }
+    },
+    "viewport_camera_transform": {
+        "position": [
+            0.46,
+            -0.74,
+            0.29
+        ],
+        "rotation": [
+            0.9880829416735611,
+            -0.12500822142433518,
+            -0.011271984294054122,
+            0.08909538327052005
+        ]
+    },
+    "actors": [
+        {
+            "name": "duck_000",
+            "path": "/duck_000",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.125
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": 1.0
+            },
+            "asset_path": "assets/cb9b36b102080fdd/default_project/prefabs/robot_allcollisions_usda"
+        },
+        {
+            "name": "soccer_ball",
+            "path": "/soccer_ball",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    0.095,
+                    -0.042,
+                    0.036
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": 0.23
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/sphere_usda"
+        },
+        {
+            "name": "target_pin_01",
+            "path": "/target_pin_01",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    0.35,
+                    -0.06,
+                    0.095
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865476,
+                    0.0
+                ],
+                "scale": 0.14
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "target_pin_02",
+            "path": "/target_pin_02",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    0.43,
+                    -0.11,
+                    0.095
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865476,
+                    0.0
+                ],
+                "scale": 0.14
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "target_pin_03",
+            "path": "/target_pin_03",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    0.43,
+                    -0.01,
+                    0.095
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865476,
+                    0.0
+                ],
+                "scale": 0.14
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "target_pin_04",
+            "path": "/target_pin_04",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    0.51,
+                    -0.16,
+                    0.095
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865476,
+                    0.0
+                ],
+                "scale": 0.14
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        },
+        {
+            "name": "target_pin_05",
+            "path": "/target_pin_05",
+            "type": "AssetActor",
+            "transform": {
+                "position": [
+                    0.51,
+                    0.04,
+                    0.095
+                ],
+                "rotation": [
+                    0.7071067811865476,
+                    0.0,
+                    -0.7071067811865476,
+                    0.0
+                ],
+                "scale": 0.14
+            },
+            "asset_path": "assets/e071469a36d3c8aa/default_project/prefabs/cuboid_usda"
+        }
+    ],
+    "package_references": [
+        {
+            "name": "robot_allcollisions_colour",
+            "tech_name": "robot_allcollisions_colour",
+            "author": "admin_test",
+            "project_name": "default_project"
+        },
+        {
+            "name": "新手实例库配套资产",
+            "tech_name": "orcaplaygroundassets",
+            "author": "Orca",
+            "project_name": "default_project"
+        }
+    ]
+}

@@ -188,7 +188,7 @@ def Xform "BowlingPin" (
 | **输出为（Output as）** | `Binary`（二进制） | 体积小、读取快（转换脚本同样兼容 ASCII） |
 | **单位（Unit）** | `Millimeters`（毫米）或 `Meters`（米） | 记住所选单位，下一步用 `--unit mm` / `--unit m` 精确换算 |
 | **分辨率（Resolution）** | `Fine`（精细） | 曲面圆滑，单件约数千面，凸分解耗时短 |
-| **输出坐标** | 勾选 **`Do not translate STL output data to positive space`**（不将 STL 输出数据转换到正坐标空间） | 保留模型原始原点，防止导出时自动平移 |
+| **输出坐标** | 勾选 `Do not translate STL output data to positive space`（不将 STL 输出数据转换到正坐标空间） | 保留模型原始原点，防止导出时自动平移 |
 
 **第 2 步｜一行命令转为物理就绪 `.usda`**
 

@@ -33,9 +33,9 @@ uv run orcalab
 - `level-01/layouts/`：入门 01–03 实测场景布局（`domino-scene.json`、`domino-ice-scene.json`、`domino-turn-scene.json`、`domino-obstacle-scene.json`、`domino-capstone-scene.json`）。
 - `level-01/scripts/`：入门 02 可运行控制脚本（`01_minimal_loop.py` 最小主循环与步长对照、`02_keyboard_ball.py` 键盘绕障控球与一键复位）。
 - `level-01/assets/`：入门 03 外部 OpenUSD 保龄球瓶模型对照（`bowling_pin_raw.usda` 未校准原件与 `bowling_pin_ready.usda` 物理标定件）。
-- `level-02/layouts/`：中级 01–03 实测 MicroDuck 场景布局（`microduck-flat.json`、`microduck-terrain.json`）。
-- `level-02/scripts/`：中级 01–03 公共模块与实测脚本（`duck_common.py`、`01_pd_tuning.py`、`02_keyboard_pose.py`、`03_build_terrains.py`、`04_terrain_sensors.py`、`05_play_onnx.py`、`06_train_ppo.py`）。
-- `level-02/assets/` 与 `level-02/policies/`：MicroDuck MJCF 模型、严格凸体化组合地形 `.usda` 与标准/异常/课堂冒烟 ONNX 策略权重。
+- `level-02/layouts/`：中级 01–03 实测 MicroDuck 场景布局（`microduck-flat.json`、`microduck-arena.json`、`microduck-terrain.json`、`microduck-skills.json`）。
+- `level-02/scripts/`：中级 01–03 公共模块与实测脚本（`duck_common.py`、`01_pd_tuning.py`、`02_keyboard_pose.py`、`03_build_terrains.py`、`04_terrain_sensors.py`、`05_play_onnx.py`、`06_train_ppo.py`、`07_dance_mimic.py`）。
+- `level-02/assets/`、`level-02/policies/` 与 `level-02/motions/`：MicroDuck MJCF 模型、严格凸体化组合地形 `.usda`、行走/多技能/SuperMimic ONNX 策略权重与 `.mdm` 舞蹈编排曲目。
 
 ## 本地构建文档
 

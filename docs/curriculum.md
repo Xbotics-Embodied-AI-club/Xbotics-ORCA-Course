@@ -28,12 +28,12 @@
   </div>
   <div class="orca-stage-body">
     <span class="orca-kicker">中级 · 双足控制与强化学习（3 课）</span>
-    <h3><a href="level-2/01-joint-pd-control.html">MicroDuck 复杂地形强化学习行走</a></h3>
-    <p>围绕 14 关节双足小鸭子，从关节控制走到自己学会走复杂地形。</p>
+    <h3><a href="level-2/01-joint-pd-control.html">MicroDuck 双足运控、多技能特技与 AI 编舞</a></h3>
+    <p>围绕 14 关节双足小鸭子，从三鸭同屏 PD 调参走到踢球、前滚翻、在线编舞齐舞与复杂地形自主穿越。</p>
     <ul class="orca-stage-list">
-      <li><strong>01</strong> <a href="level-2/01-joint-pd-control.html">关节与运动控制</a>：14 关节限位与刚度阻尼调优</li>
-      <li><strong>02</strong> <a href="level-2/02-terrain-sensors.html">地形与多传感器</a>：斜坡滑地与相机、姿态反馈</li>
-      <li><strong>03</strong> <a href="level-2/03-rl-locomotion.html">强化学习与回放</a>：并行训练行走策略与闭环回放</li>
+      <li><strong>01</strong> <a href="level-2/01-joint-pd-control.html">关节与运动控制</a>：14 关节限位、三鸭同屏 PD 擂台与人浪舞</li>
+      <li><strong>02</strong> <a href="level-2/02-terrain-sensors.html">地形与多传感器</a>：门架组合赛道与头载相机、IMU、足力反馈</li>
+      <li><strong>03</strong> <a href="level-2/03-rl-locomotion.html">多技能 RL 与编舞</a>：踢球/前滚翻/起身、3 鸭 SuperMimic 齐舞与 5 分钟从零训练</li>
     </ul>
   </div>
 </div>
