@@ -80,7 +80,9 @@ $$
 
 最小主循环脚本见 [`level-01/scripts/01_minimal_loop.py`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/scripts/01_minimal_loop.py)，核心代码如下：
 
-```python
+```{code-block} python
+:caption: level-01/scripts/01_minimal_loop.py（最小主循环节选）
+
 import numpy as np
 from orca_gym.environment.euler.orca_gym_euler_env import OrcaGymEulerEnv
 
@@ -225,9 +227,11 @@ uv run python level-01/scripts/01_minimal_loop.py --time-step 0.06
   </div>
 </div>
 
-<div class="orca-note">
-  <p>需要提高仿真速度时，可以增加并行环境数，或增大 <code>frame_skip</code> 降低渲染频率；物理步长不宜随意调大，刚体操作与双足接触通常保持在 \(\Delta t \in [0.001,\ 0.002]\ \mathrm{s}\)。</p>
-</div>
+:::{admonition} 仿真提速原则：不要随意调大物理步长
+:class: important
+
+需要提高仿真速度时，可以增加并行环境数，或增大 `frame_skip` 降低渲染频率；物理步长不宜随意调大，刚体操作与双足接触通常保持在 $\Delta t \in [0.001,\ 0.002]\ \mathrm{s}$。
+:::
 
 ### 3.3 切换到障碍赛道，用键盘控球
 
@@ -240,9 +244,17 @@ uv run python level-01/scripts/01_minimal_loop.py --time-step 0.06
 | `R` | 清空外力并瞬时复位全场景 | `clear_all_forces()` + `reset_simulation()` |
 | `Esc` | 清空外力并退出脚本 | 释放连接，不关闭 ORCA Lab |
 
-ORCA Lab 用 **`鼠标右键 + W/A/S/D`** 控制视角移动，控球脚本因此采用方向键，调整视角时不会误推小球。脚本通过 `KeyboardInput(KeyboardInputSourceType.ORCASTUDIO, addr)` 直接读取视口按键，不需要另开窗口。主循环中读键、复位、施力与松键清零的代码如下：
+:::{admonition} 视角移动与键盘焦点说明
+:class: tip
 
-```python
+ORCA Lab 用 **`鼠标右键 + W/A/S/D`** 控制视角移动，控球脚本因此采用方向键，调整视角时不会误推小球。脚本通过 `KeyboardInput(KeyboardInputSourceType.ORCASTUDIO, addr)` 直接读取视口按键，运行后请**左键单击一次三维视口**让其获得键盘焦点。
+:::
+
+主循环中读键、复位、施力与松键清零的代码如下：
+
+```{code-block} python
+:caption: level-01/scripts/02_keyboard_ball.py（键盘读取、施力与复位节选）
+
 # 读取视口实时按键，并计算单位化后的水平推力 (Fx, Fy, 0)
 keyboard.update()
 keys = keyboard.get_state()
@@ -384,21 +396,25 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0 --no-clear-force
 ## 6. 学习支持
 
 :::{dropdown} 运行脚本报错无法连接 localhost:50051
+:icon: question
 - **原因**：ORCA Lab 未启动仿真，或启动时选了 `Empty Loop Simulation` 占用本地仿真通道。
 - **处理**：点击右上角「停止」，重新点击「运行」并按第 3.1 节选中 **`无仿真程序（手动启动）`**，待左下角显示 `运行时模式 (RunTime)` 后再运行脚本。
 :::
 
 :::{dropdown} 终端已连上，但按方向键小球不动
+:icon: question
 - **原因**：键盘焦点停留在终端窗口，ORCA Lab 视口未收到按键事件。
 - **处理**：左键单击一次 ORCA Lab 三维视口空白处，再按 `↑ / ↓ / ← / →` 控球（按住右键加 `W/A/S/D` 用于移动摄像机，不影响小球）。
 :::
 
 :::{dropdown} 按 R 复位后小球立刻自己滑走
+:icon: question
 - **原因**：`reset_simulation()` 只重置位置与速度，不清空已写入的外力缓存。
 - **处理**：复位前先调用 `env.clear_all_forces()`，再依次调用 `reset_simulation()` 与 `mj_forward()`。
 :::
 
 :::{dropdown} 为什么实测加速度比 F/m 小
+:icon: question
 - **原因**：实心球在地面无滑滚动时，外力做功同时转化为平动动能和转动动能，水平加速度为 $a = \frac{5}{7}\frac{F}{m}$。
 - **处理**：需要更快响应时适当调大 `--force` 即可。
 :::

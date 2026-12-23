@@ -22,7 +22,9 @@
 
 作品打包为一个 `.zip` 文件，按「课次-作品名-昵称」命名，使用英文、数字与短横线：
 
-```text
+```{code-block} text
+:caption: 提交压缩包目录结构（示例：L1-03-bowling-track-alex.zip）
+
 L1-03-bowling-track-alex.zip
 ├── README.md      # 作品说明、运行命令、软件版本与显卡型号
 ├── layouts/       # 场景配置文件 .json
@@ -48,7 +50,16 @@ L1-03-bowling-track-alex.zip
 | 课程仓库 Issues | 课程脚本报错、文档勘误 | [提交 Issue](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/issues) |
 | ORCA Lab 官方文档 | 软件安装、界面操作、接口说明 | [docs.orca3d.cn](https://docs.orca3d.cn/#/README) |
 
-提问时附上课次与步骤、操作系统与显卡型号、完整的运行命令和报错文本，便于他人复现问题。
+:::{admonition} 高效提问清单
+:class: tip
+
+在交流群或 Issues 提问时，请一次附上以下四项信息，便于讲师与其他开发者快速复现定位：
+
+1. 所在课次与操作步骤；
+2. 操作系统版本、显卡型号与驱动版本（`nvidia-smi`）；
+3. 实际执行的完整终端命令；
+4. 完整的报错文本或界面截图。
+:::
 
 ## 3. 赛事、算力激励与开发者共创
 

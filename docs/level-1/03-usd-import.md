@@ -79,7 +79,9 @@
 
 OpenUSD 是三维软件之间通用的场景与资产格式，`.usda` 是其中可以直接阅读和修改的文本格式。一个物理就绪的 `.usda` 需要写明三部分内容：单位与坐标轴、刚体与质量属性、碰撞网格。以保龄球瓶为例：
 
-```usda
+```{code-block} text
+:caption: level-01/assets/bowling_pin_ready.usda（物理与碰撞属性节选）
+
 #usda 1.0
 (
     defaultPrim = "BowlingPin"
@@ -154,9 +156,11 @@ SolidWorks 不能直接保存 `.usda`，需要先导出三角网格 `.stl`，再
 
 保龄球瓶的瓶底平、瓶身鼓、瓶颈细，属于非凸外形。用单个凸包（`convexHull`）包裹时，瓶颈处的凹面会被填平，画面上空着的位置也会发生碰撞。为 `CollisionMesh` 设置 `physics:approximation = "convexDecomposition"` 后，模型被拆成一组贴合外形的凸体，兼顾碰撞精度与求解速度。
 
-<div class="orca-note">
-  <p><strong>质心与转动惯量不要漏填：</strong>在 <code>PhysicsMassAPI</code> 中只写 <code>physics:mass</code> 而省略 <code>centerOfMass</code> 和 <code>diagonalInertia</code> 时，部分导出器会回退到单位惯量 \((1, 1, 1)\ \mathrm{kg\cdot m^2}\)，比小型道具真实惯量大近千倍，物体被撞后只会平动滑动而难以翻倒。第 3.2 节使用的 <code>mesh_to_usda.py</code> 会自动按体积积分算出并写入。</p>
-</div>
+:::{admonition} 质心与转动惯量不要漏填
+:class: warning
+
+在 `PhysicsMassAPI` 中只写 `physics:mass` 而省略 `centerOfMass` 和 `diagonalInertia` 时，部分导出器会回退到单位惯量 $(1, 1, 1)\ \mathrm{kg\cdot m^2}$，比小型道具真实惯量大近千倍，物体被撞后只会平动滑动而难以翻倒。第 3.2 节使用的 `mesh_to_usda.py` 会自动按体积积分算出并写入。
+:::
 
 ### 2.5 ORCA Lab 在本课提供的能力
 
@@ -252,10 +256,12 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
 
 运行后，终端会打印换算后的米制尺寸、封闭体积、质心坐标与主转动惯量，先核对尺寸是否与设计一致，再进行导入。需要「无刚体、无碰撞体」的对照文件时，在命令末尾追加 `--raw`。
 
-<div class="orca-note">
-  <p><strong>没有自建模型时：</strong>可以直接使用仓库里的 <code>bowling_pin_sw_mm.stl</code> 完成转换，也可以在松应资产库（<a href="https://simassets.orca3d.cn/">simassets.orca3d.cn</a>）用文生 3D / 图生 3D 生成单件道具，导出后再处理。</p>
-  <p><strong>带多个关节的机器人整机：</strong>在 SolidWorks 中使用 <code>SW2URDF</code> 插件导出 URDF，再通过松应资产库网页端「工具中心」转换为机器人仿真资产。</p>
-</div>
+:::{admonition} 没有 SolidWorks 模型，或需要导入多关节机器人整机？
+:class: tip
+
+- **没有自建模型时**：可以直接使用仓库里的 `bowling_pin_sw_mm.stl` 完成转换，也可以在松应资产库（[simassets.orca3d.cn](https://simassets.orca3d.cn/)）用文生 3D / 图生 3D 生成单件道具，导出后再处理。
+- **带多个关节的机器人整机**：在 SolidWorks 中使用 `SW2URDF` 插件导出 URDF，再通过松应资产库网页端「工具中心」转换为机器人仿真资产。
+:::
 
 ### 3.3 在 ORCA Lab 中导入本地 USD 资产
 
@@ -326,9 +332,11 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
   </div>
 </div>
 
-<div class="orca-note">
-  <p>在属性栏改 <code>uniformScale = 0.01</code> 只对当前场景生效。更稳妥的做法是在第 3.2 节的转换阶段直接统一为<strong>米制（\(1\ \mathrm{unit} = 1\ \mathrm{m}\)）且 \(Z\) 轴朝上</strong>，保证每次导入直接按 1:1 使用。</p>
-</div>
+:::{admonition} 建议在转换阶段统一为米制与 Z 轴朝上
+:class: note
+
+在属性栏改 `uniformScale = 0.01` 只对当前场景生效。更稳妥的做法是在第 3.2 节的转换阶段直接统一为**米制（$1\ \mathrm{unit} = 1\ \mathrm{m}$）且 $Z$ 轴朝上**，保证每次导入直接按 1:1 使用。
+:::
 
 ### 3.5 检验二：刚体与跌落稳定性
 
@@ -433,26 +441,31 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 ## 6. 学习支持
 
 :::{dropdown} SolidWorks 导出的模型转完后太大（大 1000 倍）或躺倒在地上
+:icon: question
 - **原因**：SolidWorks 默认按毫米导出，或建模时将 Y 轴设为竖直方向；若未勾选「不将 STL 输出数据转换到正坐标空间」，原点也会偏移。
 - **处理**：导出 STL 时勾选该项，运行 `mesh_to_usda.py` 时对应指定 `--unit mm`（毫米）或 `--up-axis Y`（自动旋正到 Z 轴朝上），并核对终端打印的米制尺寸后再导入。
 :::
 
 :::{dropdown} 导入对话框提示「命名空间已被占用」
+:icon: question
 - **原因**：同名资产已导入过，本地缓存目录 `assets/_runtime/<命名空间>` 仍存在。
 - **处理**：在导入对话框中更换新的命名空间（如 `bowling_pin_v2`），或在资产栏右键删除旧的本地资产并重启 ORCA Lab 后重新导入。
 :::
 
 :::{dropdown} 导入后视口出现双层重叠网格与表面闪烁
+:icon: question
 - **原因**：导入时取消了「过滤 Guide 网格」，使 `CollisionMesh` 与视觉网格同时渲染。
 - **处理**：保持勾选 **`过滤 Guide 网格`**，并在 USD 中为纯碰撞网格设置 `uniform token purpose = "guide"`。
 :::
 
 :::{dropdown} 自己导入的物体启动仿真即弹飞或抖动
+:icon: question
 - **原因**：初始位置嵌进地面（底面 $z < 0$），或非凸模型未启用凸分解、底面不平整。
 - **处理**：转换时不要加 `--keep-origin`（默认自动底面贴齐 $z=0$），摆放时将初始高度抬高至 $z \ge 0.002\ \mathrm{m}$ 做跌落检验。
 :::
 
 :::{dropdown} 打开 domino-capstone-scene.json 提示找不到 bowling_pin_ready
+:icon: question
 - **原因**：本地导入资产保存在当前机器的运行时缓存中，尚未执行导入。
 - **处理**：先按第 3.3 节导入 `level-01/assets/bowling_pin_ready.usda` 并保持命名空间为 `bowling_pin_ready`，再重新打开布局。
 :::

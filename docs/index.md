@@ -15,6 +15,12 @@
   </div>
 </div>
 
+:::{admonition} 课程持续更新与双渠道访问
+:class: hint
+
+本课程随 **ORCA Lab 26.11.1** 与免费云端资产库持续维护。入门 01–03 教程、场景布局与控制脚本已完整开放并可直接复现，中高级与特色专题将陆续上架。建议通过 [GitHub 仓库](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course) 获取最新代码；中国大陆学员优先使用松应官方镜像站，视频播放更流畅。
+:::
+
 ## 1. 认识 ORCA Lab
 
 <div class="orca-product-intro">

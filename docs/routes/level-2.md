@@ -28,7 +28,12 @@
 
 ## 3. 核心技术要点
 
-- **训练与回放解耦**：在外部并行强化学习框架中高速训练策略，导出 ONNX 权重后统一在 ORCA Lab 26.11.1 + OrcaGym 中闭环回放与评测。ORCA Lab 同时支持 MuJoCo 与自研欧拉（Euler）双引擎，训练后端可按硬件条件选用并行加速方案。
+:::{admonition} 双引擎支持与训练回放解耦
+:class: note
+
+ORCA Lab 同时支持 MuJoCo 与自研欧拉（Euler）双引擎。中级课采用「外部并行高速训练 + ONNX 权重导出 + ORCA Lab 26.11.1 / OrcaGym 闭环回放评测」的解耦流程，训练后端可按显卡条件灵活选用并行加速方案。
+:::
+
 - **多传感同屏观察**：结合 MiniDuck 网页仿真台与 ORCA Lab，同步对照机身姿态（IMU）、第一视角画面与足底受力波形。
 
 <div class="orca-doc-links">

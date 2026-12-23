@@ -8,10 +8,29 @@ html[data-theme="light"] {
     --pst-color-secondary: #204f85;
     --pst-color-link: #204f85;
     --pst-color-link-hover: #14365c;
+    --pst-color-success: #0f9d58;
+    --pst-color-success-bg: #d9f5e6;
+    --pst-color-info: #204f85;
+    --pst-color-info-bg: #e6effa;
+    --pst-color-attention: #d97706;
+    --pst-color-attention-bg: #fef3c7;
+    --pst-color-warning: #d95d16;
+    --pst-color-warning-bg: #ffedd5;
+    --pst-icon-admonition-hint: "\f059";
     --sd-color-tabs-label-active: #204f85;
     --sd-color-tabs-underline-active: #204f85;
     --sd-color-tabs-overline: #dce4ef;
     --sd-color-tabs-underline: #dce4ef;
+}
+html[data-theme="dark"] {
+    --pst-color-success: #34d399;
+    --pst-color-success-bg: rgba(16, 185, 129, 0.16);
+    --pst-color-info: #7ab3f5;
+    --pst-color-info-bg: rgba(59, 130, 246, 0.16);
+    --pst-color-attention: #fbbf24;
+    --pst-color-attention-bg: rgba(245, 158, 11, 0.16);
+    --pst-color-warning: #fb923c;
+    --pst-color-warning-bg: rgba(249, 115, 22, 0.16);
 }
 
 .bd-article {
@@ -680,7 +699,147 @@ html[data-theme="dark"] .orca-step-btn.is-active {
     border-radius: 0.75rem;
 }
 
-/* 轻量高亮结论条 */
+/* 原生 Sphinx / MyST Admonition（对齐优秀开源文档风格：彩带顶栏、语义图标、白底微阴影） */
+.bd-article .admonition,
+.bd-article div.admonition {
+    margin: 1.35rem 0 1.6rem;
+    padding: 0 0 0.9rem;
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    border-left: 4px solid var(--pst-color-info);
+    border-radius: 0.45rem;
+    background-color: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    font-size: 0.94rem;
+    line-height: 1.72;
+}
+html[data-theme="dark"] .bd-article .admonition,
+html[data-theme="dark"] .bd-article div.admonition {
+    background-color: #141d2b;
+    border-color: rgba(148, 163, 184, 0.14);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+.bd-article .admonition.hint,
+.bd-article .admonition.tip,
+.bd-article .admonition.seealso { border-left-color: var(--pst-color-success); }
+.bd-article .admonition.important,
+.bd-article .admonition.attention { border-left-color: var(--pst-color-attention); }
+.bd-article .admonition.warning,
+.bd-article .admonition.caution { border-left-color: var(--pst-color-warning); }
+.bd-article .admonition.note { border-left-color: var(--pst-color-info); }
+
+.bd-article .admonition > .admonition-title,
+.bd-article div.admonition > .admonition-title {
+    margin: 0;
+    padding: 0.52rem 1rem 0.52rem 2.35rem;
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--orca-ink);
+}
+.bd-article .admonition > .admonition-title::after,
+.bd-article div.admonition > .admonition-title::after {
+    left: 0.82rem;
+    top: 0.55rem;
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.4;
+}
+.bd-article .admonition > p.admonition-title ~ *,
+.bd-article div.admonition > p.admonition-title ~ * {
+    margin-left: 1.05rem;
+    margin-right: 1.05rem;
+}
+.bd-article .admonition > .admonition-title + *,
+.bd-article div.admonition > .admonition-title + * {
+    margin-top: 0.75rem;
+}
+.bd-article .admonition > ul,
+.bd-article .admonition > ol {
+    padding-left: 1.25rem;
+    margin-bottom: 0.4rem;
+}
+.bd-article .admonition p {
+    margin-bottom: 0.55rem;
+}
+.bd-article .admonition > :last-child {
+    margin-bottom: 0;
+}
+
+/* 开源文档风格行内代码与带标题代码块 */
+.bd-article :not(pre) > code {
+    padding: 0.08rem 0.36rem;
+    border-radius: 0.3rem;
+    border: 1px solid #d8e1ec;
+    background: #f5f8fc;
+    color: #1d3b61;
+    font-size: 0.87em;
+}
+html[data-theme="dark"] .bd-article :not(pre) > code {
+    border-color: #2f3f55;
+    background: #1b2738;
+    color: #bae0ff;
+}
+.bd-article .literal-block-wrapper {
+    margin: 1rem 0 1.4rem;
+    border: 1px solid var(--orca-line);
+    border-radius: 0.55rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.bd-article .literal-block-wrapper .code-block-caption {
+    margin: 0;
+    padding: 0.42rem 0.9rem;
+    background: var(--orca-surface);
+    border-bottom: 1px solid var(--orca-line);
+    font-family: var(--pst-font-family-monospace);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--orca-muted);
+}
+.bd-article .literal-block-wrapper div[class^="highlight-"] {
+    margin: 0;
+}
+.bd-article .literal-block-wrapper div.highlight {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* 折叠问答与扩展组件（sphinx-design dropdown） */
+.bd-article details.sd-dropdown.sd-card {
+    margin: 0.85rem 0;
+    border: 1px solid var(--orca-line) !important;
+    border-radius: 0.55rem !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+    overflow: hidden;
+}
+.bd-article details.sd-dropdown > summary.sd-card-header {
+    padding: 0.62rem 1rem !important;
+    background: var(--orca-surface) !important;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--orca-ink);
+    transition: background 0.15s ease;
+}
+.bd-article details.sd-dropdown > summary.sd-card-header:hover {
+    background: #eaf0f8 !important;
+}
+html[data-theme="dark"] .bd-article details.sd-dropdown > summary.sd-card-header:hover {
+    background: #1f2d40 !important;
+}
+.bd-article details.sd-dropdown > .sd-summary-content {
+    padding: 0.85rem 1.05rem !important;
+}
+
+/* 悬浮回到顶部按钮微调 */
+#pst-back-to-top {
+    border: 1px solid var(--orca-line);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+/* 兼容旧页面轻量结论条（中级暂停稿） */
 .orca-note {
     margin: 1.2rem 0 1.5rem;
     padding: 0.9rem 1.1rem;

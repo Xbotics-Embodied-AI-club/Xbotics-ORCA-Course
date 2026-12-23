@@ -66,29 +66,42 @@
 
 ### 第 4 步：修改密度，对比碰撞结果
 
-先点击停止按钮，再按顺序修改两个物体：
+:::{admonition} 修改物理参数前请先停止仿真
+:class: warning
 
-1. 在大纲中选中第一块骨牌 `domino_01`，点击工具栏的 **递归显示**，在属性栏底部展开 **碰撞体**，将 `density` 改为 `5000`。
-2. 运行一次。默认小球重 1.41 kg，仍能推倒这块重骨牌。
+仿真运行中修改属性不会写回初始状态。每次调整 `density` 之前，先点击右上角停止按钮，让小球与骨牌回到初始位置。
+:::
+
+按顺序修改两个物体，观察两次运行的差别：
+
+1. 在大纲中选中第一块骨牌 `domino_01`，点击工具栏的 **递归显示**，在属性栏底部展开 **碰撞体**，将 `density` 从默认的 `50` 改为 `5000`。
+2. 运行一次。默认小球重 1.41 kg，仍能推倒这块重骨牌，并带动其余 11 块依次倒下。
 3. 停止后选中小球 `ball`，用同样的方法将 `density` 从 `100` 改为 `2`，小球只剩 0.028 kg。
-4. 再次运行，小球撞上第一块骨牌后弹回，后面的骨牌保持直立。
+4. 再次运行，小球撞上第一块骨牌后弹回，全部 12 块骨牌保持直立。
 
 <div class="orca-compare">
   <div class="orca-compare-item">
-    <div class="orca-compare-head">小球 1.41 kg｜推倒重骨牌</div>
+    <div class="orca-compare-head">小球 1.41 kg｜推倒全部骨牌</div>
     <video controls muted loop playsinline preload="metadata">
       <source src="_static/media/mass-heavy-ball.mp4" type="video/mp4">
     </video>
   </div>
   <div class="orca-compare-item">
-    <div class="orca-compare-head">小球 0.028 kg｜撞上后弹回</div>
+    <div class="orca-compare-head">小球 0.028 kg｜撞上首块后弹回</div>
     <video controls muted loop playsinline preload="metadata">
       <source src="_static/media/mass-light-ball.mp4" type="video/mp4">
     </video>
   </div>
 </div>
 
+:::{admonition} 为什么只需修改第一块骨牌的密度？
+:class: hint
+
+默认场景中骨牌密度为 `50`，即便把小球密度降到 `2` 仍会推倒它。将第一块骨牌 `domino_01` 调至 `5000` 后，推倒它所需的最小能量提高到约 $0.16\ \mathrm{J}$：默认重球（$3.9\ \mathrm{J}$）能顺利推倒并触发整排连锁反应，而轻球（$0.077\ \mathrm{J}$）撞上即弹回。
+:::
+
 :::{dropdown} 继续尝试：修改摩擦（Friction x）
+:icon: beaker
 打开 [`level-01/layouts/domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-ice-scene.json)，这个场景铺了一块可编辑的地板 `ice`。在碰撞体中将地板与骨牌的 `Friction x` 都改为 `0.05`，再次运行，骨牌会贴着地面滑走，不再依次翻倒。
 
 两个物体接触时，仿真器取两者中较大的摩擦系数，因此地板与骨牌需要一起修改。
