@@ -144,13 +144,13 @@
   <div class="orca-flow-card">
     <span class="orca-kicker">中级 01 · 需熟悉 Python 与基础仿真操作</span>
     <h3>体验双足机器人运动控制</h3>
-    <p>为 14 自由度的 MicroDuck 调节 PD 参数，完成三机编队动作。</p>
+    <p>围绕 14 自由度双足机器人 MicroDuck，学习关节 PD 控制、传感器读取与策略训练。</p>
     <a class="orca-entry-link" href="routes/level-2.html">查看中级课程 →</a>
   </div>
   <div class="orca-flow-card">
     <span class="orca-kicker">项目作品库</span>
     <h3>查看更多仿真作品</h3>
-    <p>浏览双足越野、多技能特技、双臂操作与多物理场演示。</p>
+    <p>浏览骨牌闯关、双足复杂地形、双臂操作与多物理场演示。</p>
     <a class="orca-entry-link" href="projects.html">浏览作品 →</a>
   </div>
 </div>

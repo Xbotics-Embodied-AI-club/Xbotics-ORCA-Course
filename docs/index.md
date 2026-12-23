@@ -60,7 +60,7 @@
   <div class="orca-entry-card">
     <span class="orca-kicker">查看项目作品</span>
     <h3>项目作品库</h3>
-    <p>观看 5 个代表作品的实跑视频，查看难度、所用能力与复现入口。</p>
+    <p>观看 4 个代表作品的实跑视频，查看难度、所用能力与复现入口。</p>
     <a class="orca-entry-link" href="projects.html">浏览作品 →</a>
   </div>
   <div class="orca-entry-card">
@@ -98,15 +98,15 @@
     <img src="_static/media/l2_microduck_swarm.jpg" alt="中级 MicroDuck 纯仿真运动控制">
     <div class="orca-card-body">
       <span class="orca-kicker">中级 · 第 4–6 课</span>
-      <h3><a href="routes/level-2.html">MicroDuck 双足运控、多技能与 AI 编舞</a></h3>
-      <p>从三鸭同屏 PD 调参起步，搭建组合越野赛道并接入多传感器，最终完成多技能策略回放、在线编舞 3 鸭齐舞与强化学习训练闭环。</p>
+      <h3><a href="routes/level-2.html">MicroDuck 双足运控与强化学习行走</a></h3>
+      <p>围绕 14 自由度双足机器人 MicroDuck，依次打通关节 PD 控制、组合地形多传感观测与强化学习策略训练和闭环验证。</p>
       <div class="orca-outcome-box">
         <span class="orca-outcome-label">学习成果</span>
         <ul class="orca-outcome-list">
-          <li>三机同屏 PD 擂台脚本、跟踪曲线对比图与三鸭编队人浪舞</li>
-          <li>带起终点门架的斜坡、凸丘与蓝冰组合赛道及三路同步传感脚本</li>
-          <li>五合一多技能策略回放、在线编舞 3 鸭齐舞与自训 ONNX 行走策略</li>
-          <li>双足策略从训练、导出到回放验收的完整流程</li>
+          <li>14 自由度关节控制脚本与 PD 刚度阻尼跟踪曲线对比</li>
+          <li>斜坡、粗糙地面与低摩擦组合地形及相机、IMU、足底反力观测</li>
+          <li>在复杂地形稳定行走的强化学习策略权重与闭环回放</li>
+          <li>从手动调参到奖励设计、策略训练与闭环验证的完整流程</li>
         </ul>
       </div>
     </div>

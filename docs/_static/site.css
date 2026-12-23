@@ -881,8 +881,33 @@ html[data-theme="dark"] .bd-article details.sd-dropdown > summary.sd-card-header
     border-bottom: 1px solid var(--orca-line) !important;
     padding: 0.62rem 0.85rem;
 }
-.bd-article .orca-map-wrap table.table td:nth-child(2) {
-    white-space: nowrap;
+.bd-article .orca-map-wrap table.table {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 0.88rem;
+}
+.bd-article .orca-map-wrap table.table th,
+.bd-article .orca-map-wrap table.table td {
+    padding: 0.56rem 0.68rem;
+    overflow-wrap: anywhere;
+}
+.bd-article .orca-map-wrap table.table td:first-child {
+    white-space: normal;
+}
+.bd-article .orca-map-wrap table.table th:nth-child(1),
+.bd-article .orca-map-wrap table.table td:nth-child(1) { width: 15.5%; }
+.bd-article .orca-map-wrap table.table th:nth-child(2),
+.bd-article .orca-map-wrap table.table td:nth-child(2) { width: 22.5%; }
+.bd-article .orca-map-wrap table.table th:nth-child(3),
+.bd-article .orca-map-wrap table.table td:nth-child(3) { width: 21%; }
+.bd-article .orca-map-wrap table.table th:nth-child(4),
+.bd-article .orca-map-wrap table.table td:nth-child(4) { width: 18%; }
+.bd-article .orca-map-wrap table.table th:nth-child(5),
+.bd-article .orca-map-wrap table.table td:nth-child(5) { width: 23%; }
+.bd-article .orca-map-wrap table.table code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.78em;
 }
 .bd-article table.table td {
     padding: 0.62rem 0.9rem;

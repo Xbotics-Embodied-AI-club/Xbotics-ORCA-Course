@@ -2,6 +2,12 @@
 
 在 **ORCA Lab** 中围绕同一任务 **双臂药品分拣**（兼示工业电柜操作迁移），打通机器人操作基础、免 VR 脚本批量数采与清洗、轻量级 **ACT** 策略训练与纯实时观测闭环，以及固定 20 组随机种子的失败归因与复测提分。
 
+:::{admonition} 课程上线进度
+:class: note
+
+高级 01–03 详细图文、配套 Jupyter Notebook 与示例工程将随课程进度同步上线；本页先给出高级三课路线与阶段实践目标。
+:::
+
 <div class="orca-shots">
   <img src="../_static/media/l3_dualarm_kitchen.jpg" alt="ORCA Lab 双臂桌面协同操作仿真场景">
   <img src="../_static/media/l3_dexterous_sort.jpg" alt="ORCA Lab 灵巧手与夹爪精细分拣零件">
@@ -12,7 +18,7 @@
 <div class="orca-spec-strip">
   <div class="orca-spec-item"><strong>面向人群</strong>具身算法工程师、高校科研与仿真赛事团队</div>
   <div class="orca-spec-item"><strong>前置知识</strong>具备中级基础，熟悉 PyTorch 与模仿学习基础</div>
-  <div class="orca-spec-item"><strong>设备与软件环境</strong>推荐 Ubuntu 22.04/24.04，RTX 4070 级以上、16 GB 显存，ORCA Lab 26.11.1</div>
+  <div class="orca-spec-item"><strong>设备与软件环境</strong>推荐 Ubuntu 22.04/24.04，RTX 4070 级以上、16 GB 显存，32 GB 内存，ORCA Lab 26.11.1</div>
   <div class="orca-spec-item"><strong>独立产出</strong>≥50 条清洗数据集、纯实时闭环 ACT 策略与 20 回合评测报告</div>
   <div class="orca-spec-item"><strong>跳级条件</strong>熟悉数采与 ACT 闭环可直接学习高级 03 与特色课</div>
   <div class="orca-spec-item"><strong>后续项目</strong>具身操作竞赛、论文基线实验与特色课自动评测</div>
@@ -47,22 +53,19 @@
 
 ## 4. 实践挑战：双臂药品分拣端到端开发与优化
 
-**第一档 · 基础复现**
+每节单课同样设「基础复现（作业清单）+ 独立实践」两级，最终收口到以下阶段综合挑战：
+
+**第一档 · 基础复现（作业清单）**
 
 - 用脚本批量采集并清洗出 $\ge 50$ 条分拣数据
-- 训练一份 ACT 权重
-- 用实时视觉与关节状态跑通一次闭环分拣
-- 固定 20 组随机种子评测一轮，记录成功率
+- 在本地训练一份轻量 ACT 策略权重
+- 用实时视觉画面与关节状态跑通一次闭环分拣
+- 固定 20 组随机种子完成首轮评测并记录成功率
 
-**第二档 · 独立实践**
+**第二档 · 独立实践与归因提分**
 
-更换药品种类、摆放范围或光照条件，重新采集并训练，用同一套 20 组种子对比更换前后的成功率；也可以改做工业电柜操作。
-
-**第三档 · 失败归因与提分**
-
-把失败回合按数据、策略、视角与物理四类原因归类，每次只改一类因素，再用同一组 20 个种子复测。成绩看优化后的成功率与相对首轮的提升，并核对归因是否有录屏和数据支撑。
-
-提交内容：清洗后数据集、ACT 权重、优化前后 20 回合评测对比表与失败归因报告。
+- 将首轮失败回合按数据、策略、视角与物理四类原因归类，每次只改一类因素（或调整药品种类、摆放范围、光照条件，亦可选做工业电柜操作），再用同一组 20 个随机种子复测对比成功率提升。
+- 提交内容：清洗后数据集统计、ACT 策略权重、优化前后 20 回合评测对比表、失败归因报告与回放录屏。
 
 <div class="orca-community-cta">
   <span class="orca-kicker">ORCA LAB 开发者社区</span>

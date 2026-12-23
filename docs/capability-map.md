@@ -1,26 +1,26 @@
 # ORCA Lab 开发能力地图
 
-已有明确的项目需求时，从下表找到需要的能力，直接进入对应的课程、官方文档与仓库示例。
+已有明确的项目需求时，按「想解决的问题」从下表定位对应能力，直接进入课程教程、官方文档与示例工程。
 
 ## 1. 13 项开发能力
 
 <div class="orca-map-wrap">
 
-| 开发能力 | 阶段 | 课程教程 | 官方文档 | 仓库示例 |
+| 开发能力 | 开发者想解决的问题 | 阶段与教程 | 官方文档 | 示例工程 |
 | --- | --- | --- | --- | --- |
-| **场景搭建** | 入门 01 | [物理仿真基础操作](level-1/01-physics-basics.md) | [拖入资产与修改布局](https://docs.orca3d.cn/#/OrcaLab/场景与资产使用/拖入资产与修改布局) | [`level-01/layouts/`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts) |
-| **物理参数配置** | 入门 01 | [物理仿真基础操作](level-1/01-physics-basics.md) | [递归显示与编辑](https://docs.orca3d.cn/#/OrcaLab/操作指南/编辑器/递归显示与编辑) | [`domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-ice-scene.json) |
-| **Python 脚本控制** | 入门 02 | [仿真程序与脚本控制](level-1/02-script-control.md) | [仿真程序配置](https://docs.orca3d.cn/#/OrcaLab/仿真运行/仿真程序配置) · [什么是 OrcaGym](https://docs.orca3d.cn/#/OrcaGym/简介/什么是OrcaGym) | [`level-01/scripts/`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/scripts) |
-| **三维资产导入** | 入门 03 | [外部三维资产导入](level-1/03-usd-import.md) | [USD 资产导入](https://docs.orca3d.cn/#/OrcaLab/场景与资产使用/USD资产导入) | [`level-01/assets/`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/assets) |
-| **机器人运动控制** | 中级 01 | [关节与 PD 运动控制](routes/level-2.md) | [关节控制](https://docs.orca3d.cn/#/OrcaGym/教程/机器人控制/关节控制) | [`01_pd_tuning.py`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-02/scripts/01_pd_tuning.py) |
-| **传感器仿真** | 中级 02 | [组合地形与多传感器](routes/level-2.md) | [传感器教程](https://docs.orca3d.cn/#/OrcaGym/教程/感知/传感器) · [OrcaSensorSDK](https://docs.orca3d.cn/#/OrcaLab/专项功能与示例/传感器/OrcaSensorSDK说明) | [`04_terrain_sensors.py`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-02/scripts/04_terrain_sensors.py) |
-| **强化学习** | 中级 03 | [多技能强化学习与编舞](routes/level-2.md) | [OrcaGym 环境 API](https://docs.orca3d.cn/#/OrcaGym/API参考/环境) · [RLlib 适配器](https://docs.orca3d.cn/#/OrcaGym/教程/工具/RLlib适配器) | [`05_play_onnx.py`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-02/scripts/05_play_onnx.py) |
-| **仿真数据采集** | 高级 01 | [操作基础与分拣数采](routes/level-3.md) | [数采环境准备](https://docs.orca3d.cn/#/OrcaLab/数据采集与合成/数采软硬件环境准备) | 双臂分拣脚本数采 {bdg-secondary-line}`即将开放` |
-| **模仿学习** | 高级 02 | [ACT 策略训练与闭环](routes/level-3.md) | [Robomimic 适配器](https://docs.orca3d.cn/#/OrcaGym/教程/工具/Robomimic适配器) | 轻量 ACT 策略闭环 {bdg-secondary-line}`即将开放` |
-| **闭环评测** | 高级 03 | [批量评测、归因与优化](routes/level-3.md) | [Gymnasium 接口](https://docs.orca3d.cn/#/OrcaGym/核心概念/Gymnasium接口) | 20 组随机种子评测 {bdg-secondary-line}`即将开放` |
-| **Agent 应用** | 特色 01 | [Agent 辅助场景生成](routes/level-4.md) | [MCP 使用指南](https://docs.orca3d.cn/#/OrcaLab/自动化与二次开发/MCP使用指南) | MCP 造景与穿模校验 {bdg-secondary-line}`即将开放` |
-| **自动化评测** | 特色 02 | [Harness 任务评测](routes/level-4.md) | [CLI 使用指南](https://docs.orca3d.cn/#/OrcaLab/自动化与二次开发/CLI使用指南) | Harness 无人回归 {bdg-secondary-line}`即将开放` |
-| **多物理场仿真** | 特色 03 | [多物理场交互](routes/level-4.md) | [软体仿真](https://docs.orca3d.cn/#/OrcaGym/教程/物理仿真/软体) | 柔体与流体耦合 {bdg-secondary-line}`即将开放` |
+| **场景搭建** | 如何创建一个物理交互环境？ | 入门 01 · [物理仿真基础操作](level-1/01-physics-basics.md) | [拖入资产与修改布局](https://docs.orca3d.cn/#/OrcaLab/场景与资产使用/拖入资产与修改布局) | [`level-01/layouts/`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts) |
+| **物理参数配置** | 如何设置碰撞、摩擦与质量？ | 入门 01 · [物理仿真基础操作](level-1/01-physics-basics.md) | [递归显示与编辑](https://docs.orca3d.cn/#/OrcaLab/操作指南/编辑器/递归显示与编辑) | [`domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-ice-scene.json) |
+| **Python 脚本控制** | 如何通过代码控制仿真运行？ | 入门 02 · [仿真程序与脚本控制](level-1/02-script-control.md) | [仿真程序配置](https://docs.orca3d.cn/#/OrcaLab/仿真运行/仿真程序配置) · [什么是 OrcaGym](https://docs.orca3d.cn/#/OrcaGym/简介/什么是OrcaGym) | [`level-01/scripts/`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/scripts) |
+| **三维资产导入** | 如何导入并修复自己的 3D 模型？ | 入门 03 · [外部三维资产导入](level-1/03-usd-import.md) | [USD 资产导入](https://docs.orca3d.cn/#/OrcaLab/场景与资产使用/USD资产导入) | [`level-01/assets/`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/assets) |
+| **机器人运动控制** | 如何控制机器人关节与调参？ | 中级 01 · [关节与运动控制](routes/level-2.md) | [关节控制](https://docs.orca3d.cn/#/OrcaGym/教程/机器人控制/关节控制) | PD 关节控制与曲线 {bdg-secondary-line}`即将开放` |
+| **传感器仿真** | 如何获取视觉、IMU 与接触力数据？ | 中级 02 · [地形与多传感器](routes/level-2.md) | [传感器教程](https://docs.orca3d.cn/#/OrcaGym/教程/感知/传感器) · [OrcaSensorSDK](https://docs.orca3d.cn/#/OrcaLab/专项功能与示例/传感器/OrcaSensorSDK说明) | 组合地形多传感观测 {bdg-secondary-line}`即将开放` |
+| **强化学习** | 如何训练并验证运动策略？ | 中级 03 · [RL 验证与训练](routes/level-2.md) | [OrcaGym 环境 API](https://docs.orca3d.cn/#/OrcaGym/API参考/环境) · [RLlib 适配器](https://docs.orca3d.cn/#/OrcaGym/教程/工具/RLlib适配器) | 双足策略训练与回放 {bdg-secondary-line}`即将开放` |
+| **仿真数据采集** | 如何批量生成机器人操作数据？ | 高级 01 · [操作基础与分拣数采](routes/level-3.md) | [数采环境准备](https://docs.orca3d.cn/#/OrcaLab/数据采集与合成/数采软硬件环境准备) | 双臂分拣脚本数采 {bdg-secondary-line}`即将开放` |
+| **模仿学习** | 如何使用示范数据训练策略？ | 高级 02 · [ACT 策略训练与闭环](routes/level-3.md) | [Robomimic 适配器](https://docs.orca3d.cn/#/OrcaGym/教程/工具/Robomimic适配器) | 轻量 ACT 策略闭环 {bdg-secondary-line}`即将开放` |
+| **闭环评测** | 如何评价策略表现并分析失败？ | 高级 03 · [批量评测、归因与优化](routes/level-3.md) | [Gymnasium 接口](https://docs.orca3d.cn/#/OrcaGym/核心概念/Gymnasium接口) | 20 组随机种子评测 {bdg-secondary-line}`即将开放` |
+| **Agent 应用** | 如何用自然语言搭建与校验场景？ | 特色 01 · [Agent 辅助场景生成](routes/level-4.md) | [MCP 使用指南](https://docs.orca3d.cn/#/OrcaLab/自动化与二次开发/MCP使用指南) | MCP 造景与穿模校验 {bdg-secondary-line}`即将开放` |
+| **自动化评测** | 如何批量执行任务并统计结果？ | 特色 02 · [Harness 任务评测](routes/level-4.md) | [CLI 使用指南](https://docs.orca3d.cn/#/OrcaLab/自动化与二次开发/CLI使用指南) | Harness 无人回归 {bdg-secondary-line}`即将开放` |
+| **多物理场仿真** | 如何模拟柔性体、软体与流体交互？ | 特色 03 · [多物理场交互](routes/level-4.md) | [软体仿真](https://docs.orca3d.cn/#/OrcaGym/教程/物理仿真/软体) | 多物理场与求解器 {bdg-secondary-line}`即将开放` |
 
 </div>
 

@@ -1,8 +1,8 @@
 # 项目作品库
 
-五个代表作品对应课程的四个阶段，每张卡片列出难度、所用能力与可获取资源。
+四个代表作品分别对应课程的四个阶段，每张卡片展示演示视频、项目难度、使用能力与可获取资源。
 
-:::{admonition} 本地复现三步走
+:::{admonition} 已开放项目的本地复现三步走
 :class: note
 
 1. 先按 [环境安装](setup.md) 完成 `uv sync` 与云端资产库登录；
@@ -51,53 +51,21 @@
   <div class="orca-project-body">
     <span class="orca-kicker">中级 · 难度 <span class="orca-stars" role="img" aria-label="难度 3 星，满分 5 星">★★★☆☆</span></span>
     <h3>MicroDuck 双足机器人复杂地形挑战</h3>
-    <p>双足机器人连续走过 6° 斜坡、15 块凸丘与低摩擦蓝冰区，同时读取头载相机、IMU 与左右足底反力。</p>
+    <p>在 ORCA Lab 中搭建包含斜坡、粗糙地面与低摩擦区域的组合地形，通过关节控制、多传感器反馈与强化学习策略回放，验证双足机器人在不同地形下的运动表现。</p>
     <div class="orca-tag-row">
-      <span class="orca-tag">双足行走</span>
-      <span class="orca-tag">组合地形</span>
-      <span class="orca-tag">多传感器</span>
-    </div>
-    <ul class="orca-project-meta">
-      <li><strong>使用能力</strong>机器人运动控制、传感器仿真、强化学习策略回放</li>
-      <li><strong>可获取资源</strong>组合赛道 USD 资产、场景配置文件、传感脚本、行走策略权重</li>
-      <li><strong>复现场景</strong>订阅资产包 <code>robot_allcollisions_colour</code>，导入 <code>combo_track.usda</code>，载入 <code>microduck-terrain.json</code></li>
-      <li><strong>复现命令</strong><code>uv run python level-02/scripts/04_terrain_sensors.py</code></li>
-    </ul>
-    <div class="orca-actions">
-      <a class="orca-btn orca-btn-primary" href="routes/level-2.html">查看中级路线</a>
-      <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-02/scripts/04_terrain_sensors.py">查看脚本</a>
-      <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/archive/refs/heads/main.zip">下载工程</a>
-      <a class="orca-btn orca-btn-secondary" href="community.html#submit">提交同题作品</a>
-    </div>
-  </div>
-</div>
-
-<div class="orca-project-card">
-  <div class="orca-project-media">
-    <video controls muted loop playsinline preload="metadata" poster="_static/media/m3-dance-troupe.jpg">
-      <source src="_static/media/m3-dance-troupe.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="orca-project-body">
-    <span class="orca-kicker">中级 · 难度 <span class="orca-stars" role="img" aria-label="难度 4 星，满分 5 星">★★★★☆</span></span>
-    <h3>MicroDuck 五合一特技与 3 鸭 SuperMimic 齐舞</h3>
-    <p>同一套控制接口驱动行走、踢球、前滚翻、坐站与倒地起身；在线编排的舞谱导入后，由三台机器人同步表演。</p>
-    <div class="orca-tag-row">
+      <span class="orca-tag">双足机器人</span>
+      <span class="orca-tag">运动控制</span>
+      <span class="orca-tag">传感器仿真</span>
       <span class="orca-tag">强化学习</span>
-      <span class="orca-tag">动作跟踪</span>
-      <span class="orca-tag">ONNX</span>
-      <span class="orca-tag">在线编舞</span>
     </div>
     <ul class="orca-project-meta">
-      <li><strong>使用能力</strong>强化学习、机器人运动控制、Python 脚本控制</li>
-      <li><strong>可获取资源</strong>多技能与 SuperMimic 策略权重、4 支舞谱、回放与训练脚本</li>
-      <li><strong>复现场景</strong>订阅资产包 <code>robot_allcollisions_colour</code>，载入 <code>microduck-arena.json</code></li>
-      <li><strong>复现命令</strong><code>uv run python level-02/scripts/07_dance_mimic.py --motion level-02/motions/chain_demo.mdm</code></li>
+      <li><strong>使用能力</strong>地形搭建、关节控制、IMU 与足底接触力读取、强化学习策略训练与回放</li>
+      <li><strong>可获取资源</strong>教程路线已发布；配套场景、控制与训练工程随中级课上线同步开放</li>
     </ul>
     <div class="orca-actions">
       <a class="orca-btn orca-btn-primary" href="routes/level-2.html">查看中级路线</a>
-      <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-02/scripts/07_dance_mimic.py">查看脚本</a>
-      <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/archive/refs/heads/main.zip">下载工程</a>
+      <span class="orca-btn orca-btn-disabled">立即复现（即将开放）</span>
+      <span class="orca-btn orca-btn-disabled">下载工程（即将开放）</span>
       <a class="orca-btn orca-btn-secondary" href="community.html#submit">提交同题作品</a>
     </div>
   </div>
