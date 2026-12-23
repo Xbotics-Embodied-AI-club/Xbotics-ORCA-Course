@@ -57,7 +57,7 @@
     <p>用脚本批量采集双臂数据，训练视觉闭环抓放策略，再按评测结果归因优化。</p>
     <ul class="orca-stage-list">
       <li><strong>01</strong> 操作基础与批量数采：采集清洗 ≥50 条轨迹</li>
-      <li><strong>02</strong> 模仿学习与选修扩展：轻量 ACT 策略训练与实时视觉闭环（附 VLA / VLN）</li>
+      <li><strong>02</strong> 模仿学习闭环：轻量 ACT 策略训练与实时视觉闭环</li>
       <li><strong>03</strong> 批量评测与归因优化：20 组随机种子评测、失败归因与同种子复测</li>
     </ul>
   </div>

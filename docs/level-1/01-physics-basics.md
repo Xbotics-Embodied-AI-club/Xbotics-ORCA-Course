@@ -990,7 +990,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
         <span class="orca-outcome-label">学习成果</span>
         <ul class="orca-outcome-list">
           <li>免 VR 脚本自动采集并清洗的 ≥50 条双臂分拣数据集</li>
-          <li>纯实时看图执行的模仿学习（ACT）策略（附 VLA/导航）</li>
+          <li>纯实时看图执行的模仿学习（ACT）策略</li>
           <li>20 组固定考题的成功率对比表与失败归因报告</li>
           <li>完整跑通仿真搭建、数据采集、策略训练与闭环评测工程流程</li>
         </ul>
