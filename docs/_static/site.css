@@ -650,6 +650,20 @@ html[data-theme="dark"] .orca-step-btn.is-active {
     color: var(--orca-accent);
     margin-bottom: 0.15rem;
 }
+.orca-ui-groups .orca-spec-item > strong {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.32rem;
+    border-bottom: 1px solid var(--orca-line);
+}
+.orca-ui-groups .orca-legend-item {
+    margin-top: 0.45rem;
+    line-height: 1.55;
+}
+.orca-ui-groups .orca-legend-item strong {
+    display: inline;
+    color: var(--orca-ink);
+    margin: 0;
+}
 .orca-spec-item ul {
     margin: 0.2rem 0 0;
     padding-left: 1.15rem;

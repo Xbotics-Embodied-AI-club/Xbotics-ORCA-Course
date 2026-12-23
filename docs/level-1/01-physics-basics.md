@@ -348,21 +348,30 @@ $$
 
 操作顺序：同步资产 → 摆放坡道、小球与首块骨牌 → 载入 12 块完整赛道并运行 → 逐项修改物理参数，完成三组对照实验。
 
-### 3.1 认识界面并同步免费资产
+### 3.1 认识界面区域并同步免费资产
 
-打开 ORCA Lab 26.11.1，界面上有六个常用区域：
+打开 ORCA Lab 26.11.1，整个界面的区域按操作环节分为三组：顶部负责工程管理与仿真启停，中左侧用于查看和选中场景物体，底部与右侧用于取用资产和调节物理参数：
 
 <div class="orca-fig">
-  <img src="../_static/media/ui-zones.jpg" alt="ORCA Lab 26.11.1 界面六大功能分区标注">
+  <img src="../_static/media/ui-zones.jpg" alt="ORCA Lab 26.11.1 界面区域分布：顶部菜单与运行控制、左侧大纲、中间三维视口、右侧属性栏与底部资产栏">
 </div>
 
-<div class="orca-legend-6">
-  <div class="orca-legend-item"><span class="orca-badge orca-badge-hot">1</span><div><strong>菜单栏</strong>：打开布局、同步资产、登录账号</div></div>
-  <div class="orca-legend-item"><span class="orca-badge">2</span><div><strong>大纲</strong>：查看并选中场景里的每个物体</div></div>
-  <div class="orca-legend-item"><span class="orca-badge">3</span><div><strong>三维视口</strong>：拖拽物体、旋转缩放观察视角</div></div>
-  <div class="orca-legend-item"><span class="orca-badge">4</span><div><strong>属性栏</strong>：修改位置、大小、重量与摩擦</div></div>
-  <div class="orca-legend-item"><span class="orca-badge">5</span><div><strong>资产栏</strong>：搜现成 3D 物体、点「打开资产库」</div></div>
-  <div class="orca-legend-item"><span class="orca-badge orca-badge-hot">6</span><div><strong>运行 / 停止</strong>：启动仿真与一键回到初始位置</div></div>
+<div class="orca-spec-strip orca-ui-groups">
+  <div class="orca-spec-item">
+    <strong>顶部控制</strong>
+    <div class="orca-legend-item"><span class="orca-badge orca-badge-hot">1</span><div><strong>菜单栏</strong>：打开保存布局、登录账号、同步资产</div></div>
+    <div class="orca-legend-item"><span class="orca-badge orca-badge-hot">6</span><div><strong>运行 / 停止</strong>：启动仿真与一键回到初始位置</div></div>
+  </div>
+  <div class="orca-spec-item">
+    <strong>场景与视口</strong>
+    <div class="orca-legend-item"><span class="orca-badge">2</span><div><strong>大纲</strong>：按层级查看并选中场景里的每个物体</div></div>
+    <div class="orca-legend-item"><span class="orca-badge">3</span><div><strong>三维视口</strong>：摆放物体、旋转缩放观察仿真画面</div></div>
+  </div>
+  <div class="orca-spec-item">
+    <strong>资产与属性</strong>
+    <div class="orca-legend-item"><span class="orca-badge">5</span><div><strong>资产栏</strong>：搜索拖入三维物体、点「打开资产库」</div></div>
+    <div class="orca-legend-item"><span class="orca-badge">4</span><div><strong>属性栏</strong>：修改位置、大小、重量与摩擦等参数</div></div>
+  </div>
 </div>
 
 在网页上免费订阅云端资产包「新手实例库配套资产」，再同步到 ORCA Lab，就能得到斜坡、小球和骨牌等 39 个基础资产：
