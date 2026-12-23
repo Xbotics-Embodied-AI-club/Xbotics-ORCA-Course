@@ -1,6 +1,6 @@
-"""Xbotics × 松应科技 ORCA 物理 AI 仿真课程文档配置。"""
+"""Xbotics × 松应科技 ORCA Lab 物理 AI 仿真课程文档配置。"""
 
-project = "ORCA 物理 AI 仿真课程"
+project = "ORCA Lab 物理 AI 仿真课程"
 author = "Xbotics 具身智能社区 × 松应科技"
 copyright = "2026, Xbotics 具身智能社区"
 language = "zh_CN"
@@ -12,7 +12,7 @@ extensions = [
     "sphinx_design",
     "sphinx_copybutton",
 ]
-exclude_patterns = ["_build"]
+exclude_patterns = ["_build", "level-2"]
 
 myst_enable_extensions = [
     "amsmath",
@@ -33,7 +33,7 @@ copybutton_prompt_text = r">>> |\.\.\. |\$ |PS> "
 copybutton_prompt_is_regexp = True
 
 html_theme = "sphinx_book_theme"
-html_title = "ORCA 物理 AI 仿真课程"
+html_title = "ORCA Lab 物理 AI 仿真课程"
 html_static_path = ["_static"]
 html_css_files = ["site.css"]
 html_js_files = ["step-player.js"]

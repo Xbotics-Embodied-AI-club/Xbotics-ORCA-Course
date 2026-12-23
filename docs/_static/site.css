@@ -104,6 +104,7 @@ html[data-theme="dark"] .bd-article {
     color: #ffffff !important;
 }
 .orca-btn-primary:hover { background: var(--orca-accent-hover); }
+html[data-theme="dark"] .orca-btn-primary { color: #0f1b2b !important; }
 .orca-btn-secondary {
     background: transparent;
     color: var(--orca-accent) !important;
@@ -251,7 +252,6 @@ html[data-theme="dark"] .bd-article {
 .orca-stage-list li {
     padding: 0.32rem 0;
     border-top: 1px dashed var(--orca-line);
-    white-space: nowrap;
 }
 .orca-stage-list li:first-child { border-top: none; }
 
@@ -702,12 +702,22 @@ html[data-theme="dark"] .orca-step-btn.is-active {
 .bd-article table.table thead {
     border-bottom: 1px solid var(--orca-line) !important;
 }
+/* 防止左侧站点标题孤字折行 */
+.navbar-brand-box .logo__title,
+.bd-sidebar-primary .navbar-brand .logo__title {
+    font-size: 1.02rem !important;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
 .bd-article table.table thead th {
     background: var(--orca-surface);
     color: var(--orca-ink);
     font-weight: 600;
     border-bottom: 1px solid var(--orca-line) !important;
-    padding: 0.62rem 0.9rem;
+    padding: 0.62rem 0.85rem;
+}
+.bd-article .orca-map-wrap table.table td:nth-child(2) {
     white-space: nowrap;
 }
 .bd-article table.table td {
@@ -725,10 +735,261 @@ html[data-theme="dark"] .orca-step-btn.is-active {
     border-color: var(--orca-line) !important;
 }
 
+/* 首页：四卡产品介绍与四个核心入口 */
+.orca-product-intro,
+.orca-entry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.1rem 0 1.5rem;
+}
+.orca-intro-card {
+    padding: 0.85rem 0 0;
+    border-top: 2px solid var(--orca-accent);
+}
+.orca-entry-card,
+.orca-flow-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.05rem;
+    border: 1px solid var(--orca-line);
+    border-radius: 0.8rem;
+    background: var(--orca-surface);
+    transition: border-color 0.15s ease;
+}
+.orca-entry-card:hover,
+.orca-entry-card:focus-within,
+.orca-flow-card:hover,
+.orca-flow-card:focus-within { border-color: var(--orca-accent); }
+.bd-article :is(.orca-intro-card, .orca-entry-card, .orca-flow-card) h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.02rem;
+    line-height: 1.5;
+}
+.bd-article :is(.orca-intro-card, .orca-entry-card, .orca-flow-card) p {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.7;
+    color: var(--orca-muted);
+}
+.orca-entry-link {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+/* 链接热区铺满整张卡片 */
+.orca-entry-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.8rem;
+}
+
+/* Quick Start 完成后的四路分流 */
+.orca-flow-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.1rem 0 1.5rem;
+}
+
+/* 单课「技术与产品能力」官方文档横条 */
+.orca-doc-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.9rem 0 1.3rem;
+}
+.orca-doc-links-label {
+    margin-right: 0.2rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--orca-muted);
+}
+.orca-doc-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.8rem;
+    border: 1px solid var(--orca-line);
+    border-radius: 999px;
+    background: var(--orca-surface);
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--orca-accent) !important;
+    text-decoration: none !important;
+    transition: border-color 0.15s ease;
+}
+.orca-doc-pill:hover { border-color: var(--orca-accent); }
+
+/* 单课「实践挑战」分级卡片 */
+.orca-challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    margin: 1.1rem 0 1.5rem;
+}
+.orca-tier {
+    --orca-tier-color: var(--orca-accent);
+    padding: 0.95rem 1.05rem;
+    border: 1px solid var(--orca-line);
+    border-left: 3px solid var(--orca-tier-color);
+    border-radius: 0.6rem;
+    background: var(--orca-surface);
+    font-size: 0.9rem;
+}
+.orca-tier-basic { --orca-tier-color: #7fa6d3; }
+.orca-tier-adv { --orca-tier-color: var(--orca-accent); }
+.orca-tier-hard { --orca-tier-color: var(--orca-hot); }
+.bd-article .orca-tier :is(h3, h4) {
+    margin: 0 0 0.45rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+.bd-article .orca-tier p {
+    margin: 0 0 0.5rem;
+    color: var(--orca-muted);
+}
+.bd-article .orca-tier ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+.bd-article .orca-tier li {
+    margin-bottom: 0.4rem;
+    line-height: 1.65;
+}
+.bd-article .orca-tier :is(p, li):last-child { margin-bottom: 0; }
+
+/* 每课结尾：社区与作品提交 */
+.orca-community-cta {
+    margin: 1.6rem 0;
+    padding: 1.15rem 1.3rem;
+    border-left: 3px solid var(--orca-accent);
+    border-radius: 0.45rem;
+    background: var(--orca-surface);
+}
+.bd-article .orca-community-cta :is(h3, h4) {
+    margin: 0 0 0.4rem;
+    font-size: 1.08rem;
+}
+.bd-article .orca-community-cta p {
+    margin: 0 0 0.6rem;
+    font-size: 0.93rem;
+    color: var(--orca-muted);
+}
+.bd-article .orca-community-cta ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.91rem;
+}
+.bd-article .orca-community-cta li {
+    margin-bottom: 0.3rem;
+    line-height: 1.65;
+}
+.orca-community-cta .orca-actions { margin: 0.95rem 0 0; }
+
+/* 项目作品库（左画面右信息；放进 .orca-grid-2 时改为上下排） */
+.orca-project-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--orca-line);
+}
+.orca-project-media {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: #0e1622;
+}
+.orca-project-media :is(video, img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+.bd-article .orca-project-body h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.12rem;
+    line-height: 1.5;
+}
+.bd-article .orca-project-body p {
+    margin: 0 0 0.65rem;
+    font-size: 0.91rem;
+    color: var(--orca-muted);
+}
+.orca-stars {
+    letter-spacing: 0.08em;
+    color: var(--orca-accent);
+    white-space: nowrap;
+}
+.orca-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.75rem;
+}
+.orca-tag {
+    padding: 0.1rem 0.55rem;
+    border-radius: 0.35rem;
+    background: var(--orca-surface);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--orca-muted);
+}
+.bd-article .orca-project-meta {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.88rem;
+}
+.bd-article .orca-project-meta li {
+    margin: 0;
+    padding: 0.35rem 0;
+    border-top: 1px solid var(--orca-line);
+    line-height: 1.65;
+}
+.orca-project-meta strong {
+    margin-right: 0.5rem;
+    color: var(--orca-accent);
+}
+.orca-project-meta code { overflow-wrap: anywhere; }
+.orca-project-body .orca-actions {
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+}
+.orca-project-body .orca-btn {
+    padding: 0.38rem 0.8rem;
+    font-size: 0.86rem;
+}
+.orca-btn-disabled {
+    border: 1px dashed var(--orca-line);
+    color: var(--orca-muted);
+    cursor: default;
+}
+.orca-grid-2 > .orca-project-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 0;
+    border-bottom: none;
+}
+
+@media (max-width: 1200px) {
+    .orca-product-intro,
+    .orca-entry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 860px) {
     .orca-grid-2, .orca-grid-3, .orca-compare, .orca-shots,
     .orca-stage, .orca-step-shots, .orca-step-shots-3, .orca-split-geom,
-    .orca-legend-6, .orca-spec-strip, .orca-goal-strip {
+    .orca-legend-6, .orca-spec-strip, .orca-goal-strip,
+    .orca-challenge-grid, .orca-project-card {
         grid-template-columns: minmax(0, 1fr);
     }
     .orca-step-head {
@@ -743,7 +1004,6 @@ html[data-theme="dark"] .orca-step-btn.is-active {
         flex-wrap: wrap;
         gap: 0.45rem;
     }
-    .orca-stage-list li { white-space: normal; }
     .orca-frames, .orca-flow {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -765,4 +1025,11 @@ html[data-theme="dark"] .orca-step-btn.is-active {
     .bd-article-container {
         overflow-x: clip;
     }
+}
+
+@media (max-width: 560px) {
+    .orca-product-intro, .orca-entry-grid, .orca-flow-4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .orca-community-cta { padding: 1rem; }
 }

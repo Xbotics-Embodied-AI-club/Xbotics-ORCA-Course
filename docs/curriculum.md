@@ -1,6 +1,12 @@
 # 课程总览
 
-12 节纯仿真课程分为 **入门、中级、高级、特色课** 四个阶段，零基础可以从入门 01 起步，每一级都带走一套可运行的完整作品。
+**ORCA Lab** 物理 AI 仿真课程共 12 节，分为入门、中级、高级、特色课四个阶段，每一级都完成一套可运行的作品。具备基础电脑操作与入门 Python，即可从入门 01 起步。
+
+<div class="orca-actions">
+  <a class="orca-btn orca-btn-primary" href="quickstart.html">10 分钟 Quick Start</a>
+  <a class="orca-btn orca-btn-secondary" href="capability-map.html">开发能力地图</a>
+  <a class="orca-btn orca-btn-secondary" href="projects.html">项目作品库</a>
+</div>
 
 <div class="orca-stage">
   <div class="orca-stage-media">
@@ -11,7 +17,7 @@
   <div class="orca-stage-body">
     <span class="orca-kicker">入门 · 物理仿真基础（3 课）</span>
     <h3><a href="level-1/01-physics-basics.html">骨牌赛道、脚本控球与外部资产</a></h3>
-    <p>零基础掌握碰撞、重量与摩擦，再写脚本控球并导入 3D 道具。</p>
+    <p>掌握碰撞、重量与摩擦，再编写脚本控球并导入 3D 道具。</p>
     <ul class="orca-stage-list">
       <li><strong>01</strong> <a href="level-1/01-physics-basics.html">物理仿真基础操作</a>：90° 转弯赛道与物理对照</li>
       <li><strong>02</strong> <a href="level-1/02-script-control.html">仿真程序与脚本控制</a>：Python 接管循环与键盘绕障</li>
@@ -28,12 +34,12 @@
   </div>
   <div class="orca-stage-body">
     <span class="orca-kicker">中级 · 双足控制与强化学习（3 课）</span>
-    <h3><a href="level-2/01-joint-pd-control.html">MicroDuck 双足运控、多技能特技与 AI 编舞</a></h3>
+    <h3><a href="routes/level-2.html">MicroDuck 双足运控、多技能与 AI 编舞</a></h3>
     <p>围绕 14 关节双足小鸭子，从三鸭同屏 PD 调参走到踢球、前滚翻、在线编舞齐舞与复杂地形自主穿越。</p>
     <ul class="orca-stage-list">
-      <li><strong>01</strong> <a href="level-2/01-joint-pd-control.html">关节与运动控制</a>：14 关节限位、三鸭同屏 PD 擂台与人浪舞</li>
-      <li><strong>02</strong> <a href="level-2/02-terrain-sensors.html">地形与多传感器</a>：门架组合赛道与头载相机、IMU、足力反馈</li>
-      <li><strong>03</strong> <a href="level-2/03-rl-locomotion.html">多技能 RL 与编舞</a>：踢球/前滚翻/起身、3 鸭 SuperMimic 齐舞与 5 分钟从零训练</li>
+      <li><strong>01</strong> <a href="routes/level-2.html">关节与运动控制</a>：14 关节限位、三鸭同屏 PD 擂台与人浪舞</li>
+      <li><strong>02</strong> <a href="routes/level-2.html">地形与多传感器</a>：门架组合赛道与头载相机、IMU、足力反馈</li>
+      <li><strong>03</strong> <a href="routes/level-2.html">多技能 RL 与编舞</a>：踢球、前滚翻、起身、3 鸭 SuperMimic 齐舞与强化学习训练闭环</li>
     </ul>
   </div>
 </div>
@@ -46,12 +52,12 @@
   </div>
   <div class="orca-stage-body">
     <span class="orca-kicker">高级 · 双臂操作与模仿学习（3 课）</span>
-    <h3><a href="routes/level-3.html">双臂药品分拣数采、模仿学习与提分</a></h3>
-    <p>免 VR 脚本自动采数，训出看图抓放的双臂策略并排查提分。</p>
+    <h3><a href="routes/level-3.html">双臂药品分拣数采、模仿学习与闭环评测</a></h3>
+    <p>用脚本批量采集双臂数据，训练视觉闭环抓放策略，再按评测结果归因优化。</p>
     <ul class="orca-stage-list">
       <li><strong>01</strong> 操作基础与批量数采：采集清洗 ≥50 条轨迹</li>
-      <li><strong>02</strong> 模仿学习与选修扩展：ACT 实时闭环（附 VLA/VLN）</li>
-      <li><strong>03</strong> 批量评测与归因优化：20 组考题定位失败并提分</li>
+      <li><strong>02</strong> 模仿学习与选修扩展：轻量 ACT 策略训练与实时视觉闭环（附 VLA / VLN）</li>
+      <li><strong>03</strong> 批量评测与归因优化：20 组随机种子评测、失败归因与同种子复测</li>
     </ul>
   </div>
 </div>
@@ -65,11 +71,11 @@
   <div class="orca-stage-body">
     <span class="orca-kicker">特色课 · 前沿专题（3 课）</span>
     <h3><a href="routes/level-4.html">AI 自动造景、自动评测与多物理场</a></h3>
-    <p>三节独立前沿专题，拓展 AI 搭景、批量评测与底层物理求解。</p>
+    <p>三节独立专题，拓展 ORCA Lab 的智能造景、批量评测与多物理场能力。</p>
     <ul class="orca-stage-list">
-      <li><strong>01</strong> Agent 辅助造景：自然语言搭桌面并自动纠偏</li>
+      <li><strong>01</strong> Agent 辅助造景：自然语言生成桌面场景并校验穿模</li>
       <li><strong>02</strong> Harness 自动评测：一套配置连跑多变体统计</li>
-      <li><strong>03</strong> 多物理场与求解器：柔体流体与自写物理求解器</li>
+      <li><strong>03</strong> 多物理场耦合：柔性机械臂、软体与水流流体交互，自研物理扩展</li>
     </ul>
   </div>
 </div>
