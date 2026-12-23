@@ -60,7 +60,58 @@ ORCA Lab 点击运行后会弹出仿真程序选择窗口，本级课程用到�
 
 ### 2.2 Python 主循环的四个环节与控制频率
 
-脚本连上 `localhost:50051` 后，主循环按固定的四个环节反复推进仿真：
+脚本连上 `localhost:50051` 后，ORCA Lab 视口进程与外部 Python 脚本通过本地通道往返同步，每 1 次控制拍推进 $N_{\mathrm{skip}}$ 个物理步：
+
+<div class="orca-fig">
+  <svg viewBox="0 0 920 264" role="img" aria-label="ORCA Lab 与 Python 脚本通过 localhost:50051 通信及子步时钟架构图">
+    <rect x="0" y="0" width="920" height="264" rx="12" fill="#ffffff"/>
+    <rect x="14" y="14" width="276" height="132" rx="10" fill="#f6f8fc" stroke="#204f85" stroke-width="1.8"/>
+    <text x="152" y="42" text-anchor="middle" font-size="14.5" font-weight="700" fill="#204f85">ORCA Lab 视口进程</text>
+    <text x="152" y="68" text-anchor="middle" font-size="12.5" fill="#334155">无仿真程序（手动启动）模式</text>
+    <text x="152" y="94" text-anchor="middle" font-size="12.5" fill="#526071">· 维护三维场景与物理引擎</text>
+    <text x="152" y="118" text-anchor="middle" font-size="12.5" fill="#526071">· 渲染视口画面、捕获键盘输入</text>
+    <rect x="630" y="14" width="276" height="132" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="768" y="42" text-anchor="middle" font-size="14.5" font-weight="700" fill="#c2410c">Python 脚本（OrcaGym）</text>
+    <text x="768" y="68" text-anchor="middle" font-size="12.5" fill="#334155">OrcaGymEulerEnv 主循环</text>
+    <text x="768" y="94" text-anchor="middle" font-size="12.5" fill="#526071">· 读取按键与刚体实时坐标</text>
+    <text x="768" y="118" text-anchor="middle" font-size="12.5" fill="#526071">· 写入外力 / 复位并推进步进</text>
+    <rect x="386" y="14" width="148" height="24" rx="12" fill="#e6effa"/>
+    <text x="460" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#204f85">localhost:50051</text>
+    <line x1="622" y1="68" x2="306" y2="68" stroke="#ea580c" stroke-width="2.2"/>
+    <polygon points="308,62 294,68 308,74" fill="#ea580c"/>
+    <text x="460" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">apply_body_force · do_simulation · render</text>
+    <line x1="298" y1="116" x2="614" y2="116" stroke="#204f85" stroke-width="2.2"/>
+    <polygon points="612,110 626,116 612,122" fill="#204f85"/>
+    <text x="460" y="107" text-anchor="middle" font-size="12" font-weight="600" fill="#204f85">body_xpos（位置）· KeyboardInput（按键）</text>
+    <rect x="14" y="164" width="892" height="86" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
+    <text x="32" y="190" font-size="13" font-weight="700" fill="#1e293b">单次控制周期 <tspan font-family="Times New Roman, STIXGeneral, serif" font-style="italic">T</tspan><tspan font-size="10" dy="3">ctrl</tspan><tspan dy="-3"> = 0.02 s（50 Hz）</tspan></text>
+    <text x="888" y="190" text-anchor="end" font-size="12.5" font-weight="600" fill="#204f85">10 个物理子步（Δt = 0.002 s，500 Hz）→ 刷新 1 帧</text>
+    <g fill="#dbeafe" stroke="#204f85" stroke-width="1.2">
+      <rect x="32"  y="204" width="76" height="30" rx="4"/>
+      <rect x="114" y="204" width="76" height="30" rx="4"/>
+      <rect x="196" y="204" width="76" height="30" rx="4"/>
+      <rect x="278" y="204" width="76" height="30" rx="4"/>
+      <rect x="360" y="204" width="76" height="30" rx="4"/>
+      <rect x="442" y="204" width="76" height="30" rx="4"/>
+      <rect x="524" y="204" width="76" height="30" rx="4"/>
+      <rect x="606" y="204" width="76" height="30" rx="4"/>
+      <rect x="688" y="204" width="76" height="30" rx="4"/>
+    </g>
+    <rect x="770" y="204" width="118" height="30" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="70"  y="223" text-anchor="middle" font-size="11.5" fill="#1e3a5f">Δt #1</text>
+    <text x="152" y="223" text-anchor="middle" font-size="11.5" fill="#1e3a5f">Δt #2</text>
+    <text x="234" y="223" text-anchor="middle" font-size="11.5" fill="#1e3a5f">Δt #3</text>
+    <text x="316" y="223" text-anchor="middle" font-size="11.5" fill="#1e3a5f">Δt #4</text>
+    <text x="398" y="223" text-anchor="middle" font-size="11.5" fill="#1e3a5f">Δt #5</text>
+    <text x="480" y="223" text-anchor="middle" font-size="11.5" fill="#1e3a5f">Δt #6</text>
+    <text x="562" y="223" text-anchor="middle" font-size="11.5" fill="#1e3a5f">Δt #7</text>
+    <text x="644" y="223" text-anchor="middle" font-size="11.5" fill="#1e3a5f">Δt #8</text>
+    <text x="726" y="223" text-anchor="middle" font-size="11.5" fill="#1e3a5f">Δt #9</text>
+    <text x="829" y="223" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">Δt #10 + render</text>
+  </svg>
+</div>
+
+主循环按固定的四个环节反复推进仿真：
 
 <div class="orca-flow">
   <div class="orca-flow-step"><strong>① 读取状态</strong>采样键盘输入与刚体坐标</div>
@@ -110,6 +161,39 @@ for tick in range(250):
 ### 2.3 物理步长为什么不能过大
 
 仿真器只在每一步的时刻检测碰撞，两步之间物体经过了哪里并不检查。小球从入门 01 的斜坡滚到坡底时，速度约为 $2\ \mathrm{m/s}$，两种步长下单步移动的距离相差很大：
+
+<div class="orca-fig">
+  <svg viewBox="0 0 920 252" role="img" aria-label="精细物理步长与过粗步长导致穿透的几何对比图">
+    <rect x="0" y="0" width="920" height="252" rx="12" fill="#ffffff"/>
+    <rect x="12" y="12" width="896" height="106" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
+    <text x="32" y="48" font-size="14" font-weight="700" fill="#065f46">精细步长 Δt = 0.002 s</text>
+    <text x="32" y="74" font-size="12.5" fill="#334155">单步前进 0.004 m ≪ 0.06 m</text>
+    <line x1="252" y1="98" x2="734" y2="98" stroke="#64748b" stroke-width="1.8"/>
+    <circle cx="384" cy="76" r="21" fill="#bae6fd" opacity="0.35"/>
+    <circle cx="422" cy="76" r="21" fill="#bae6fd" opacity="0.5"/>
+    <circle cx="460" cy="76" r="21" fill="#bae6fd" opacity="0.65"/>
+    <circle cx="498" cy="76" r="21" fill="#38bdf8" stroke="#204f85" stroke-width="1.8"/>
+    <rect x="520" y="28" width="52" height="70" rx="3" fill="#eff6ff" stroke="#204f85" stroke-width="2"/>
+    <text x="546" y="67" text-anchor="middle" font-size="11.5" font-weight="600" fill="#204f85">0.06 m</text>
+    <circle cx="520" cy="76" r="5" fill="#0f9d58" stroke="#ffffff" stroke-width="1.8"/>
+    <rect x="748" y="38" width="144" height="48" rx="8" fill="#ecfdf5" stroke="#0f9d58" stroke-width="1.4"/>
+    <text x="820" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">准确检出表面接触</text>
+    <rect x="12" y="132" width="896" height="106" rx="10" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.4"/>
+    <text x="32" y="168" font-size="14" font-weight="700" fill="#c2410c">过粗步长 Δt = 0.06 s</text>
+    <text x="32" y="194" font-size="12.5" fill="#334155">单步前进 0.12 m = 2 × 骨牌厚</text>
+    <line x1="252" y1="218" x2="734" y2="218" stroke="#64748b" stroke-width="1.8"/>
+    <circle cx="452" cy="196" r="21" fill="#bae6fd" stroke="#204f85" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="452" y="164" text-anchor="middle" font-size="11.5" fill="#526071">第 k 步</text>
+    <rect x="520" y="148" width="52" height="70" rx="3" fill="#eff6ff" stroke="#204f85" stroke-width="2"/>
+    <text x="546" y="187" text-anchor="middle" font-size="11.5" font-weight="600" fill="#204f85">0.06 m</text>
+    <circle cx="566" cy="196" r="21" fill="rgba(234,88,12,0.35)" stroke="#ea580c" stroke-width="2.2"/>
+    <text x="614" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">第 k+1 步</text>
+    <path d="M 464 174 Q 512 134 556 174" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <polygon points="550,176 561,179 557,168" fill="#ea580c"/>
+    <rect x="748" y="158" width="144" height="48" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="820" y="187" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">一步穿透，链条中断</text>
+  </svg>
+</div>
 
 $$
 \begin{aligned}

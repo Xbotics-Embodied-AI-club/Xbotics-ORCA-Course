@@ -3,7 +3,8 @@
 **ORCA Lab** 物理 AI 仿真课程共 12 节，分为入门、中级、高级、特色课四个阶段，每一级都完成一套可运行的作品。具备基础电脑操作与入门 Python，即可从入门 01 起步。
 
 <div class="orca-actions">
-  <a class="orca-btn orca-btn-primary" href="quickstart.html">10 分钟 Quick Start</a>
+  <a class="orca-btn orca-btn-primary" href="setup.html">环境安装</a>
+  <a class="orca-btn orca-btn-secondary" href="quickstart.html">10 分钟 Quick Start</a>
   <a class="orca-btn orca-btn-secondary" href="capability-map.html">开发能力地图</a>
   <a class="orca-btn orca-btn-secondary" href="projects.html">项目作品库</a>
 </div>

@@ -34,8 +34,8 @@
       <li><strong>复现命令</strong><code>uv run python level-01/scripts/02_keyboard_ball.py --force 6.0</code></li>
     </ul>
     <div class="orca-actions">
-      <a class="orca-btn orca-btn-primary" href="level-1/03-usd-import.html">查看教程</a>
-      <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-capstone-scene.json">立即复现</a>
+      <a class="orca-btn orca-btn-primary" href="level-1/03-usd-import.html#capstone-repro">立即复现</a>
+      <a class="orca-btn orca-btn-secondary" href="level-1/01-physics-basics.html">从入门 01 学起</a>
       <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/archive/refs/heads/main.zip">下载工程</a>
       <a class="orca-btn orca-btn-secondary" href="community.html#submit">提交同题作品</a>
     </div>
@@ -64,8 +64,8 @@
       <li><strong>复现命令</strong><code>uv run python level-02/scripts/04_terrain_sensors.py</code></li>
     </ul>
     <div class="orca-actions">
-      <a class="orca-btn orca-btn-primary" href="routes/level-2.html">查看教程</a>
-      <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-02/scripts/04_terrain_sensors.py">立即复现</a>
+      <a class="orca-btn orca-btn-primary" href="routes/level-2.html">查看中级路线</a>
+      <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-02/scripts/04_terrain_sensors.py">查看脚本</a>
       <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/archive/refs/heads/main.zip">下载工程</a>
       <a class="orca-btn orca-btn-secondary" href="community.html#submit">提交同题作品</a>
     </div>
@@ -95,8 +95,8 @@
       <li><strong>复现命令</strong><code>uv run python level-02/scripts/07_dance_mimic.py --motion level-02/motions/chain_demo.mdm</code></li>
     </ul>
     <div class="orca-actions">
-      <a class="orca-btn orca-btn-primary" href="routes/level-2.html">查看教程</a>
-      <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-02/scripts/07_dance_mimic.py">立即复现</a>
+      <a class="orca-btn orca-btn-primary" href="routes/level-2.html">查看中级路线</a>
+      <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-02/scripts/07_dance_mimic.py">查看脚本</a>
       <a class="orca-btn orca-btn-secondary" href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/archive/refs/heads/main.zip">下载工程</a>
       <a class="orca-btn orca-btn-secondary" href="community.html#submit">提交同题作品</a>
     </div>
@@ -121,10 +121,10 @@
     </div>
     <ul class="orca-project-meta">
       <li><strong>使用能力</strong>仿真数据采集、模仿学习、闭环评测</li>
-      <li><strong>可获取资源</strong>课程方案已公开；数据集、策略代码与评测脚本随高级课开放</li>
+      <li><strong>可获取资源</strong>教程路线已发布；数据集、策略代码与评测脚本随高级课上线同步开放</li>
     </ul>
     <div class="orca-actions">
-      <a class="orca-btn orca-btn-primary" href="routes/level-3.html">查看教程</a>
+      <a class="orca-btn orca-btn-primary" href="routes/level-3.html">查看高级路线</a>
       <span class="orca-btn orca-btn-disabled">立即复现（即将开放）</span>
       <span class="orca-btn orca-btn-disabled">下载工程（即将开放）</span>
       <a class="orca-btn orca-btn-secondary" href="community.html#submit">提交同题作品</a>
@@ -150,10 +150,10 @@
     </div>
     <ul class="orca-project-meta">
       <li><strong>使用能力</strong>多物理场仿真、三维资产导入、自研物理扩展</li>
-      <li><strong>可获取资源</strong>课程方案已公开；示例场景与扩展代码随特色课开放</li>
+      <li><strong>可获取资源</strong>教程路线已发布；示例场景与扩展代码随特色课上线同步开放</li>
     </ul>
     <div class="orca-actions">
-      <a class="orca-btn orca-btn-primary" href="routes/level-4.html">查看教程</a>
+      <a class="orca-btn orca-btn-primary" href="routes/level-4.html">查看特色专题</a>
       <span class="orca-btn orca-btn-disabled">立即复现（即将开放）</span>
       <span class="orca-btn orca-btn-disabled">下载工程（即将开放）</span>
       <a class="orca-btn orca-btn-secondary" href="community.html#submit">提交同题作品</a>

@@ -1,12 +1,12 @@
 # ORCA Lab 物理 AI 仿真课程
 
 <div class="orca-open-hero">
-  <span class="orca-kicker">ORCA LAB 26.11.1 纯仿真开源课程 · XBOTICS 联合共创</span>
+  <span class="orca-kicker">ORCA LAB 26.11.1 物理 AI 仿真开源课程</span>
   <p class="orca-hero-sub">具备基础电脑操作与入门 Python 即可起步。课程依托 ORCA Lab 26.11.1 与免费云端资产库，从物理赛道建模逐步推进到双足强化学习控制、双臂视觉模仿学习闭环与多物理场前沿实践。</p>
   <div class="orca-actions">
-    <a class="orca-btn orca-btn-primary" href="quickstart.html">10 分钟 Quick Start</a>
+    <a class="orca-btn orca-btn-primary" href="setup.html">环境安装与起步</a>
+    <a class="orca-btn orca-btn-secondary" href="quickstart.html">10 分钟 Quick Start</a>
     <a class="orca-btn orca-btn-secondary" href="curriculum.html">查看 12 课总览</a>
-    <a class="orca-btn orca-btn-secondary" href="setup.html">环境安装</a>
   </div>
   <div class="orca-video">
     <video controls muted loop playsinline preload="metadata" poster="_static/media/hero-poster.jpg">
@@ -15,10 +15,10 @@
   </div>
 </div>
 
-:::{admonition} 课程持续更新与双渠道访问
+:::{admonition} 课程更新与访问提示
 :class: hint
 
-本课程随 **ORCA Lab 26.11.1** 与免费云端资产库持续维护。入门 01–03 教程、场景布局与控制脚本已完整开放并可直接复现，中高级与特色专题将陆续上架。建议通过 [GitHub 仓库](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course) 获取最新代码；中国大陆学员优先使用松应官方镜像站，视频播放更流畅。
+本课程基于 **ORCA Lab 26.11.1** 与免费云端资产库持续更新。入门 01–03 教程、场景布局与控制脚本已完整开放并可直接复现，中高级与特色专题将陆续上线。建议通过 [GitHub 仓库](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course) 获取最新代码；中国大陆学员优先使用松应官方国内站点，视频播放更流畅。
 :::
 
 ## 1. 认识 ORCA Lab
@@ -161,14 +161,11 @@
 
 ```{toctree}
 :hidden:
-:caption: 开始
+:caption: 开始学习
 
-quickstart
 curriculum
-capability-map
-projects
 setup
-community
+quickstart
 ```
 
 ```{toctree}
@@ -199,4 +196,13 @@ level-1/03-usd-import
 :caption: 特色课 · 前沿专题
 
 三节独立专题（01–03） <routes/level-4>
+```
+
+```{toctree}
+:hidden:
+:caption: 索引与社区
+
+capability-map
+projects
+community
 ```

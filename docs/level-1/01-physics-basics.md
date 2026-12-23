@@ -37,10 +37,10 @@
   <div class="orca-spec-item"><strong>后续衔接</strong>本课的骨牌赛道会在入门 02、入门 03 中继续使用</div>
 </div>
 
-:::{admonition} 10 分钟快速体验入口
+:::{admonition} 首次体验建议
 :class: hint
 
-想先用 10 分钟体验一次完整操作，可以从 [快速开始](../quickstart.md) 入手，载入预制场景并直接对比改参前后的碰撞效果，再回到本课系统学习。
+如果刚装好软件、想先花 10 分钟快速体验成品场景，可先完成 [10 分钟 Quick Start](../quickstart.md)，再回到本课从零搭建并系统理解背后的物理规则。
 :::
 
 ### 1.1 ORCA Lab 能计算哪些物理场景
@@ -175,6 +175,51 @@ $$
 - **外观网格（Visual Mesh）**：决定物体在屏幕上的样子，不参与受力计算。
 - **物理碰撞体（Collider）**：决定物体会不会挡住别的物体，接触力都在这一层上计算。
 
+<div class="orca-fig">
+  <svg viewBox="0 0 920 272" role="img" aria-label="外观网格、物理碰撞体与关闭碰撞穿模对比示意图">
+    <rect x="0" y="0" width="920" height="272" rx="12" fill="#ffffff"/>
+    <defs>
+      <radialGradient id="ballGrad1" cx="38%" cy="32%" r="65%">
+        <stop offset="0%" stop-color="#99f6e4"/>
+        <stop offset="55%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#1d4ed8"/>
+      </radialGradient>
+    </defs>
+    <rect x="10" y="12" width="284" height="248" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
+    <text x="152" y="39" text-anchor="middle" font-size="14.5" font-weight="700" fill="#204f85">① 外观网格（Visual Mesh）</text>
+    <circle cx="152" cy="126" r="48" fill="url(#ballGrad1)" stroke="#1e40af" stroke-width="1.5"/>
+    <ellipse cx="152" cy="126" rx="48" ry="16" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+    <ellipse cx="152" cy="126" rx="18" ry="48" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+    <text x="152" y="206" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">决定颜色、材质与渲染形状</text>
+    <text x="152" y="229" text-anchor="middle" font-size="12.5" fill="#526071">只管屏幕显示，不参与受力计算</text>
+    <rect x="318" y="12" width="284" height="248" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
+    <text x="460" y="39" text-anchor="middle" font-size="14.5" font-weight="700" fill="#c2410c">② 物理碰撞体（Collider）</text>
+    <polygon points="368,182 552,182 368,144" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4"/>
+    <circle cx="462" cy="116" r="46" fill="rgba(234,88,12,0.10)" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="7 5"/>
+    <circle cx="452" cy="161" r="5" fill="#ea580c"/>
+    <line x1="452" y1="161" x2="466" y2="108" stroke="#ea580c" stroke-width="2.2"/>
+    <polygon points="461,112 468,101 471,115" fill="#ea580c"/>
+    <text x="478" y="120" font-size="13.5" font-weight="700" fill="#ea580c">支撑力 <tspan font-family="Times New Roman, STIXGeneral, serif" font-style="italic">N</tspan></text>
+    <text x="460" y="206" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">决定是否阻挡与接触受力</text>
+    <text x="460" y="229" text-anchor="middle" font-size="12.5" fill="#526071">碰撞开关由 contype 控制</text>
+    <rect x="626" y="12" width="284" height="248" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
+    <text x="768" y="39" text-anchor="middle" font-size="14.5" font-weight="700" fill="#204f85">③ 开启 vs 关闭碰撞体</text>
+    <polygon points="656,136 800,136 656,104" fill="#dbeafe" stroke="#204f85" stroke-width="1.4"/>
+    <circle cx="722" cy="95" r="22" fill="url(#ballGrad1)"/>
+    <circle cx="722" cy="95" r="24" fill="none" stroke="#0f9d58" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="808" y="92" font-size="12.5" font-weight="700" fill="#0f9d58">contype = 1</text>
+    <text x="808" y="112" font-size="12" fill="#334155">沿坡正常滚动</text>
+    <line x1="646" y1="152" x2="890" y2="152" stroke="#dce4ef" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <polygon points="656,226 800,226 656,194" fill="#dbeafe" stroke="#204f85" stroke-width="1.4"/>
+    <circle cx="722" cy="212" r="22" fill="url(#ballGrad1)" opacity="0.82"/>
+    <line x1="722" y1="176" x2="722" y2="244" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3"/>
+    <polygon points="717,239 722,250 727,239" fill="#ea580c"/>
+    <text x="808" y="200" font-size="12.5" font-weight="700" fill="#c2410c">contype = 0</text>
+    <text x="808" y="220" font-size="12" fill="#334155">外观仍在，但</text>
+    <text x="808" y="238" font-size="12" fill="#334155">直接穿坡下落</text>
+  </svg>
+</div>
+
 两个物体看上去已经碰到却互相穿过，通常就是其中一个缺少碰撞体，或者碰撞开关被关闭。在 ORCA Lab 里，这个开关是碰撞体属性中的 `contype`，第 3.5 节会把它改成 `0` 来观察效果。
 
 ### 2.4 骨牌连锁倒下的三个条件：间距、能量与摩擦
@@ -233,13 +278,55 @@ $$
 
 **条件三：底部摩擦足够大，骨牌先翻倒而不是先滑走**
 
-推力 $F$ 作用在高 $h = 0.15\ \mathrm{m}$ 处。骨牌翻倒需要 $F h > m g\,t/2$，底部不打滑需要 $F < \mu m g$，两式合并得到：
-
-$$
-\mu > \frac{t}{2h} = \frac{0.06}{2 \times 0.15} = 0.2
-$$
-
-摩擦系数低于 $0.2$ 时，整排骨牌会先沿地面滑动。
+<div class="orca-split-geom">
+  <svg viewBox="0 0 560 350" role="img" aria-label="骨牌底部静摩擦与倾倒力矩受力分析示意图">
+    <rect x="0" y="0" width="560" height="350" rx="10" fill="#ffffff"/>
+    <!-- Ground -->
+    <line x1="36" y1="286" x2="524" y2="286" stroke="#204f85" stroke-width="2.5"/>
+    <!-- Upright domino -->
+    <rect x="206" y="66" width="56" height="220" rx="3" fill="#eff6ff" stroke="#204f85" stroke-width="2.5"/>
+    <!-- Center of mass & gravity -->
+    <circle cx="234" cy="176" r="4.5" fill="#204f85"/>
+    <line x1="234" y1="176" x2="234" y2="246" stroke="#204f85" stroke-width="2.2"/>
+    <polygon points="229,240 234,252 239,240" fill="#204f85"/>
+    <text x="234" y="272" text-anchor="middle" font-family="Times New Roman, STIXGeneral, serif" font-style="italic" font-size="17" font-weight="700" fill="#204f85">mg</text>
+    <!-- Push force F at h = 0.15 m -->
+    <line x1="114" y1="194" x2="196" y2="194" stroke="#ea580c" stroke-width="2.8"/>
+    <polygon points="192,188 205,194 192,200" fill="#ea580c"/>
+    <text x="150" y="182" text-anchor="middle" font-family="Times New Roman, STIXGeneral, serif" font-style="italic" font-size="19" font-weight="700" fill="#ea580c">F</text>
+    <!-- Height h dimension -->
+    <line x1="88" y1="194" x2="88" y2="286" stroke="#526071" stroke-width="1.5"/>
+    <line x1="80" y1="194" x2="96" y2="194" stroke="#526071" stroke-width="1.5"/>
+    <line x1="80" y1="286" x2="96" y2="286" stroke="#526071" stroke-width="1.5"/>
+    <text x="72" y="245" text-anchor="end" font-size="15.5" fill="#1e293b"><tspan font-family="Times New Roman, STIXGeneral, serif" font-style="italic">h</tspan><tspan font-family="Times New Roman, STIXGeneral, serif"> = 0.15 m</tspan></text>
+    <!-- Thickness t dimension -->
+    <line x1="206" y1="312" x2="262" y2="312" stroke="#526071" stroke-width="1.5"/>
+    <line x1="206" y1="304" x2="206" y2="320" stroke="#526071" stroke-width="1.5"/>
+    <line x1="262" y1="304" x2="262" y2="320" stroke="#526071" stroke-width="1.5"/>
+    <text x="234" y="338" text-anchor="middle" font-size="16" fill="#1e293b"><tspan font-family="Times New Roman, STIXGeneral, serif" font-style="italic">t</tspan><tspan font-family="Times New Roman, STIXGeneral, serif"> = 0.06 m</tspan></text>
+    <!-- Friction force f at bottom -->
+    <line x1="226" y1="286" x2="148" y2="286" stroke="#0f9d58" stroke-width="3"/>
+    <polygon points="154,280 140,286 154,292" fill="#0f9d58"/>
+    <text x="150" y="274" text-anchor="middle" font-size="15.5" font-weight="600" fill="#0f9d58"><tspan font-family="Times New Roman, STIXGeneral, serif" font-style="italic">f</tspan> ≤ <tspan font-family="Times New Roman, STIXGeneral, serif" font-style="italic">μmg</tspan></text>
+    <!-- Pivot O + tipping arc -->
+    <circle cx="262" cy="286" r="6" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+    <text x="275" y="308" font-size="14" font-weight="700" fill="#ea580c">支点 <tspan font-family="Times New Roman, STIXGeneral, serif" font-style="italic">O</tspan></text>
+    <path d="M 278 96 A 190 190 0 0 1 324 128" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <polygon points="319,131 330,134 326,122" fill="#ea580c"/>
+    <!-- Right legend boxes -->
+    <rect x="348" y="88" width="184" height="72" rx="8" fill="#ecfdf5" stroke="#0f9d58" stroke-width="1.5"/>
+    <text x="364" y="114" font-size="14" font-weight="700" fill="#065f46">μ &gt; 0.2（抓地）</text>
+    <text x="364" y="140" font-size="13" fill="#334155">底部稳住，绕 O 翻倒</text>
+    <rect x="348" y="178" width="184" height="72" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="364" y="204" font-size="14" font-weight="700" fill="#c2410c">μ &lt; 0.2（打滑）</text>
+    <text x="364" y="230" font-size="13" fill="#334155">底部先滑，整排漂移</text>
+  </svg>
+  <div>
+    <p>推力 \(F\) 作用在高 \(h = 0.15\ \mathrm{m}\) 处。骨牌绕底角支点 \(O\) 翻倒需要力矩满足 \(F h &gt; m g\,t/2\)，底部不打滑需要静摩擦满足 \(F &lt; \mu m g\)，两式合并得到临界摩擦系数：</p>
+    <p style="text-align:center; margin: 0.7rem 0;">\(\displaystyle \mu &gt; \frac{t}{2h} = \frac{0.06}{2 \times 0.15} = 0.2\)</p>
+    <p>摩擦系数低于 \(0.2\) 时，地面抓不住骨牌底边，整排骨牌会先沿地面滑走而不再翻倒。</p>
+  </div>
+</div>
 
 ### 2.5 ORCA Lab 在本课提供的能力
 

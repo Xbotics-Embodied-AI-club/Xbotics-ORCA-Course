@@ -669,6 +669,11 @@ html[data-theme="dark"] .orca-step-btn.is-active {
     height: auto;
     border-radius: 0.75rem;
 }
+html[data-theme="dark"] .orca-fig svg,
+html[data-theme="dark"] .orca-split-geom svg {
+    background: #ffffff;
+    border-radius: 0.75rem;
+}
 
 /* 原生矢量几何图 + 解释双栏 */
 .orca-split-geom {

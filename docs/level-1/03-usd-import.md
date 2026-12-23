@@ -154,7 +154,51 @@ SolidWorks 不能直接保存 `.usda`，需要先导出三角网格 `.stl`，再
 
 ### 2.4 凸分解碰撞体与转动惯量
 
-保龄球瓶的瓶底平、瓶身鼓、瓶颈细，属于非凸外形。用单个凸包（`convexHull`）包裹时，瓶颈处的凹面会被填平，画面上空着的位置也会发生碰撞。为 `CollisionMesh` 设置 `physics:approximation = "convexDecomposition"` 后，模型被拆成一组贴合外形的凸体，兼顾碰撞精度与求解速度。
+保龄球瓶的瓶底平、瓶身鼓、瓶颈细，属于非凸外形。用单个凸包（`convexHull`）包裹时，瓶颈处的凹面会被填平，画面上空着的位置也会发生碰撞。为 `CollisionMesh` 设置 `physics:approximation = "convexDecomposition"` 后，模型被拆成一组贴合外形的凸体，兼顾碰撞精度与求解速度：
+
+<div class="orca-fig">
+  <svg viewBox="0 0 920 286" role="img" aria-label="保龄球瓶外观网格、单凸包与凸分解碰撞体对照图">
+    <rect x="0" y="0" width="920" height="286" rx="12" fill="#ffffff"/>
+    <defs>
+      <path id="pinShape" d="M -22,224 C -28,194 -34,174 -34,154 C -34,132 -16,118 -13,100 C -11,88 -19,78 -19,68 C -19,58 -11,52 0,52 C 11,52 19,58 19,68 C 19,78 11,88 13,100 C 16,118 34,132 34,154 C 34,174 28,194 22,224 Z"/>
+    </defs>
+    <rect x="10" y="12" width="284" height="262" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
+    <text x="152" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#204f85">① 视觉网格（render）</text>
+    <g transform="translate(152,0)">
+      <use href="#pinShape" fill="#ffffff" stroke="#204f85" stroke-width="2"/>
+      <rect x="-13.5" y="96" width="27" height="5.5" rx="2" fill="#dc2626"/>
+      <rect x="-15" y="106" width="30" height="5.5" rx="2" fill="#dc2626"/>
+    </g>
+    <text x="152" y="246" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">高精光滑曲面与双红纹</text>
+    <text x="152" y="264" text-anchor="middle" font-size="12" fill="#526071">仅用于渲染，不参与物理碰撞</text>
+    <rect x="318" y="12" width="284" height="262" rx="10" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.4"/>
+    <text x="460" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">② 单凸包（convexHull）</text>
+    <g transform="translate(432,0)">
+      <polygon points="-19,64 -11,52 11,52 19,64 34,154 22,224 -22,224 -34,154" fill="rgba(234,88,12,0.16)" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <use href="#pinShape" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="25" y1="100" x2="62" y2="92" stroke="#ea580c" stroke-width="1.6"/>
+      <circle cx="23" cy="100" r="3.5" fill="#ea580c"/>
+      <text x="68" y="90" font-size="12" font-weight="700" fill="#c2410c">空气区</text>
+      <text x="68" y="108" font-size="12" fill="#c2410c">误触发碰撞</text>
+    </g>
+    <text x="460" y="246" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">瓶颈凹陷处被直接拉平</text>
+    <text x="460" y="264" text-anchor="middle" font-size="12" fill="#526071">骨牌尚未碰到瓶身即发生弹开</text>
+    <rect x="626" y="12" width="284" height="262" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
+    <text x="768" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">③ 凸分解（convexDecomposition）</text>
+    <g transform="translate(736,0)">
+      <use href="#pinShape" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+      <polygon points="-18,68 -11,52 11,52 18,68 13,92 -13,92" fill="rgba(15,157,88,0.14)" stroke="#0f9d58" stroke-width="1.8"/>
+      <polygon points="-13,92 13,92 18,120 -18,120" fill="rgba(32,79,133,0.14)" stroke="#204f85" stroke-width="1.8"/>
+      <polygon points="-18,120 18,120 34,154 22,224 -22,224 -34,154" fill="rgba(15,157,88,0.14)" stroke="#0f9d58" stroke-width="1.8"/>
+      <circle cx="0" cy="160" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.8"/>
+      <line x1="6" y1="160" x2="50" y2="160" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="56" y="156" font-size="12" font-weight="700" fill="#c2410c">质心</text>
+      <text x="56" y="173" font-size="11.5" fill="#526071">z = 0.145 m</text>
+    </g>
+    <text x="768" y="246" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">多块凸体贴合瓶颈 + 真实惯量</text>
+    <text x="768" y="264" text-anchor="middle" font-size="12" fill="#526071">撞击点准确，落地与翻倒自然</text>
+  </svg>
+</div>
 
 :::{admonition} 质心与转动惯量不要漏填
 :class: warning
@@ -376,6 +420,7 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
   </div>
 </div>
 
+(capstone-repro)=
 ### 3.7 组合成完整闯关赛道
 
 把入门 01 的骨牌赛道、入门 02 的键盘控球脚本与本课的保龄球瓶放进同一个场景，就能复现本页开头的完整演示：
