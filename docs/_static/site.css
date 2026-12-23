@@ -663,14 +663,14 @@ html[data-theme="dark"] .orca-step-btn.is-active {
     margin: 1.1rem 0 1.4rem;
 }
 .orca-fig img,
-.orca-fig svg {
+.orca-fig > svg {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 0.75rem;
 }
-html[data-theme="dark"] .orca-fig svg,
-html[data-theme="dark"] .orca-split-geom svg {
+html[data-theme="dark"] .orca-fig > svg,
+html[data-theme="dark"] .orca-split-geom > svg {
     background: #ffffff;
     border-radius: 0.75rem;
 }
@@ -683,7 +683,7 @@ html[data-theme="dark"] .orca-split-geom svg {
     align-items: center;
     margin: 1.1rem 0 1.5rem;
 }
-.orca-split-geom svg {
+.orca-split-geom > svg {
     width: 100%;
     height: auto;
     display: block;

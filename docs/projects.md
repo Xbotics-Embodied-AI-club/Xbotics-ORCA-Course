@@ -19,7 +19,7 @@
     </video>
   </div>
   <div class="orca-project-body">
-    <span class="orca-kicker">入门 · 难度 <span class="orca-stars" role="img" aria-label="难度 1 星，满分 5 星">★☆☆☆☆</span></span>
+    <span class="orca-kicker">第一级 · 入门 · 难度 <span class="orca-stars" role="img" aria-label="难度 1 星，满分 5 星">★☆☆☆☆</span></span>
     <h3>滚球骨牌与自制保龄球瓶闯关赛道</h3>
     <p>从 90° 转弯骨牌链起步，逐步加入键盘控球、障碍块与自制保龄球瓶，最终一球推倒 12 块骨牌和终点的 3 只球瓶。</p>
     <div class="orca-tag-row">
@@ -44,14 +44,14 @@
 
 <div class="orca-project-card">
   <div class="orca-project-media">
-    <video controls muted loop playsinline preload="metadata" poster="_static/media/m2-hero.jpg">
-      <source src="_static/media/m2-hero.mp4" type="video/mp4">
+    <video controls muted loop playsinline preload="metadata" poster="_static/media/case-ducks.jpg">
+      <source src="_static/media/case-ducks.mp4" type="video/mp4">
     </video>
   </div>
   <div class="orca-project-body">
-    <span class="orca-kicker">中级 · 难度 <span class="orca-stars" role="img" aria-label="难度 3 星，满分 5 星">★★★☆☆</span></span>
+    <span class="orca-kicker">第二级 · 中级 · 难度 <span class="orca-stars" role="img" aria-label="难度 3 星，满分 5 星">★★★☆☆</span></span>
     <h3>MicroDuck 双足机器人复杂地形挑战</h3>
-    <p>在 ORCA Lab 中搭建包含斜坡、粗糙地面与低摩擦区域的组合地形，通过关节控制、多传感器反馈与强化学习策略回放，验证双足机器人在不同地形下的运动表现。</p>
+    <p>在 ORCA Lab 中搭建包含斜坡、粗糙地面与低摩擦区域的组合地形，通过关节控制、多传感器反馈与强化学习策略回放，验证双足机器人在不同地形下的运动表现。视频为 ORCA Lab 多台 MicroDuck 仿真演示。</p>
     <div class="orca-tag-row">
       <span class="orca-tag">双足机器人</span>
       <span class="orca-tag">运动控制</span>
@@ -78,7 +78,7 @@
     </video>
   </div>
   <div class="orca-project-body">
-    <span class="orca-kicker">高级 · 难度 <span class="orca-stars" role="img" aria-label="难度 4 星，满分 5 星">★★★★☆</span></span>
+    <span class="orca-kicker">第三级 · 高级 · 难度 <span class="orca-stars" role="img" aria-label="难度 4 星，满分 5 星">★★★★☆</span></span>
     <h3>双臂桌面药品分拣模仿学习闭环（轻量 ACT）</h3>
     <p>用脚本批量采集双臂示范数据，训练轻量 ACT 策略，依据实时画面完成分拣，再用 20 回合评测定位失败原因。视频为 ORCA Lab 双臂桌面操作演示。</p>
     <div class="orca-tag-row">
@@ -107,17 +107,17 @@
     </video>
   </div>
   <div class="orca-project-body">
-    <span class="orca-kicker">特色前沿 · 难度 <span class="orca-stars" role="img" aria-label="难度 5 星，满分 5 星">★★★★★</span></span>
+    <span class="orca-kicker">特色课 · 前沿 · 难度 <span class="orca-stars" role="img" aria-label="难度 5 星，满分 5 星">★★★★★</span></span>
     <h3>多物理场耦合：柔性机械臂、软体与水流流体交互</h3>
-    <p>在同一场景中计算柔性结构、软体形变、水流与刚体之间的相互作用，并接入自研物理扩展。视频依次为水流推动刚体与软体受压形变。</p>
+    <p>在同一场景中计算柔性结构、软体形变、水流与刚体之间的相互作用，并接入开放实时求解器扩展。视频依次为水流推动刚体与软体受压形变。</p>
     <div class="orca-tag-row">
       <span class="orca-tag">柔性体</span>
       <span class="orca-tag">软体</span>
       <span class="orca-tag">流体</span>
-      <span class="orca-tag">OpenUSD 扩展</span>
+      <span class="orca-tag">实时求解器</span>
     </div>
     <ul class="orca-project-meta">
-      <li><strong>使用能力</strong>多物理场仿真、三维资产导入、自研物理扩展</li>
+      <li><strong>使用能力</strong>多物理场仿真、三维资产导入、实时求解器扩展</li>
       <li><strong>可获取资源</strong>教程路线已发布；示例场景与扩展代码随特色课上线同步开放</li>
     </ul>
     <div class="orca-actions">
@@ -129,9 +129,9 @@
   </div>
 </div>
 
-## 2. 优秀开发者作品墙
+## 2. 官方示例与优秀开发者作品墙
 
-作品墙随开课持续收录。通过评审的同题作品与自选作品会在这里展示演示视频、作者署名与工程链接。
+本栏目将随开课持续收录 **ORCA Lab 官方代表示例工程** 以及通过评审的 **优秀开发者同题与自选作品**，集中展示演示视频、作者署名与复现链接。
 
 <div class="orca-actions">
   <a class="orca-btn orca-btn-primary" href="community.html#submit">查看提交要求</a>

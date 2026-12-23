@@ -1,4 +1,4 @@
-# 入门 03：外部三维资产导入与配置
+# 入门 03：外部三维资产导入
 
 本课把自己在 **SolidWorks** 中设计的零件导出，转换成带物理属性的 OpenUSD 文件（`.usda`），再导入 **ORCA Lab**。随后用一只双红纹保龄球瓶逐项验证单位缩放、刚体与碰撞体，最后把它放到骨牌赛道终点，用入门 02 的脚本控球完成撞击。
 
@@ -34,7 +34,7 @@
 <div class="orca-spec-strip">
   <div class="orca-spec-item"><strong>预计学时</strong>约 75 分钟</div>
   <div class="orca-spec-item"><strong>前置关联</strong>综合作品使用 <a href="01-physics-basics.html">入门 01</a> 的骨牌赛道与 <a href="02-script-control.html">入门 02</a> 的控球脚本</div>
-  <div class="orca-spec-item"><strong>后续衔接</strong>完成入门级后进入 <a href="../routes/level-2.html">中级 · 双足控制与强化学习</a></div>
+  <div class="orca-spec-item"><strong>后续衔接</strong>完成入门级后进入 <a href="../routes/level-2.html">中级 · 机器人控制与学习</a></div>
 </div>
 
 本课资产的转换路径与物理参数：
@@ -452,7 +452,7 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
     </ul>
   </div>
   <div class="orca-tier orca-tier-adv">
-    <span class="orca-kicker">第二档 · 进阶拓展</span>
+    <span class="orca-kicker">第二档 · 独立实践</span>
     <h3>把自己的模型放进闯关赛道</h3>
     <p>自选一件简单的刚体道具（如自己绘制的保龄球瓶、奖杯或积木靶标），导出 <code>.stl</code> 并转换为 <code>.usda</code>，修正单位缩放与碰撞体，再放到个人骨牌障碍赛道的终点。</p>
     <p><strong>可验收结果</strong></p>
@@ -481,9 +481,11 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 
 ### 5.3 下一阶段
 
-入门级三课到此完成：你已经能够搭建场景、用脚本控制物体，并导入自己的三维模型。下一阶段从中级 01 开始，在 14 自由度双足机器人 MicroDuck 上学习 PD 关节控制，再逐步接入多种传感器与强化学习训练，路线与各课内容见 [中级 · 双足控制与强化学习](../routes/level-2.md)。
+入门级三课到此完成：你已经能够搭建场景、用脚本控制物体，并导入自己的三维模型。下一阶段从中级 01 开始，在 14 自由度双足机器人 MicroDuck 上学习 PD 关节控制，再逐步接入多种传感器与强化学习训练，路线与各课内容见 [中级 · 机器人控制与学习](../routes/level-2.md)。
 
 ## 6. 学习支持
+
+**相关文档与下一阶段**：[USD 资产导入](https://docs.orca3d.cn/#/OrcaLab/场景与资产使用/USD资产导入) · [资产库快速入门](https://docs.orca3d.cn/#/资产库/快速入门) · [递归显示与编辑](https://docs.orca3d.cn/#/OrcaLab/操作指南/编辑器/递归显示与编辑) ｜ 下一阶段：[中级 · 机器人控制与学习](../routes/level-2.md)
 
 :::{dropdown} SolidWorks 导出的模型转完后太大（大 1000 倍）或躺倒在地上
 :icon: question
@@ -516,9 +518,9 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 :::
 
 <div class="orca-community-cta">
-  <span class="orca-kicker">ORCA LAB 开发者社区</span>
+  <span class="orca-kicker">ORCA Lab 开发者社区</span>
   <h3>完成挑战，加入 ORCA Lab 开发者社区</h3>
-  <p>完成本节实践后，你可以直接沉淀作品并参与持续共创：</p>
+  <p>完成本节实践后，你可以直接提交作品并参与持续共创：</p>
   <ul>
     <li>提交你的仿真场景配置文件、脚本代码与演示录屏；</li>
     <li>与课程讲师及其他开发者交流仿真与排障问题；</li>

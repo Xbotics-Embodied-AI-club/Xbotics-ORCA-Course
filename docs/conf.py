@@ -12,7 +12,7 @@ extensions = [
     "sphinx_design",
     "sphinx_copybutton",
 ]
-exclude_patterns = ["_build", "level-2"]
+exclude_patterns = ["_build"]
 
 myst_enable_extensions = [
     "amsmath",
@@ -24,6 +24,7 @@ myst_enable_extensions = [
 ]
 myst_heading_anchors = 3
 myst_update_mathjax = False
+mathjax_path = "mathjax/tex-svg.js"
 mathjax3_config = {
     "options": {
         "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area|bd-article",

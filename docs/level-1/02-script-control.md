@@ -447,7 +447,7 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0 --no-clear-force
     </ul>
   </div>
   <div class="orca-tier orca-tier-adv">
-    <span class="orca-kicker">第二档 · 进阶拓展</span>
+    <span class="orca-kicker">第二档 · 独立实践</span>
     <h3>个人弯道赛道绕障与阻尼刹车</h3>
     <p>在入门 01 的 90° 转弯赛道中加入障碍物，分别用 <code>--force 3.0</code> 与 <code>--force 12.0</code> 比较控球手感，选定推力后完成绕障。再给 <code>02_keyboard_ball.py</code> 增加刹车：用 <code>env.data.body_cvel(ball_body)[3:5]</code> 读取小球水平速度 \(\mathbf{v}\)，按 <code>Space</code> 键时施加阻尼力 \(\mathbf{F}_{\mathrm{brake}} = -c\,\mathbf{v}\)，取 \(c = 4.0\ \mathrm{N\cdot s/m}\)。</p>
     <p><strong>可验收结果</strong></p>
@@ -475,9 +475,11 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0 --no-clear-force
 
 ### 5.3 下一课
 
-到目前为止，场景里用的都是资产库中的现成物体。下一课 [入门 03：外部三维资产导入与配置](03-usd-import.md) 把自己在 SolidWorks 中设计的零件转换成 OpenUSD 资产，放到骨牌赛道终点，并继续用本课的脚本控球完成综合作品。
+到目前为止，场景里用的都是资产库中的现成物体。下一课 [入门 03：外部三维资产导入](03-usd-import.md) 把自己在 SolidWorks 中设计的零件转换成 OpenUSD 资产，放到骨牌赛道终点，并继续用本课的脚本控球完成综合作品。
 
 ## 6. 学习支持
+
+**相关文档与下一课**：[仿真程序配置](https://docs.orca3d.cn/#/OrcaLab/仿真运行/仿真程序配置) · [什么是 OrcaGym](https://docs.orca3d.cn/#/OrcaGym/简介/什么是OrcaGym) · [OrcaGym 核心 API](https://docs.orca3d.cn/#/OrcaGym/API参考/核心API) ｜ 下一课：[入门 03：外部三维资产导入](03-usd-import.md)
 
 :::{dropdown} 运行脚本报错无法连接 localhost:50051
 :icon: question
@@ -504,9 +506,9 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0 --no-clear-force
 :::
 
 <div class="orca-community-cta">
-  <span class="orca-kicker">ORCA LAB 开发者社区</span>
+  <span class="orca-kicker">ORCA Lab 开发者社区</span>
   <h3>完成挑战，加入 ORCA Lab 开发者社区</h3>
-  <p>完成本节实践后，你可以直接沉淀作品并参与持续共创：</p>
+  <p>完成本节实践后，你可以直接提交作品并参与持续共创：</p>
   <ul>
     <li>提交你的仿真场景配置文件、脚本代码与演示录屏；</li>
     <li>与课程讲师及其他开发者交流仿真与排障问题；</li>

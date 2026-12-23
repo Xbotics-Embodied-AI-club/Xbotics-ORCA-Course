@@ -12,8 +12,6 @@ dependencies = [
     "numba",
     "msgpack>=1.2.4",
     "av==19.0.2",
-    "onnxruntime>=1.19",
-    "matplotlib>=3.9",
 ]
 
 [tool.uv]

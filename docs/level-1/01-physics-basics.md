@@ -199,7 +199,7 @@ $$
     <circle cx="452" cy="161" r="5" fill="#ea580c"/>
     <line x1="452" y1="161" x2="466" y2="108" stroke="#ea580c" stroke-width="2.2"/>
     <polygon points="461,112 468,101 471,115" fill="#ea580c"/>
-    <text x="478" y="120" font-size="13.5" font-weight="700" fill="#ea580c">支撑力 <tspan font-family="Times New Roman, STIXGeneral, serif" font-style="italic">N</tspan></text>
+    <text x="514" y="120" font-size="13.5" font-weight="700" fill="#ea580c">支撑力 <tspan font-family="Times New Roman, STIXGeneral, serif" font-style="italic">N</tspan></text>
     <text x="460" y="206" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">决定是否阻挡与接触受力</text>
     <text x="460" y="229" text-anchor="middle" font-size="12.5" fill="#526071">碰撞开关由 contype 控制</text>
     <rect x="626" y="12" width="284" height="248" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
@@ -247,11 +247,11 @@ $$
     <line x1="382" y1="133" x2="382" y2="320" stroke="#526071" stroke-width="1.5"/>
     <line x1="373" y1="133" x2="391" y2="133" stroke="#526071" stroke-width="1.5"/>
     <line x1="373" y1="320" x2="391" y2="320" stroke="#526071" stroke-width="1.5"/>
-    <text x="400" y="232" text-anchor="start" font-size="16" font-weight="600" fill="#ea580c">撞击高 <tspan font-family="Times New Roman, STIXGeneral, serif" font-weight="400" font-size="18">0.30 m</tspan></text>
+    <text x="400" y="232" text-anchor="start" font-size="16" font-weight="600" fill="#ea580c">撞击高 <tspan font-family="Times New Roman, STIXGeneral, serif" font-weight="400" font-size="18">0.33 m</tspan></text>
   </svg>
   <div>
     <p>前一块骨牌向前倾倒时，顶端会划出一段半径等于自身高度 \(H = 0.36\ \mathrm{m}\) 的圆弧。两块距离必须小于身高（\(d &lt; H\)），前一块才够得着下一块。</p>
-    <p>间距取 \(d = 0.2\ \mathrm{m}\) 时，刚好撞在下一块 \(0.30\ \mathrm{m}\) 高的中上部，撞击点高于骨牌重心，推倒更省力。</p>
+    <p>中心距取 \(d = 0.2\ \mathrm{m}\)、骨牌厚 \(t = 0.06\ \mathrm{m}\) 时，相邻净间隙为 \(0.14\ \mathrm{m}\)，刚好撞在下一块约 \(0.33\ \mathrm{m}\) 高的上部，撞击点高于骨牌重心，推倒更省力。</p>
   </div>
 </div>
 
@@ -621,7 +621,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ### 3.3 载入 12 块完整布局、运行与复位
 
-其余骨牌按 $0.2\ \mathrm{m}$ 间距沿 $x$ 轴依次排开。仓库里已备好排满 12 块骨牌的场景配置文件 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)，直接打开它，点击运行并选择 **`Empty Loop Simulation`**，点击停止即可回到初始状态：
+其余骨牌按 $0.2\ \mathrm{m}$ 间距沿 $x$ 轴依次排开。仓库里已备好排满 12 块骨牌的场景配置文件 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)，直接打开它，点击运行并选择 **`Empty Loop Simulation`**，点击停止即可回到初始状态：
 
 ::::{tab-set}
 
@@ -825,7 +825,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ### 3.6 对照实验二：改变小球重量
 
-把 12 块骨牌的 `density` 都改为 `5000`（每块重 $6.48\ \mathrm{kg}$），先用默认小球运行一次，再把小球的 `density` 改为 `2`（重量由 $1.41\ \mathrm{kg}$ 降到 $0.028\ \mathrm{kg}$）重新运行。两次结果与第 2.4 节算出的能量条件一致：
+把第一块骨牌 `domino_01` 的 `density` 改为 `5000`（重 $6.48\ \mathrm{kg}$），先用默认小球运行一次，再把小球的 `density` 改为 `2`（重量由 $1.41\ \mathrm{kg}$ 降到 $0.028\ \mathrm{kg}$）重新运行。两次结果与第 2.4 节算出的能量条件一致：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
@@ -844,7 +844,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ### 3.7 对照实验三：降低地面摩擦
 
-两个物体接触时，仿真器默认取两者中较大的摩擦系数，因此要**同时把地板和骨牌的 `Friction x` 改为 `0.05`**。也可以直接载入已配置好的 [`level-01/layouts/domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)。摩擦系数低于临界值 $0.2$ 后，整排骨牌一起向前滑动：
+两个物体接触时，仿真器默认取两者中较大的摩擦系数，因此要**同时把地板和骨牌的 `Friction x` 改为 `0.05`**。可以直接载入已铺设可编辑地板 `ice` 的 [`level-01/layouts/domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-ice-scene.json)，再把地板和骨牌的 `Friction x` 同时改为 `0.05` 后运行。摩擦系数低于临界值 $0.2$ 后，整排骨牌一起向前滑动：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
@@ -879,15 +879,15 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
       <li>载入 <code>domino-scene.json</code> 并运行，12 块骨牌全部倒下</li>
       <li>点击停止，小球与骨牌回到初始位置</li>
       <li>小球 <code>contype</code> 改为 <code>0</code>，看到小球穿过斜坡</li>
-      <li>骨牌密度改为 <code>5000</code>、小球密度改为 <code>2</code>，看到小球弹回</li>
-      <li>载入 <code>domino-ice-scene.json</code> 并运行，看到整排骨牌打滑</li>
+      <li>第一块骨牌 <code>domino_01</code> 密度改为 <code>5000</code>、小球密度改为 <code>2</code>，看到小球弹回</li>
+      <li>载入 <code>domino-ice-scene.json</code>，将地板与骨牌的 <code>Friction x</code> 同改为 <code>0.05</code> 后运行，看到整排骨牌打滑</li>
       <li>用「另存为」保存一份自己的场景配置文件</li>
     </ul>
   </div>
   <div class="orca-tier orca-tier-adv">
-    <span class="orca-kicker">第二档 · 进阶拓展</span>
+    <span class="orca-kicker">第二档 · 独立实践</span>
     <h3>16 块骨牌 90° 转弯，一次全倒</h3>
-    <p>把直排赛道改成「直排 5 块 + 圆弧段 6 块 + 直排 5 块」。圆弧半径 \(R = 0.8\ \mathrm{m}\)，圆弧段每块比前一块多绕 \(z\) 轴旋转 \(15^\circ\)，相邻间距保持 \(d = 0.2\ \mathrm{m}\)。可对照参考布局 <a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts"><code>domino-turn-scene.json</code></a>。</p>
+    <p>把直排赛道改成「直排 5 块 + 圆弧段 6 块 + 直排 5 块」。圆弧半径 \(R = 0.8\ \mathrm{m}\)，圆弧段每块比前一块多绕 \(z\) 轴旋转 \(15^\circ\)，相邻间距保持 \(d = 0.2\ \mathrm{m}\)。可对照参考布局 <a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-turn-scene.json"><code>domino-turn-scene.json</code></a>。</p>
     <p><strong>可验收结果</strong></p>
     <ul>
       <li>转弯赛道场景配置文件，默认摩擦下一次推倒全部 16 块骨牌</li>
@@ -939,9 +939,9 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ### 5.2 可复用工程文件
 
-- [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)：12 块直排骨牌赛道，入门 02 会用它做步长对照实验
-- [`level-01/layouts/domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)：低摩擦地面对照场景
-- [`level-01/layouts/domino-turn-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/tree/main/level-01/layouts)：16 块骨牌 90° 转弯赛道
+- [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)：12 块直排骨牌赛道，入门 02 会用它做步长对照实验
+- [`level-01/layouts/domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-ice-scene.json)：铺设可编辑地板的低摩擦实验场景
+- [`level-01/layouts/domino-turn-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-turn-scene.json)：16 块骨牌 90° 转弯赛道
 - 你自己保存的场景配置文件与录屏
 
 ### 5.3 下一课与后续作品
@@ -966,9 +966,9 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
     </div>
   </div>
   <div class="orca-card">
-    <img src="../_static/media/l2_microduck_parallel.jpg" alt="中级 MicroDuck 并行强化学习训练">
+    <img src="../_static/media/l2_microduck_parallel.jpg" alt="MicroDuck 并行强化学习多环境训练（外部训练环境画面）">
     <div class="orca-card-body">
-      <span class="orca-kicker">第 2 件作品 · 中级 01–03（双足控制与强化学习）</span>
+      <span class="orca-kicker">第 2 件作品 · 中级 01–03（机器人控制与学习）</span>
       <span class="orca-card-title">MicroDuck 复杂地形自主行走策略</span>
       <div class="orca-outcome-box">
         <span class="orca-outcome-label">学习成果</span>
@@ -984,7 +984,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   <div class="orca-card">
     <img src="../_static/media/l3_dualarm_kitchen.jpg" alt="高级双臂桌面操作闭环">
     <div class="orca-card-body">
-      <span class="orca-kicker">第 3 件作品 · 高级 01–03（双臂操作与模仿学习）</span>
+      <span class="orca-kicker">第 3 件作品 · 高级 01–03（具身智能应用开发）</span>
       <span class="orca-card-title">双臂药品分拣模仿学习闭环与提分报告</span>
       <div class="orca-outcome-box">
         <span class="orca-outcome-label">学习成果</span>
@@ -1000,7 +1000,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   <div class="orca-card">
     <img src="../_static/media/l4_scene_tabletop.jpg" alt="特色课 AI 智能体多物体桌面造景">
     <div class="orca-card-body">
-      <span class="orca-kicker">第 4 件作品 · 特色 01–03（前沿工具与多物理场）</span>
+      <span class="orca-kicker">第 4 件作品 · 特色 01–03（智能场景与多物理场）</span>
       <span class="orca-card-title">AI 自动搭景、自动评测与底层物理扩展</span>
       <div class="orca-outcome-box">
         <span class="orca-outcome-label">学习成果</span>
@@ -1016,6 +1016,8 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 </div>
 
 ## 6. 学习支持
+
+**相关文档与下一课**：[界面总览](https://docs.orca3d.cn/#/OrcaLab/操作指南/界面总览) · [拖入资产与修改布局](https://docs.orca3d.cn/#/OrcaLab/场景与资产使用/拖入资产与修改布局) · [递归显示与编辑](https://docs.orca3d.cn/#/OrcaLab/操作指南/编辑器/递归显示与编辑) ｜ 下一课：[入门 02：仿真程序与脚本控制](02-script-control.md)
 
 :::{dropdown} 点击运行后小球悬在空中不动
 :icon: question
@@ -1042,9 +1044,9 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::
 
 <div class="orca-community-cta">
-  <span class="orca-kicker">ORCA LAB 开发者社区</span>
+  <span class="orca-kicker">ORCA Lab 开发者社区</span>
   <h3>完成挑战，加入 ORCA Lab 开发者社区</h3>
-  <p>完成本节实践后，你可以直接沉淀作品并参与持续共创：</p>
+  <p>完成本节实践后，你可以直接提交作品并参与持续共创：</p>
   <ul>
     <li>提交你的仿真场景配置文件、脚本代码与演示录屏；</li>
     <li>与课程讲师及其他开发者交流仿真与排障问题；</li>

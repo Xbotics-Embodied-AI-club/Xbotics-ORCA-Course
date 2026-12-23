@@ -1,8 +1,8 @@
 # ORCA Lab 物理 AI 仿真课程
 
 <div class="orca-open-hero">
-  <span class="orca-kicker">ORCA LAB 26.11.1 物理 AI 仿真开源课程</span>
-  <p class="orca-hero-sub">具备基础电脑操作与入门 Python 即可起步。课程依托 ORCA Lab 26.11.1 与免费云端资产库，从物理赛道建模逐步推进到双足强化学习控制、双臂视觉模仿学习闭环与多物理场前沿实践。</p>
+  <span class="orca-kicker">ORCA Lab 26.11.1 物理 AI 仿真开源课程</span>
+  <p class="orca-hero-sub">具备基础电脑操作即可从入门 01 起步，入门 02 起需要入门 Python 基础。课程依托 ORCA Lab 26.11.1 与免费云端资产库，从物理赛道建模逐步推进到双足强化学习控制、双臂视觉模仿学习闭环与多物理场前沿实践。</p>
   <div class="orca-actions">
     <a class="orca-btn orca-btn-primary" href="setup.html">环境安装与起步</a>
     <a class="orca-btn orca-btn-secondary" href="quickstart.html">10 分钟 Quick Start</a>
@@ -15,10 +15,10 @@
   </div>
 </div>
 
-:::{admonition} 课程更新与访问提示
+:::{admonition} 课程更新与仓库提示
 :class: hint
 
-本课程基于 **ORCA Lab 26.11.1** 与免费云端资产库持续更新。入门 01–03 教程、场景布局与控制脚本已完整开放并可直接复现，中高级与特色专题将陆续上线。建议通过 [GitHub 仓库](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course) 获取最新代码；中国大陆学员优先使用松应官方国内站点，视频播放更流畅。
+本课程基于 **ORCA Lab 26.11.1** 与免费云端资产库持续更新。入门 01–03 教程、场景布局与控制脚本已完整开放并可直接复现，中级、高级与特色课正文将随课程进度陆续上线。建议通过 [GitHub 仓库](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course) 获取最新代码与场景文件。
 :::
 
 ## 1. 认识 ORCA Lab
@@ -30,11 +30,11 @@
   </div>
   <div class="orca-intro-card">
     <h3>为什么需要物理仿真</h3>
-    <p>购置真机之前，就能低成本、可复现地完成控制调参、数据采集、策略训练与极限工况验证。平台兼容 OpenUSD，已有三维资产可以导入复用。</p>
+    <p>购置真机之前，就能低成本、可复现地完成控制调参、数据采集、策略训练与极限工况验证。平台兼容 OpenUSD，已有三维资产核对单位与碰撞体后可导入复用。</p>
   </div>
   <div class="orca-intro-card">
     <h3>承担哪些研发环节</h3>
-    <p>场景搭建、刚体与软体流体计算、多传感器仿真、批量数据采集和策略闭环评测，都在同一套平台里完成。</p>
+    <p>场景搭建、刚体、软体与流体计算、多传感器仿真、批量数据采集和策略闭环评测，都在同一套平台里完成。</p>
   </div>
   <div class="orca-intro-card">
     <h3>学会后能做什么项目</h3>
@@ -48,19 +48,19 @@
   <div class="orca-entry-card">
     <span class="orca-kicker">快速开始</span>
     <h3>10 分钟 Quick Start</h3>
-    <p>不写代码，载入滚球骨牌场景，跑通仿真并对比改参前后的结果。</p>
+    <p>不写代码，载入滚球骨牌场景，跑通仿真并对比修改密度前后的碰撞结果。</p>
     <a class="orca-entry-link" href="quickstart.html">开始体验 →</a>
   </div>
   <div class="orca-entry-card">
     <span class="orca-kicker">选择学习路线</span>
     <h3>开发能力地图</h3>
-    <p>按项目需求检索 13 项开发能力，直达对应课程、官方文档与示例工程。</p>
+    <p>按项目需求检索 13 项开发能力，直达对应课程与官方文档，入门 4 项附示例工程。</p>
     <a class="orca-entry-link" href="capability-map.html">查找能力 →</a>
   </div>
   <div class="orca-entry-card">
     <span class="orca-kicker">查看项目作品</span>
     <h3>项目作品库</h3>
-    <p>观看 4 个代表作品的实跑视频，查看难度、所用能力与复现入口。</p>
+    <p>观看 4 个代表作品的演示视频，查看难度、所用能力与入门复现入口。</p>
     <a class="orca-entry-link" href="projects.html">浏览作品 →</a>
   </div>
   <div class="orca-entry-card">
@@ -79,7 +79,7 @@
   <div class="orca-card">
     <img src="_static/media/l1_domino_turn.jpg" alt="入门级 16 块骨牌 90 度转弯赛道">
     <div class="orca-card-body">
-      <span class="orca-kicker">物理仿真入门 · 第 1–3 课</span>
+      <span class="orca-kicker">第一级 · 入门：物理仿真基础（第 1–3 课）</span>
       <h3><a href="level-1/01-physics-basics.html">滚球骨牌物理闯关赛道</a></h3>
       <p>先通过界面操作理解碰撞、重量与摩擦，再接入 Python 键盘控球并导入外部 3D 道具。</p>
       <div class="orca-outcome-box">
@@ -95,9 +95,9 @@
   </div>
 
   <div class="orca-card">
-    <img src="_static/media/l2_microduck_swarm.jpg" alt="中级 MicroDuck 纯仿真运动控制">
+    <img src="_static/media/l2_microduck_swarm.jpg" alt="ORCA Lab 中 16 台 MicroDuck 纯仿真运动控制">
     <div class="orca-card-body">
-      <span class="orca-kicker">中级 · 第 4–6 课</span>
+      <span class="orca-kicker">第二级 · 中级：机器人控制与学习（第 4–6 课）</span>
       <h3><a href="routes/level-2.html">MicroDuck 双足运控与强化学习行走</a></h3>
       <p>围绕 14 自由度双足机器人 MicroDuck，依次打通关节 PD 控制、组合地形多传感观测与强化学习策略训练和闭环验证。</p>
       <div class="orca-outcome-box">
@@ -113,9 +113,9 @@
   </div>
 
   <div class="orca-card">
-    <img src="_static/media/l3_dualarm_kitchen.jpg" alt="高级双臂桌面协同操作仿真">
+    <img src="_static/media/l3_dualarm_kitchen.jpg" alt="ORCA Lab 双臂桌面协同操作仿真">
     <div class="orca-card-body">
-      <span class="orca-kicker">高级 · 第 7–9 课</span>
+      <span class="orca-kicker">第三级 · 高级：具身智能应用开发（第 7–9 课）</span>
       <h3><a href="routes/level-3.html">双臂药品分拣模仿学习项目</a></h3>
       <p>完整跑通免 VR 数采、轻量 ACT 策略训练与 20 组随机种子闭环评测流程。</p>
       <div class="orca-outcome-box">
@@ -131,9 +131,9 @@
   </div>
 
   <div class="orca-card">
-    <img src="_static/media/l4_multiphys_fluid.jpg" alt="特色课颗粒流体与刚体耦合多物理场">
+    <img src="_static/media/l4_multiphys_fluid.jpg" alt="ORCA Lab 颗粒流体与刚体耦合多物理场仿真">
     <div class="orca-card-body">
-      <span class="orca-kicker">特色课 · 第 10–12 课（按需选学）</span>
+      <span class="orca-kicker">特色课 · 前沿拓展：智能场景与多物理场（第 10–12 课，按需单选）</span>
       <h3><a href="routes/level-4.html">AI 造景、自动评测与多物理场耦合</a></h3>
       <p>用自然语言生成场景并校验穿模，搭建无人回归评测，并实践柔性机械臂、软体与水流流体的多物理场耦合。</p>
       <div class="orca-outcome-box">
@@ -142,7 +142,7 @@
           <li>自然语言 AI 搭景（MCP）与手动搭景耗时对比报告</li>
           <li>一套配置连跑多变体的无人自动评测模板（Harness）</li>
           <li>柔性机械臂、软体与水流流体的耦合交互仿真</li>
-          <li>自研物理扩展：编写并接入自己的求解器</li>
+          <li>开放实时求解器扩展：编写并验证简易热传导或电磁场求解器</li>
         </ul>
       </div>
     </div>
@@ -179,21 +179,21 @@ level-1/03-usd-import
 
 ```{toctree}
 :hidden:
-:caption: 中级 · 双足控制与强化学习
+:caption: 中级 · 机器人控制与学习
 
 课程内容与产出（01–03） <routes/level-2>
 ```
 
 ```{toctree}
 :hidden:
-:caption: 高级 · 双臂操作与模仿学习
+:caption: 高级 · 具身智能应用开发
 
 课程内容与产出（01–03） <routes/level-3>
 ```
 
 ```{toctree}
 :hidden:
-:caption: 特色课 · 前沿专题
+:caption: 特色课 · 智能场景与多物理场
 
 三节独立专题（01–03） <routes/level-4>
 ```

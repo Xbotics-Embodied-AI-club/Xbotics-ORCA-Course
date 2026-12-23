@@ -1,4 +1,4 @@
-# 中级：双足控制与强化学习
+# 中级：机器人控制与学习
 
 围绕 14 自由度双足机器人 **MicroDuck**，沿着「让机器人动起来 → 感知自身与环境 → 通过强化学习自主行走」三条主线，在 **ORCA Lab** 中通过 **OrcaGym** 接口打通关节 PD 控制、组合地形多传感器观测与强化学习策略训练和闭环回放验证。
 
@@ -9,8 +9,8 @@
 :::
 
 <div class="orca-shots">
-  <img src="../_static/media/l2_microduck_swarm.jpg" alt="ORCA Lab 中 16 只彩色 MicroDuck 纯仿真运动控制">
-  <img src="../_static/media/l2_microduck_parallel.jpg" alt="MicroDuck 多环境并行强化学习训练">
+  <img src="../_static/media/l2_microduck_swarm.jpg" alt="ORCA Lab 中 16 台 MicroDuck 纯仿真运动控制">
+  <img src="../_static/media/l2_microduck_parallel.jpg" alt="MicroDuck 并行强化学习多环境训练（外部训练环境画面）">
 </div>
 
 ## 1. 本级适用与产出
@@ -18,7 +18,7 @@
 <div class="orca-spec-strip">
   <div class="orca-spec-item"><strong>面向人群</strong>机器人 / AI 方向学生、转型具身的算法工程师</div>
   <div class="orca-spec-item"><strong>前置知识</strong>完成入门级，熟悉 Python 与 NumPy</div>
-  <div class="orca-spec-item"><strong>设备与软件环境</strong>Ubuntu / Windows，RTX 4060+（训练建议 4070+），16–32 GB 内存，ORCA Lab 26.11.1</div>
+  <div class="orca-spec-item"><strong>设备与软件环境</strong>Ubuntu / Windows，最低 16 GB、推荐 32 GB 及以上内存；RTX 4060+（并行训练建议 16 GB 显存，以实测为准），ORCA Lab 26.11.1</div>
   <div class="orca-spec-item"><strong>独立产出</strong>MicroDuck 关节控制、多传感观测与复杂地形强化学习行走策略</div>
   <div class="orca-spec-item"><strong>跳级条件</strong>具备足式机器人强化学习经验可直接进入高级</div>
   <div class="orca-spec-item"><strong>后续项目</strong>高级双臂操作开发、足式运控科研与仿真竞赛</div>
@@ -26,11 +26,11 @@
 
 ## 2. 本级三课内容
 
-| 课次 | 核心问题与主题 | 核心内容与课堂演示 |
+| 课次 | 主题 | 核心内容与课堂演示 |
 | --- | --- | --- |
-| **中级 01** | **动起来**：关节与运动控制 | 拆解 14 自由度关节结构与限位，讲解位置、速度、力矩控制与 PD 刚度阻尼原理；演示 3 组 PD 参数对照（偏软、欠阻尼、平稳跟踪）曲线及基础动作控制 |
-| **中级 02** | **感知世界**：地形与多传感器 | 搭建斜坡、粗糙地面与低摩擦区组合地形，接入第一视角相机、IMU 与足底接触反力；切换地形多屏同步观察视觉、姿态与受力波形，对比正常与低摩擦打滑表现 |
-| **中级 03** | **自主学习**：RL 验证与训练 | 讲解观测、动作与奖励函数设计及常见奖励漏洞；对比异常与标准步态，在并行强化学习训练后将策略回 ORCA Lab 完成高保真闭环回放验证 |
+| **中级 01** | **动起来：运动控制** | 拆解 14 自由度关节结构与限位，讲解位置、速度、力矩控制与 PD 刚度阻尼原理；演示 3 组 PD 参数对照（偏软、欠阻尼、平稳跟踪）曲线及基础动作控制 |
+| **中级 02** | **感知世界：地形与传感** | 搭建斜坡、粗糙地面与低摩擦区组合地形，接入第一视角相机、IMU 与足底接触反力；切换地形多屏同步观察视觉、姿态与受力波形，对比正常与低摩擦打滑表现 |
+| **中级 03** | **自主学习：RL 验证与训练** | 讲解观测、动作与奖励函数设计及常见奖励漏洞；对比异常与标准步态，在并行强化学习训练后将策略回 ORCA Lab 完成高保真闭环回放验证 |
 
 ## 3. 核心技术要点
 
@@ -41,19 +41,18 @@ ORCA Lab 同时支持 MuJoCo 与自研欧拉（Euler）双物理引擎。中级�
 :::
 
 - **多传感器同步观测**：在组合地形切换过程中，同步记录第一视角视觉画面、机身 IMU 姿态与足底接触反力，用数据定位打滑与失稳原因。
-- **交互式教学工程**：除实时键盘遥操外，配套训练与分析代码采用高内聚模块封装与 Jupyter Notebook 形态提供，便于逐格运行、对比曲线与内嵌查看回放结果。
+- **交互式教学工程**：除实时键盘控制外，配套训练与分析代码按模块封装并以 Jupyter Notebook 形态提供，便于逐格运行、对比曲线与内嵌查看回放结果。
 
 <div class="orca-doc-links">
   <span class="orca-doc-links-label">官方文档</span>
   <a class="orca-doc-pill" href="https://docs.orca3d.cn/#/OrcaGym/教程/机器人控制/关节控制">关节控制</a>
   <a class="orca-doc-pill" href="https://docs.orca3d.cn/#/OrcaGym/教程/感知/传感器">传感器教程</a>
   <a class="orca-doc-pill" href="https://docs.orca3d.cn/#/OrcaGym/API参考/环境">OrcaGym 环境 API</a>
-  <a class="orca-doc-pill" href="https://docs.orca3d.cn/#/OrcaGym/教程/工具/RLlib适配器">RLlib 适配器</a>
 </div>
 
 ## 4. 实践挑战
 
-每节单课采用**两级实践挑战**（第一档为对着前文逐项完成的基础复现作业清单，第二档为独立实践拓展）；在此基础上，中级阶段综合挑战增设**高难度拓展档**，供希望进一步提升双足运控与强化学习能力的开发者挑战。
+每节单课采用**两级实践挑战**（第一档为对着前文逐项完成的基础复现作业清单，第二档为独立实践）；在此基础上，中级阶段综合挑战增设**高难度拓展档**，供希望进一步提升双足运控与强化学习能力的开发者挑战。
 
 | 课次 | 第一档 · 基础复现（作业清单） | 第二档 · 独立实践 |
 | --- | --- | --- |
@@ -63,13 +62,13 @@ ORCA Lab 同时支持 MuJoCo 与自研欧拉（Euler）双物理引擎。中级�
 
 ### 中级阶段综合挑战：MicroDuck 复杂地形行走
 
-- **基础达标**：在包含斜坡、粗糙地面与低摩擦区域的组合地形中连续稳定行走，提交策略权重、地形与控制脚本以及多视角回放录屏。
-- **高难度拓展（进阶区分）**：面向更具挑战的地形或外力扰动条件，自主优化奖励函数与域随机化配置完成重新训练，提交训练曲线、前后对照实验数据与可复现工程。高难度拓展表现与工程复现质量将作为优秀学员评选的重要依据。
+- **基础达标**：在包含斜坡、粗糙地面与低摩擦区域的组合地形中连续稳定行走 $\ge 10\ \mathrm{s}$，提交策略权重、地形与控制脚本以及多视角回放录屏。
+- **高难度拓展**：面向更具挑战的地形或外力扰动条件，自主优化奖励函数与域随机化配置完成重新训练，提交训练曲线、前后对照实验数据与可复现工程，作为优秀学员评选的重要依据。
 
 <div class="orca-community-cta">
-  <span class="orca-kicker">ORCA LAB 开发者社区</span>
+  <span class="orca-kicker">ORCA Lab 开发者社区</span>
   <h3>完成挑战，加入 ORCA Lab 开发者社区</h3>
-  <p>完成本节实践后，你可以直接沉淀作品并参与持续共创：</p>
+  <p>完成本级实践后，你可以直接提交作品并参与持续共创：</p>
   <ul>
     <li>提交你的仿真场景配置文件、脚本代码、模型权重与演示录屏；</li>
     <li>与课程讲师及其他开发者交流调参、传感与训练问题；</li>

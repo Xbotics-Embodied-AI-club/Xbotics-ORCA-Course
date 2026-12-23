@@ -1,10 +1,10 @@
 # 10 分钟 Quick Start
 
-载入一条预制的滚球骨牌赛道，运行仿真，再改两个物理参数，观察同一颗小球从推倒整排骨牌变成撞上就弹回。全程在界面里操作，不写代码。
+载入一条预制的滚球骨牌赛道，运行仿真，再改两个物体的密度，观察同一颗小球从推倒整排骨牌变成撞上就弹回。全程在界面里操作，不写代码。
 
 <div class="orca-spec-strip">
   <div class="orca-spec-item"><strong>预计耗时</strong>10 分钟，共 5 步</div>
-  <div class="orca-spec-item"><strong>前置准备</strong>已按 <a href="setup.html">环境安装</a> 完成 <code>uv sync</code> 与资产库登录，并订阅、同步免费的「新手实例库配套资产」</div>
+  <div class="orca-spec-item"><strong>前置准备</strong>已按 <a href="setup.html#asset-sync">环境安装第 3 节</a> 完成 <code>uv sync</code>、登录账号，并订阅同步「新手实例库配套资产」</div>
   <div class="orca-spec-item"><strong>体验效果</strong>修改小球与骨牌的密度，直接看到碰撞结果的变化</div>
 </div>
 
