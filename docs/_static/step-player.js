@@ -1,4 +1,4 @@
-/* 统一操作指引交互：视频版/图文版二选一同步切换 + 分步视频跳转 + 图文点击放大 */
+/* 统一操作指引交互：视频版/图文版二选一同步切换 + 分步视频跳转 + 图文灯箱与左右翻步 */
 document.addEventListener("DOMContentLoaded", () => {
     const STORAGE_KEY = "orca-guide-mode";
     const players = [...document.querySelectorAll(".orca-step-player")];
@@ -11,6 +11,12 @@ document.addEventListener("DOMContentLoaded", () => {
         wrap.dataset.mode = useImage ? "image" : "video";
         videoPane.hidden = useImage;
         imagePane.hidden = !useImage;
+        const hint = wrap.querySelector(".orca-guide-hint");
+        if (hint) {
+            hint.textContent = useImage
+                ? "点击任意截图放大查看，支持左右键翻步"
+                : "点击下方步骤可跳转到对应画面，也可切图文版";
+        }
         if (useImage) {
             const vid = videoPane.querySelector("video");
             if (vid && !vid.paused) vid.pause();
@@ -34,7 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    // 恢复学员上次偏好的阅读模式（默认视频版）
     let savedMode = "video";
     try {
         const v = window.localStorage.getItem(STORAGE_KEY);
@@ -42,7 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (_) {}
 
     players.forEach((wrap) => {
-        // 1. 视频版 / 图文版切换按钮
         wrap.querySelectorAll(".orca-mode-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
                 const target = btn.dataset.view === "image" ? "image" : "video";
@@ -51,7 +55,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         applyModeToPlayer(wrap, savedMode);
 
-        // 2. 视频分步跳转与实时高亮
         const video = wrap.querySelector("video");
         const buttons = [...wrap.querySelectorAll(".orca-step-btn")];
         if (!video || !buttons.length) return;
@@ -96,37 +99,87 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 3. 图文版截图点击放大查看（首次点击时创建 img，避免初始空 src）
+    // 图文版截图点击放大 + 同组内左右翻步
     const stepImgs = [...document.querySelectorAll(".orca-step-card img")];
     if (stepImgs.length) {
         const box = document.createElement("div");
         box.className = "orca-lightbox";
         box.hidden = true;
+
+        const btnPrev = document.createElement("button");
+        btnPrev.type = "button";
+        btnPrev.className = "orca-lightbox-nav orca-lightbox-prev";
+        btnPrev.setAttribute("aria-label", "上一步");
+        btnPrev.textContent = "‹";
+
+        const btnNext = document.createElement("button");
+        btnNext.type = "button";
+        btnNext.className = "orca-lightbox-nav orca-lightbox-next";
+        btnNext.setAttribute("aria-label", "下一步");
+        btnNext.textContent = "›";
+
         const lbCap = document.createElement("div");
         lbCap.className = "orca-lightbox-cap";
-        box.appendChild(lbCap);
+
+        box.append(btnPrev, btnNext, lbCap);
         document.body.appendChild(box);
+
         let lbImg = null;
+        let groupImgs = [];
+        let curIdx = 0;
+
+        const getCaption = (img, idx, total) => {
+            const head = img.closest(".orca-step-card")?.querySelector(".orca-step-head");
+            if (!head) return img.alt;
+            const num = head.querySelector(".orca-step-num")?.textContent.trim();
+            const title = head.querySelector(".orca-step-title")?.textContent.trim();
+            const label = num && title ? `第 ${num} 步 · ${title}` : head.textContent.trim();
+            return total > 1 ? `${label}（${idx + 1} / ${total}）` : label;
+        };
+
+        const showAt = (idx) => {
+            if (!groupImgs.length) return;
+            curIdx = (idx + groupImgs.length) % groupImgs.length;
+            const img = groupImgs[curIdx];
+            if (!lbImg) {
+                lbImg = document.createElement("img");
+                lbImg.addEventListener("click", (e) => e.stopPropagation());
+                box.insertBefore(lbImg, lbCap);
+            }
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lbCap.textContent = getCaption(img, curIdx, groupImgs.length);
+            const multi = groupImgs.length > 1;
+            btnPrev.hidden = !multi;
+            btnNext.hidden = !multi;
+            box.hidden = false;
+        };
 
         const close = () => {
             box.hidden = true;
         };
+
+        btnPrev.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showAt(curIdx - 1);
+        });
+        btnNext.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showAt(curIdx + 1);
+        });
         box.addEventListener("click", close);
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && !box.hidden) close();
+            if (box.hidden) return;
+            if (e.key === "Escape") close();
+            else if (e.key === "ArrowLeft" && groupImgs.length > 1) showAt(curIdx - 1);
+            else if (e.key === "ArrowRight" && groupImgs.length > 1) showAt(curIdx + 1);
         });
 
         stepImgs.forEach((img) => {
             img.addEventListener("click", () => {
-                if (!lbImg) {
-                    lbImg = document.createElement("img");
-                    box.insertBefore(lbImg, lbCap);
-                }
-                lbImg.src = img.src;
-                lbImg.alt = img.alt;
-                const head = img.closest(".orca-step-card")?.querySelector(".orca-step-head");
-                lbCap.textContent = head ? head.textContent.trim() : img.alt;
-                box.hidden = false;
+                const container = img.closest(".orca-step-shots");
+                groupImgs = container ? [...container.querySelectorAll(".orca-step-card img")] : [img];
+                showAt(Math.max(0, groupImgs.indexOf(img)));
             });
         });
     }

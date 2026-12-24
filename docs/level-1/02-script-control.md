@@ -244,7 +244,7 @@ $$
 
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -264,11 +264,11 @@ $$
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜点右上角绿色「运行」按钮</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">点右上角绿色「运行」按钮</span></div>
         <img src="../_static/media/steps/l2-manual-1.jpg" alt="点击右上角绿色运行按钮打开启动弹窗" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜选「无仿真程序（手动启动）」并启动</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">选「无仿真程序（手动启动）」并启动</span></div>
         <img src="../_static/media/steps/l2-manual-2.jpg" alt="选中无仿真程序手动启动并点击启动按钮" loading="lazy">
       </div>
     </div>
@@ -364,7 +364,7 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -384,11 +384,11 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜终端连入脚本，键盘绕障推倒骨牌</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">终端连入脚本，键盘绕障推倒骨牌</span></div>
         <img src="../_static/media/steps/l2-manual-3.jpg" alt="进入运行时模式后运行脚本键盘控球绕障推倒全部骨牌" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜按 <code>R</code> 一键复位，点右上角「停止」</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">按 <code>R</code> 一键复位，点右上角「停止」</span></div>
         <img src="../_static/media/steps/l2-manual-4.jpg" alt="按 R 键无损复位全场景后点击停止退出运行" loading="lazy">
       </div>
     </div>

@@ -40,11 +40,11 @@
 
 <div class="orca-step-shots orca-step-shots-1610">
   <div class="orca-step-card">
-    <div class="orca-step-head">在文件窗口选中场景配置文件</div>
+    <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">在文件窗口选中场景配置文件</span></div>
     <img src="_static/media/steps/op-layout-2.jpg" alt="在文件选择窗口中选中 12 块骨牌场景配置文件" loading="lazy">
   </div>
   <div class="orca-step-card">
-    <div class="orca-step-head">视口铺开 12 块骨牌赛道</div>
+    <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">视口铺开 12 块骨牌赛道</span></div>
     <img src="_static/media/steps/op-layout-4.jpg" alt="大纲与视口完整显示 12 块骨牌赛道" loading="lazy">
   </div>
 </div>
@@ -55,11 +55,11 @@
 
 <div class="orca-step-shots orca-step-shots-1610">
   <div class="orca-step-card">
-    <div class="orca-step-head">选择 Empty Loop Simulation</div>
+    <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">选择 Empty Loop Simulation</span></div>
     <img src="_static/media/steps/op-run-2.jpg" alt="在弹窗中选中 Empty Loop Simulation 并点击启动" loading="lazy">
   </div>
   <div class="orca-step-card">
-    <div class="orca-step-head">小球推倒 12 块骨牌</div>
+    <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">小球推倒 12 块骨牌</span></div>
     <img src="_static/media/steps/op-run-3.jpg" alt="仿真运行后小球沿坡滚落并依次推倒 12 块骨牌" loading="lazy">
   </div>
 </div>
@@ -81,11 +81,11 @@
 
 <div class="orca-step-shots">
   <div class="orca-step-card">
-    <div class="orca-step-head">第 1 步｜点工具栏「递归显示」，展开「碰撞体」</div>
+    <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">点工具栏「递归显示」，展开「碰撞体」</span></div>
     <img src="_static/media/props-step1.png" alt="点击顶部工具栏递归显示并展开底部碰撞体" loading="lazy">
   </div>
   <div class="orca-step-card">
-    <div class="orca-step-head">第 2 步｜找到 <code>density</code> 修改密度参数</div>
+    <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">找到 <code>density</code> 修改密度参数</span></div>
     <img src="_static/media/props-step2.png" alt="高亮标出碰撞体中的 density、contype 与 Friction x" loading="lazy">
   </div>
 </div>

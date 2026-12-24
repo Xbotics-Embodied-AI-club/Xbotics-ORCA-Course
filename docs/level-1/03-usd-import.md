@@ -224,7 +224,7 @@ SolidWorks 不能直接保存 `.usda`，需要先导出三角网格 `.stl`，再
 
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -246,19 +246,19 @@ SolidWorks 不能直接保存 `.usda`，需要先导出三角网格 `.stl`，再
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜File → Save As（文件 → 另存为）</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">File → Save As（文件 → 另存为）</span></div>
         <img src="../_static/media/steps/sw-export-1.jpg" alt="在 SolidWorks 中打开零件并点击 File 菜单下的 Save As" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜类型选 STL (*.stl)，点 Options…</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">类型选 STL (*.stl)，点 Options…</span></div>
         <img src="../_static/media/steps/sw-export-2.jpg" alt="在另存为窗口将保存类型切换为 STL 并点击 Options 按钮" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 3 步｜设 Binary / 毫米 / Fine 与原点选项</div>
+        <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">设 Binary / 毫米 / Fine 与原点选项</span></div>
         <img src="../_static/media/steps/sw-export-3.jpg" alt="在 STL 输出选项中设置 Binary、Millimeters、Fine 并勾选不转换到正坐标空间" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 4 步｜核对三角面数与二进制格式后点 Yes</div>
+        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title">核对三角面数与二进制格式后点 Yes</span></div>
         <img src="../_static/media/steps/sw-export-4.jpg" alt="在 SolidWorks STL 网格预览弹窗中核对三角面数与二进制格式后点击 Yes 保存" loading="lazy">
       </div>
     </div>
@@ -306,7 +306,7 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
 
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -328,19 +328,19 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜点顶部菜单「资产 → 导入本地资产」</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">点顶部菜单「资产 → 导入本地资产」</span></div>
         <img src="../_static/media/steps/l3-import-1.jpg" alt="点击顶部菜单资产选择导入本地资产" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜选中 <code>bowling_pin_ready.usda</code> 打开</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">选中 <code>bowling_pin_ready.usda</code> 打开</span></div>
         <img src="../_static/media/steps/l3-import-2.jpg" alt="在文件选择窗口选中 bowling_pin_ready.usda 并打开" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 3 步｜核对「过滤 Guide 网格」并点导入</div>
+        <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">核对「过滤 Guide 网格」并点导入</span></div>
         <img src="../_static/media/steps/l3-import-3.jpg" alt="确认场景大纲、命名空间与过滤 Guide 网格勾选后点击导入" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 4 步｜在底部「本地导入」栏查看球瓶资产</div>
+        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title">在底部「本地导入」栏查看球瓶资产</span></div>
         <img src="../_static/media/steps/l3-import-4.jpg" alt="在底部资产栏本地导入分类下找到 bowling_pin_ready 资产" loading="lazy">
       </div>
     </div>

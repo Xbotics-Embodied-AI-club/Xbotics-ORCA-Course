@@ -301,7 +301,7 @@ $$
 :::{tab-item} ① 网页免费订阅资产包
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -323,19 +323,19 @@ $$
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜点底部绿色按钮「打开资产库」</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">点底部绿色按钮「打开资产库」</span></div>
         <img src="../_static/media/steps/op-subscribe-1.jpg" alt="点击底部资产栏绿色按钮打开资产库" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜切「资产包」搜索「新手实例库」</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">切「资产包」搜索「新手实例库」</span></div>
         <img src="../_static/media/steps/op-subscribe-2.jpg" alt="在资产库下拉框切到资产包并搜索新手实例库" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 3 步｜查看 39 个资产并点「订阅资产包」</div>
+        <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">查看 39 个资产并点「订阅资产包」</span></div>
         <img src="../_static/media/steps/op-subscribe-3.jpg" alt="打开新手实例库配套资产卡片并点击订阅资产包" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 4 步｜弹窗点蓝色「订阅」确认免费获取</div>
+        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title">弹窗点蓝色「订阅」确认免费获取</span></div>
         <img src="../_static/media/steps/op-subscribe-4.jpg" alt="在确认弹窗点击蓝色订阅按钮完成免费订阅" loading="lazy">
       </div>
     </div>
@@ -346,7 +346,7 @@ $$
 :::{tab-item} ② 同步 39 个资产到本地
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -368,19 +368,19 @@ $$
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜切回 ORCA Lab，点顶部「资产」</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">切回 ORCA Lab，点顶部「资产」</span></div>
         <img src="../_static/media/steps/op-sync-1.jpg" alt="切回 ORCA Lab 主界面点击顶部菜单资产" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜下拉菜单点「同步资产」</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">下拉菜单点「同步资产」</span></div>
         <img src="../_static/media/steps/op-sync-2.jpg" alt="在资产下拉菜单点击同步资产" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 3 步｜等待拉取「新手实例库配套资产」</div>
+        <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">等待拉取「新手实例库配套资产」</span></div>
         <img src="../_static/media/steps/op-sync-3.jpg" alt="同步窗口自动下载新手实例库配套资产" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 4 步｜底部加载新资产，右下角显示已完成</div>
+        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title">底部加载新资产，右下角显示已完成</span></div>
         <img src="../_static/media/steps/op-sync-4.jpg" alt="资产栏加载完成且状态栏显示同步已完成" loading="lazy">
       </div>
     </div>
@@ -419,7 +419,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ① 放置坡道
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -441,19 +441,19 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜搜索「坡度」，选第 5 个平滑坡度障碍物</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">搜索「坡度」，选第 5 个平滑坡度障碍物</span></div>
         <img src="../_static/media/steps/op-slope-1.jpg" alt="在资产栏搜索坡度并定位第 5 个平滑坡度障碍物" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜拖入视口，大纲选中斜坡物体</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">拖入视口，大纲选中斜坡物体</span></div>
         <img src="../_static/media/steps/op-slope-2.jpg" alt="将斜坡拖入视口并在左侧大纲选中 smooth_slope_obstacle_1" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 3 步｜属性栏将 <code>uniformScale</code> 改为 <code>0.03</code></div>
+        <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">属性栏将 <code>uniformScale</code> 改为 <code>0.03</code></span></div>
         <img src="../_static/media/steps/op-slope-3.jpg" alt="在右侧属性栏将 uniformScale 改为 0.03" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 4 步｜<code>Rotate z = 180°</code>，位置 <code>(1.16, -0.9, 0)</code></div>
+        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title"><code>Rotate z = 180°</code>，位置 <code>(1.16, -0.9, 0)</code></span></div>
         <img src="../_static/media/steps/op-slope-4.jpg" alt="在属性栏设置旋转角度与坐标位置完成斜坡摆放" loading="lazy">
       </div>
     </div>
@@ -464,7 +464,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ② 放置小球
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -485,15 +485,15 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-3 orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">1. 搜索 <code>sphere</code> 找到小球</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">搜索 <code>sphere</code> 找到小球</span></div>
         <img src="../_static/media/steps/op-ball-1.jpg" alt="底部资产栏搜索 sphere 并定位 sphere_usda" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">2. 拖入坡顶并选中</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">拖入坡顶并选中</span></div>
         <img src="../_static/media/steps/op-ball-2.jpg" alt="将小球拖到坡顶并在大纲选中 sphere_usda_1" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">3. 位置设 <code>(-1.35, 0, 0.43)</code></div>
+        <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">位置设 <code>(-1.35, 0, 0.43)</code></span></div>
         <img src="../_static/media/steps/op-ball-3.jpg" alt="属性栏将 Translate 设为 (-1.35, 0, 0.43)" loading="lazy">
       </div>
     </div>
@@ -504,7 +504,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ③ 竖起首块骨牌
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -526,19 +526,19 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜搜索「长方体」，找到浅蓝色块</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">搜索「长方体」，找到浅蓝色块</span></div>
         <img src="../_static/media/steps/op-domino-1.jpg" alt="资产栏搜索长方体并定位浅蓝色长方体块" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜拖入视口放置并选中长方体块</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">拖入视口放置并选中长方体块</span></div>
         <img src="../_static/media/steps/op-domino-2.jpg" alt="将浅蓝色长方体块拖入视口并选中" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 3 步｜属性栏将 <code>uniformScale</code> 改为 <code>0.3</code></div>
+        <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">属性栏将 <code>uniformScale</code> 改为 <code>0.3</code></span></div>
         <img src="../_static/media/steps/op-domino-3.jpg" alt="属性栏将长方体块统一缩放改为 0.3" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 4 步｜设 <code>Rotate y = -90°</code> 将其竖立</div>
+        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title">设 <code>Rotate y = -90°</code> 将其竖立</span></div>
         <img src="../_static/media/steps/op-domino-4.jpg" alt="绕 y 轴旋转 -90 度将长方体块竖立成骨牌" loading="lazy">
       </div>
     </div>
@@ -559,7 +559,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ① 载入 12 块布局文件
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -581,19 +581,19 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜点顶部菜单「文件 → 打开布局」</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">点顶部菜单「文件 → 打开布局」</span></div>
         <img src="../_static/media/steps/op-layout-1.jpg" alt="点击顶部菜单文件再选打开布局" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜选中 12 块骨牌场景配置文件</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">选中 12 块骨牌场景配置文件</span></div>
         <img src="../_static/media/steps/op-layout-2.jpg" alt="在文件选择窗口中选中 12 块骨牌场景配置文件" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 3 步｜弹窗点「放弃修改」确认切换</div>
+        <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">弹窗点「放弃修改」确认切换</span></div>
         <img src="../_static/media/steps/op-layout-3.jpg" alt="在未保存修改确认弹窗点击放弃修改" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 4 步｜大纲与视口铺开 12 块完整赛道</div>
+        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title">大纲与视口铺开 12 块完整赛道</span></div>
         <img src="../_static/media/steps/op-layout-4.jpg" alt="大纲与视口完整显示 12 块骨牌赛道" loading="lazy">
       </div>
     </div>
@@ -604,7 +604,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ② 运行仿真与停止复位
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -626,19 +626,19 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜点右上角绿色「运行」按钮</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">点右上角绿色「运行」按钮</span></div>
         <img src="../_static/media/steps/op-run-1.jpg" alt="点击右上角绿色运行按钮" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜选 <code>Empty Loop Simulation</code> 并启动</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">选 <code>Empty Loop Simulation</code> 并启动</span></div>
         <img src="../_static/media/steps/op-run-2.jpg" alt="在弹窗中选中 Empty Loop Simulation 并点击启动" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 3 步｜观察小球沿坡滚下推倒 12 块骨牌</div>
+        <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">观察小球沿坡滚下推倒 12 块骨牌</span></div>
         <img src="../_static/media/steps/op-run-3.jpg" alt="仿真运行后小球沿坡滚落并依次推倒 12 块骨牌" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 4 步｜点右上角「停止」，赛道无损复位</div>
+        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title">点右上角「停止」，赛道无损复位</span></div>
         <img src="../_static/media/steps/op-run-4.jpg" alt="点击右上角停止按钮，骨牌与小球回到初始位置" loading="lazy">
       </div>
     </div>
@@ -661,7 +661,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ① 定位碰撞体与 density / contype
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -683,11 +683,11 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots">
       <div class="orca-step-card">
-        <div class="orca-step-head">第 1 步｜点工具栏「递归显示」，展开「碰撞体」</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">点工具栏「递归显示」，展开「碰撞体」</span></div>
         <img src="../_static/media/props-step1.png" alt="点击顶部工具栏递归显示并展开底部碰撞体" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">第 2 步｜修改 <code>density</code>、<code>contype</code> 与 <code>Friction x</code></div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">修改 <code>density</code>、<code>contype</code> 与 <code>Friction x</code></span></div>
         <img src="../_static/media/props-step2.png" alt="高亮标出密度、碰撞开关与摩擦系数第一项" loading="lazy">
       </div>
     </div>
@@ -698,7 +698,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ② 定位地板与骨牌的 Friction x（第 3.7 节用）
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
+    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -719,15 +719,15 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-3 orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head">1. 选中场景里的蓝色地板</div>
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">选中场景里的蓝色地板</span></div>
         <img src="../_static/media/steps/op-friction-1.jpg" alt="在视口中选中蓝色地板物体" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">2. 属性栏点开「碰撞体」</div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">属性栏点开「碰撞体」</span></div>
         <img src="../_static/media/steps/op-friction-2.jpg" alt="在属性栏展开地板底部的碰撞体" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head">3. <code>Friction x</code> 改为 <code>0.05</code></div>
+        <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title"><code>Friction x</code> 改为 <code>0.05</code></span></div>
         <img src="../_static/media/steps/op-friction-3.jpg" alt="将碰撞体下的 Friction x 修改为 0.05" loading="lazy">
       </div>
     </div>
