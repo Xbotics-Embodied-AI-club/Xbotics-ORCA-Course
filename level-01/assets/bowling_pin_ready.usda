@@ -1,7 +1,7 @@
 #usda 1.0
 (
     defaultPrim = "BowlingPin"
-    doc = "Physics-ready Bowling Pin: metric scale (H=0.381 m), Z-up, UsdPhysics rigid body (0.5 kg), and guide-purpose convexDecomposition collider."
+    doc = "Physics-ready Bowling Pin: metric scale (H=0.381 m), Z-up, UsdPhysics rigid body (0.10 kg), and guide-purpose convexDecomposition collider."
     metersPerUnit = 1
     upAxis = "Z"
 )

@@ -9,8 +9,14 @@
 :::
 
 <div class="orca-shots">
-  <img src="../_static/media/l2_microduck_swarm.jpg" alt="ORCA Lab 中 16 台 MicroDuck 纯仿真运动控制">
-  <img src="../_static/media/l2_microduck_parallel.jpg" alt="MicroDuck 并行强化学习多环境训练（外部训练环境画面）">
+  <figure class="orca-shot-fig">
+    <img src="../_static/media/l2_microduck_swarm.jpg" alt="ORCA Lab 中 16 台 MicroDuck 多机运动仿真">
+    <figcaption>ORCA Lab 中 16 台 MicroDuck 协同运动仿真</figcaption>
+  </figure>
+  <figure class="orca-shot-fig">
+    <img src="../_static/media/l2_microduck_parallel.jpg" alt="MicroDuck 并行强化学习多环境训练（外部训练环境画面）">
+    <figcaption>并行强化学习多环境训练（外部训练环境画面）</figcaption>
+  </figure>
 </div>
 
 ## 1. 本级适用与产出
@@ -52,32 +58,32 @@ ORCA Lab 同时支持 MuJoCo 与自研欧拉（Euler）双物理引擎。中级�
 
 ## 4. 实践挑战
 
-每节单课采用**两级实践挑战**（第一档为对着前文逐项完成的基础复现作业清单，第二档为独立实践）；在此基础上，中级阶段综合挑战增设**高难度拓展档**，供希望进一步提升双足运控与强化学习能力的开发者挑战。
+每节单课采用**两级实践挑战**（第一档为对着前文逐项完成的基础复现清单，第二档为独立实践）；在此基础上，中级阶段综合挑战增设**高难度拓展档**，供希望深入打磨双足运控与强化学习策略的开发者挑战。
 
 | 课次 | 第一档 · 基础复现（作业清单） | 第二档 · 独立实践 |
 | --- | --- | --- |
-| **中级 01** | 复现 3 组 PD 刚度阻尼对照与基础动作控制，输出跟踪曲线 | 自主调整 PD 参数与节拍，编排稳定的基础动作序列 |
+| **中级 01** | 复现 3 组 PD 刚度阻尼对照与基础动作控制，输出跟踪曲线 | 自主调整 PD 参数与节拍，编排稳定的基础动作 |
 | **中级 02** | 搭建斜坡、粗糙地面与低摩擦区组合地形，读出三路传感器数据 | 修改地形坡度或摩擦参数重新运行，对比前后传感波形与打滑现象 |
 | **中级 03** | 跑通异常与标准步态回放对照，完成一次端到端策略训练与回放 | 修改奖励权重或训练配置重新训练，在 ORCA Lab 中对比回放表现 |
 
 ### 中级阶段综合挑战：MicroDuck 复杂地形行走
 
 - **基础达标**：在包含斜坡、粗糙地面与低摩擦区域的组合地形中连续稳定行走 $\ge 10\ \mathrm{s}$，提交策略权重、地形与控制脚本以及多视角回放录屏。
-- **高难度拓展**：面向更具挑战的地形或外力扰动条件，自主优化奖励函数与域随机化配置完成重新训练，提交训练曲线、前后对照实验数据与可复现工程，作为优秀学员评选的重要依据。
+- **高难度拓展**：在更高坡度、更低摩擦或外力推扰的组合地形下连续稳定行走 $\ge 15\ \mathrm{s}$，自主优化奖励函数与域随机化配置完成重新训练，提交训练曲线、前后对照实验数据与可复现工程。
 
 <div class="orca-community-cta">
   <span class="orca-kicker">ORCA Lab 开发者社区</span>
   <h3>完成挑战，加入 ORCA Lab 开发者社区</h3>
-  <p>完成本级实践后，你可以直接提交作品并参与持续共创：</p>
+  <p>中级课上线后，可按社区规范整理作品提交评审并参与交流共创：</p>
   <ul>
-    <li>提交你的仿真场景配置文件、脚本代码、模型权重与演示录屏；</li>
-    <li>与课程讲师及其他开发者交流调参、传感与训练问题；</li>
+    <li>整理场景配置文件、控制与训练脚本、策略权重与回放录屏；</li>
+    <li>在交流群与课程仓库 Issues 中交流调参、传感与训练问题；</li>
     <li>浏览更多官方示例与优秀开发者作品；</li>
     <li>参与后续技术挑战、高校仿真赛事与开源共创。</li>
   </ul>
   <div class="orca-actions">
-    <a class="orca-btn orca-btn-primary" href="../community.html#submit">提交挑战作品</a>
-    <a class="orca-btn orca-btn-secondary" href="../projects.html">查看其他开发者作品</a>
-    <a class="orca-btn orca-btn-secondary" href="../community.html#group">加入技术交流群</a>
+    <a class="orca-btn orca-btn-primary" href="../community.html#submit">查看提交规范（开课开放）</a>
+    <a class="orca-btn orca-btn-secondary" href="../projects.html">查看项目作品库</a>
+    <a class="orca-btn orca-btn-secondary" href="../community.html#group">答疑与交流方式</a>
   </div>
 </div>

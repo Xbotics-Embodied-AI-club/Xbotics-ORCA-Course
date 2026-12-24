@@ -1,6 +1,6 @@
 # 入门 03：外部三维资产导入
 
-本课把自己在 **SolidWorks** 中设计的零件导出，转换成带物理属性的 OpenUSD 文件（`.usda`），再导入 **ORCA Lab**。随后用一只双红纹保龄球瓶逐项验证单位缩放、刚体与碰撞体，最后把它放到骨牌赛道终点，用入门 02 的脚本控球完成撞击。
+本课把自己在 **SolidWorks** 中设计的零件导出，转换成带物理属性的 OpenUSD 文件（`.usda`）并导入 **ORCA Lab**，预计学时约 75 分钟。随后用一只双红纹保龄球瓶逐项验证单位缩放、刚体与碰撞体，最后把它放到骨牌赛道终点，用入门 02 的脚本控球完成撞击。
 
 ## 1. 课程概览
 
@@ -22,26 +22,18 @@
   <div class="orca-spec-item">
     <strong>先决条件（Ubuntu / Windows 通用）</strong>
     <ul>
-      <li>完成 <a href="01-physics-basics.html">入门 01</a> 与 <a href="02-script-control.html">入门 02</a>，具备入门 Python 基础</li>
-      <li>仓库 <code>level-01/assets/</code> 已包含 STL 与对照用 <code>.usda</code> 示例，没有 SolidWorks 也能完成本课</li>
+      <li>完成 <a href="01-physics-basics.html">入门 01</a> 与 <a href="02-script-control.html">入门 02</a>，具备基础 Python 语法</li>
+      <li>仓库 <code>level-01/assets/</code> 已包含 STL 与对照 <code>.usda</code> 示例，无 SolidWorks 也能完成</li>
       <li><code>uv sync</code> 环境与 <code>02_keyboard_ball.py</code> 可正常运行</li>
     </ul>
   </div>
 </div>
 
-机器人任务里的零件、工装和道具，往往先在机械设计软件中完成建模。这类文件只描述外形，直接放进仿真会出现尺寸错误、悬空不落或互相穿过。本课用到 ORCA Lab 的 **本地 USD 资产导入**、**属性栏缩放** 和 **仿真运行检验**，把一个外形模型变成可以参与物理计算的资产。
-
-<div class="orca-spec-strip">
-  <div class="orca-spec-item"><strong>预计学时</strong>约 75 分钟</div>
-  <div class="orca-spec-item"><strong>前置关联</strong>综合作品使用 <a href="01-physics-basics.html">入门 01</a> 的骨牌赛道与 <a href="02-script-control.html">入门 02</a> 的控球脚本</div>
-  <div class="orca-spec-item"><strong>后续衔接</strong>完成入门级后进入 <a href="../routes/level-2.html">中级 · 机器人控制与学习</a></div>
-</div>
-
-本课资产的转换路径与物理参数：
+机器人任务里的零件、工装和道具，往往先在机械设计软件中完成建模。这类文件只描述外形，直接放进仿真会出现尺寸错误、悬空不落或互相穿过。本课用到 ORCA Lab 的 **本地 USD 资产导入**、**属性栏缩放** 和 **仿真运行检验**，把一个外形模型变成可以参与物理计算的资产：
 
 <div class="orca-spec-strip">
   <div class="orca-spec-item"><strong>CAD 导出转 USD</strong>SolidWorks <code>.stl</code> → 物理就绪 <code>.usda</code></div>
-  <div class="orca-spec-item"><strong>米制物理标定</strong>高 \(H = 0.381\ \mathrm{m}\)，质量 \(m = 0.10\ \mathrm{kg}\)，质心 \(z = 0.145\ \mathrm{m}\)</div>
+  <div class="orca-spec-item"><strong>米制物理标定</strong>高 \(H = 0.381\ \mathrm{m}\) · 质量 \(m = 0.10\ \mathrm{kg}\) · 质心 \(z = 0.145\ \mathrm{m}\)</div>
   <div class="orca-spec-item"><strong>碰撞体分离</strong>视觉渲染网格 + <code>guide</code> 凸分解碰撞网格</div>
 </div>
 
@@ -90,19 +82,19 @@ OpenUSD 是三维软件之间通用的场景与资产格式，`.usda` 是其中�
 )
 
 def Xform "BowlingPin" (
-    apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]  # 启用刚体自由度与质量
+    apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]  # 启用刚体与质量
 )
 {
     bool physics:rigidBodyEnabled = 1
     float physics:mass = 0.10                                  # 质量 0.10 kg
     point3f physics:centerOfMass = (0.0, 0.0, 0.145)           # 质心高度 0.145 m
-    float3 physics:diagonalInertia = (0.0012, 0.0012, 0.00015) # 转动惯量（漏填会回退到 1.0 导致难以翻倒）
+    float3 physics:diagonalInertia = (0.0012, 0.0012, 0.00015) # 转动惯量（漏填难翻倒）
 
     # 1. 高精视觉网格（只负责渲染，不参与碰撞）
     def Mesh "BodyMesh"    { uniform token purpose = "render" ... }
     def Mesh "NeckStripes" { uniform token purpose = "render" ... }
 
-    # 2. 简化物理碰撞网格（purpose="guide" 隐藏渲染，采用凸分解贴合瓶颈凹面）
+    # 2. 简化碰撞网格（purpose="guide" 隐藏渲染，凸分解贴合瓶颈凹面）
     def Mesh "CollisionMesh" (
         apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
     )
@@ -119,36 +111,36 @@ def Xform "BowlingPin" (
 SolidWorks 不能直接保存 `.usda`，需要先导出三角网格 `.stl`，再由脚本换算单位、补全物理属性：
 
 <div class="orca-fig">
-  <svg viewBox="0 0 920 185" role="img" aria-label="从 SolidWorks 导出 STL 并转为物理就绪 usda 再导入 ORCA Lab 的完整流程">
-    <rect x="0" y="0" width="920" height="185" rx="12" fill="#ffffff"/>
-    <rect x="10" y="16" width="210" height="152" rx="10" fill="#f6f8fc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <text x="115" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#204f85">① SolidWorks 导出网格</text>
-    <rect x="24" y="58" width="182" height="94" rx="8" fill="#ffffff" stroke="#204f85" stroke-width="1.4"/>
-    <text x="115" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">另存为 Binary .stl</text>
-    <text x="115" y="106" text-anchor="middle" font-size="12" fill="#334155">单位 Millimeters · Fine</text>
-    <text x="115" y="128" text-anchor="middle" font-size="12" fill="#334155">勾选不转换正坐标空间</text>
-    <line x1="220" y1="92" x2="262" y2="92" stroke="#204f85" stroke-width="2"/>
-    <polygon points="262,86 274,92 262,98" fill="#204f85"/>
-    <rect x="274" y="16" width="256" height="152" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-    <text x="402" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">② 一行脚本补全物理属性</text>
-    <text x="402" y="65" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">mesh_to_usda.py（零额外依赖）</text>
-    <text x="292" y="92" font-size="12" fill="#334155">· mm / cm 自动换算为米制、旋正 Z 轴</text>
-    <text x="292" y="114" font-size="12" fill="#334155">· 水平居中、底面贴齐 z = 0</text>
-    <text x="292" y="136" font-size="12" fill="#334155">· 体积积分算出质心与主转动惯量</text>
-    <text x="292" y="158" font-size="12" fill="#334155">· 拆出 render 视觉与 guide 凸分解碰撞</text>
-    <line x1="530" y1="92" x2="572" y2="92" stroke="#204f85" stroke-width="2"/>
-    <polygon points="572,86 584,92 572,98" fill="#204f85"/>
-    <rect x="584" y="34" width="128" height="116" rx="10" fill="#eff6ff" stroke="#204f85" stroke-width="1.8"/>
-    <text x="648" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#204f85">物理就绪</text>
-    <text x="648" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">.usda</text>
-    <text x="648" y="124" text-anchor="middle" font-size="11.5" fill="#526071">单文件自包含</text>
-    <line x1="712" y1="92" x2="754" y2="92" stroke="#204f85" stroke-width="2"/>
-    <polygon points="754,86 766,92 754,98" fill="#204f85"/>
-    <rect x="766" y="16" width="144" height="152" rx="10" fill="#f6f8fc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <text x="838" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#204f85">③ ORCA Lab</text>
-    <text x="838" y="80" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">导入本地资产</text>
-    <text x="838" y="106" text-anchor="middle" font-size="11.5" fill="#526071">勾选过滤 Guide</text>
-    <text x="838" y="132" text-anchor="middle" font-size="11.5" fill="#526071">跌落与撞击验收</text>
+  <svg viewBox="0 0 920 192" role="img" aria-label="从 SolidWorks 导出 STL 并转为物理就绪 usda 再导入 ORCA Lab 的完整流程">
+    <rect x="0" y="0" width="920" height="192" rx="12" fill="#ffffff"/>
+    <rect x="10" y="16" width="210" height="160" rx="10" fill="#f6f8fc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="115" y="44" text-anchor="middle" font-size="14.5" font-weight="700" fill="#204f85">① SolidWorks 导出网格</text>
+    <rect x="24" y="60" width="182" height="98" rx="8" fill="#ffffff" stroke="#204f85" stroke-width="1.4"/>
+    <text x="115" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">另存为 Binary .stl</text>
+    <text x="115" y="109" text-anchor="middle" font-size="12.5" fill="#334155">单位 Millimeters · Fine</text>
+    <text x="115" y="133" text-anchor="middle" font-size="12.5" fill="#334155">勾选不转换正坐标空间</text>
+    <line x1="220" y1="96" x2="262" y2="96" stroke="#204f85" stroke-width="2"/>
+    <polygon points="262,90 274,96 262,102" fill="#204f85"/>
+    <rect x="274" y="16" width="256" height="160" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="402" y="44" text-anchor="middle" font-size="14.5" font-weight="700" fill="#c2410c">② 一行脚本补全物理属性</text>
+    <text x="402" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">mesh_to_usda.py（零额外依赖）</text>
+    <text x="290" y="95" font-size="12.5" fill="#334155">· mm / cm 自动换算米制、旋正 Z 轴</text>
+    <text x="290" y="118" font-size="12.5" fill="#334155">· 水平居中、底面贴齐 z = 0</text>
+    <text x="290" y="141" font-size="12.5" fill="#334155">· 体积积分算出质心与主转动惯量</text>
+    <text x="290" y="164" font-size="12.5" fill="#334155">· 拆出 render 视觉与 guide 凸分解</text>
+    <line x1="530" y1="96" x2="572" y2="96" stroke="#204f85" stroke-width="2"/>
+    <polygon points="572,90 584,96 572,102" fill="#204f85"/>
+    <rect x="584" y="36" width="128" height="120" rx="10" fill="#eff6ff" stroke="#204f85" stroke-width="1.8"/>
+    <text x="648" y="75" text-anchor="middle" font-size="14.5" font-weight="700" fill="#204f85">物理就绪</text>
+    <text x="648" y="102" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e293b">.usda</text>
+    <text x="648" y="128" text-anchor="middle" font-size="12.5" fill="#526071">单文件自包含</text>
+    <line x1="712" y1="96" x2="754" y2="96" stroke="#204f85" stroke-width="2"/>
+    <polygon points="754,90 766,96 754,102" fill="#204f85"/>
+    <rect x="766" y="16" width="144" height="160" rx="10" fill="#f6f8fc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="838" y="50" text-anchor="middle" font-size="14.5" font-weight="700" fill="#204f85">③ ORCA Lab</text>
+    <text x="838" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">导入本地资产</text>
+    <text x="838" y="112" text-anchor="middle" font-size="12.5" fill="#526071">勾选过滤 Guide</text>
+    <text x="838" y="138" text-anchor="middle" font-size="12.5" fill="#526071">跌落与撞击验收</text>
   </svg>
 </div>
 
@@ -157,34 +149,34 @@ SolidWorks 不能直接保存 `.usda`，需要先导出三角网格 `.stl`，再
 保龄球瓶的瓶底平、瓶身鼓、瓶颈细，属于非凸外形。用单个凸包（`convexHull`）包裹时，瓶颈处的凹面会被填平，画面上空着的位置也会发生碰撞。为 `CollisionMesh` 设置 `physics:approximation = "convexDecomposition"` 后，模型被拆成一组贴合外形的凸体，兼顾碰撞精度与求解速度：
 
 <div class="orca-fig">
-  <svg viewBox="0 0 920 286" role="img" aria-label="保龄球瓶外观网格、单凸包与凸分解碰撞体对照图">
-    <rect x="0" y="0" width="920" height="286" rx="12" fill="#ffffff"/>
+  <svg viewBox="0 0 920 290" role="img" aria-label="保龄球瓶外观网格、单凸包与凸分解碰撞体对照图">
+    <rect x="0" y="0" width="920" height="290" rx="12" fill="#ffffff"/>
     <defs>
       <path id="pinShape" d="M -22,224 C -28,194 -34,174 -34,154 C -34,132 -16,118 -13,100 C -11,88 -19,78 -19,68 C -19,58 -11,52 0,52 C 11,52 19,58 19,68 C 19,78 11,88 13,100 C 16,118 34,132 34,154 C 34,174 28,194 22,224 Z"/>
     </defs>
-    <rect x="10" y="12" width="284" height="262" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
-    <text x="152" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#204f85">① 视觉网格（render）</text>
+    <rect x="10" y="12" width="284" height="266" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
+    <text x="152" y="39" text-anchor="middle" font-size="14.5" font-weight="700" fill="#204f85">① 视觉网格（render）</text>
     <g transform="translate(152,0)">
       <use href="#pinShape" fill="#ffffff" stroke="#204f85" stroke-width="2"/>
       <rect x="-13.5" y="96" width="27" height="5.5" rx="2" fill="#dc2626"/>
       <rect x="-15" y="106" width="30" height="5.5" rx="2" fill="#dc2626"/>
     </g>
-    <text x="152" y="246" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">高精光滑曲面与双红纹</text>
-    <text x="152" y="264" text-anchor="middle" font-size="12" fill="#526071">仅用于渲染，不参与物理碰撞</text>
-    <rect x="318" y="12" width="284" height="262" rx="10" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.4"/>
-    <text x="460" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">② 单凸包（convexHull）</text>
+    <text x="152" y="248" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">高精光滑曲面与双红纹</text>
+    <text x="152" y="268" text-anchor="middle" font-size="12.5" fill="#526071">仅用于渲染，不参与物理碰撞</text>
+    <rect x="318" y="12" width="284" height="266" rx="10" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.4"/>
+    <text x="460" y="39" text-anchor="middle" font-size="14.5" font-weight="700" fill="#c2410c">② 单凸包（convexHull）</text>
     <g transform="translate(432,0)">
       <polygon points="-19,64 -11,52 11,52 19,64 34,154 22,224 -22,224 -34,154" fill="rgba(234,88,12,0.16)" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4"/>
       <use href="#pinShape" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
       <line x1="25" y1="100" x2="62" y2="92" stroke="#ea580c" stroke-width="1.6"/>
       <circle cx="23" cy="100" r="3.5" fill="#ea580c"/>
-      <text x="68" y="90" font-size="12" font-weight="700" fill="#c2410c">空气区</text>
-      <text x="68" y="108" font-size="12" fill="#c2410c">误触发碰撞</text>
+      <text x="68" y="90" font-size="12.5" font-weight="700" fill="#c2410c">空气区</text>
+      <text x="68" y="110" font-size="12.5" fill="#c2410c">误触发碰撞</text>
     </g>
-    <text x="460" y="246" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">瓶颈凹陷处被直接拉平</text>
-    <text x="460" y="264" text-anchor="middle" font-size="12" fill="#526071">骨牌尚未碰到瓶身即发生弹开</text>
-    <rect x="626" y="12" width="284" height="262" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
-    <text x="768" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">③ 凸分解（convexDecomposition）</text>
+    <text x="460" y="248" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">瓶颈凹陷处被直接拉平</text>
+    <text x="460" y="268" text-anchor="middle" font-size="12.5" fill="#526071">骨牌尚未碰到瓶身即发生弹开</text>
+    <rect x="626" y="12" width="284" height="266" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
+    <text x="768" y="39" text-anchor="middle" font-size="14.5" font-weight="700" fill="#065f46">③ 凸分解（convexDecomposition）</text>
     <g transform="translate(736,0)">
       <use href="#pinShape" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
       <polygon points="-18,68 -11,52 11,52 18,68 13,92 -13,92" fill="rgba(15,157,88,0.14)" stroke="#0f9d58" stroke-width="1.8"/>
@@ -192,11 +184,11 @@ SolidWorks 不能直接保存 `.usda`，需要先导出三角网格 `.stl`，再
       <polygon points="-18,120 18,120 34,154 22,224 -22,224 -34,154" fill="rgba(15,157,88,0.14)" stroke="#0f9d58" stroke-width="1.8"/>
       <circle cx="0" cy="160" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.8"/>
       <line x1="6" y1="160" x2="50" y2="160" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="56" y="156" font-size="12" font-weight="700" fill="#c2410c">质心</text>
-      <text x="56" y="173" font-size="11.5" fill="#526071">z = 0.145 m</text>
+      <text x="56" y="156" font-size="12.5" font-weight="700" fill="#c2410c">质心</text>
+      <text x="56" y="175" font-size="12" fill="#526071">z = 0.145 m</text>
     </g>
-    <text x="768" y="246" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">多块凸体贴合瓶颈 + 真实惯量</text>
-    <text x="768" y="264" text-anchor="middle" font-size="12" fill="#526071">撞击点准确，落地与翻倒自然</text>
+    <text x="768" y="248" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">多块凸体贴合瓶颈 + 真实惯量</text>
+    <text x="768" y="268" text-anchor="middle" font-size="12.5" fill="#526071">撞击点准确，落地与翻倒自然</text>
   </svg>
 </div>
 
@@ -232,7 +224,7 @@ SolidWorks 不能直接保存 `.usda`，需要先导出三角网格 `.stl`，再
 
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（按阅读习惯二选一）</span>
+    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -284,21 +276,17 @@ SolidWorks 不能直接保存 `.usda`，需要先导出三角网格 `.stl`，再
 
 ### 3.2 用一行命令转换为 `.usda`
 
-仓库提供了转换脚本 [`level-01/scripts/mesh_to_usda.py`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/scripts/mesh_to_usda.py)（无需安装额外插件），以及毫米单位的示例文件 [`level-01/assets/bowling_pin_sw_mm.stl`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_sw_mm.stl)。SolidWorks 默认坐标系通常为 **Y 轴朝上**，转换自己导出的零件时加上 **`--up-axis Y`**，脚本会自动旋正为 ORCA Lab 使用的 Z 轴朝上；仓库示例已经是 Z 轴朝上：
+仓库提供了转换脚本 [`level-01/scripts/mesh_to_usda.py`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/scripts/mesh_to_usda.py)（无需安装额外插件），以及毫米单位的示例文件 [`level-01/assets/bowling_pin_sw_mm.stl`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_sw_mm.stl)。SolidWorks 默认坐标系通常为 **Y 轴朝上**，转换自己导出的零件时加上 **`--up-axis Y`**，脚本会自动旋正为 ORCA Lab 使用的 Z 轴朝上；仓库示例已经是 Z 轴朝上（以下为单行命令，Ubuntu 与 Windows PowerShell 均可直接复制执行）：
 
 ```bash
 # 转换自己从 SolidWorks 默认坐标系（mm、Y 轴朝上）导出的零件：
-uv run python level-01/scripts/mesh_to_usda.py my_part.stl \
-    --unit mm --up-axis Y --mass 0.10 --name MyPart \
-    --out level-01/assets/my_part_ready.usda
+uv run python level-01/scripts/mesh_to_usda.py my_part.stl --unit mm --up-axis Y --mass 0.10 --name MyPart --out level-01/assets/my_part_ready.usda
 
 # 或直接试跑仓库自带的 Z 轴朝上毫米示例：
-uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm.stl \
-    --unit mm --up-axis Z --mass 0.10 --name BowlingPinSW \
-    --out level-01/assets/bowling_pin_sw_ready.usda
+uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm.stl --unit mm --up-axis Z --mass 0.10 --name BowlingPinSW --out level-01/assets/bowling_pin_sw_ready.usda
 ```
 
-运行后，终端会打印换算后的米制尺寸、封闭体积、质心坐标与主转动惯量，先核对尺寸是否与设计一致，再进行导入。需要「无刚体、无碰撞体」的对照文件时，在命令末尾追加 `--raw`。
+运行示例后，终端会打印换算后的尺寸 `(0.120, 0.120, 0.381) m`、按均匀密度体积积分算出的质心 $z = 0.161\ \mathrm{m}$ 与主转动惯量（仓库内置的双红纹标定版 `bowling_pin_ready.usda` 进一步把质心微调到 $z = 0.145\ \mathrm{m}$ 以模拟加重底座，落地更稳）。需要「无刚体、无碰撞体」的对照文件时，在命令末尾追加 `--raw`。
 
 :::{admonition} 没有 SolidWorks 模型，或需要导入多关节机器人整机？
 :class: tip
@@ -318,7 +306,7 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
 
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">操作指引（按阅读习惯二选一）</span>
+    <span class="orca-guide-hint">操作指引（视频版 / 图文版二选一；图文版点击截图可放大）</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -359,11 +347,11 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
   </div>
 </div>
 
-按相同步骤导入对照用的 `bowling_pin_raw.usda`，以及你在第 3.2 节自己转换的 `.usda`。接下来依次检验单位缩放、刚体与碰撞体。
+按相同步骤导入对照用的 `bowling_pin_raw.usda`，以及你在第 3.2 节自己转换的 `.usda`。接下来在 `domino-scene.json` 中依次检验单位缩放、刚体与碰撞体。
 
 ### 3.4 检验一：单位缩放
 
-把未校准的 `bowling_pin_raw.usda` 拖入赛道终点。原文件按厘米导出，高度数值为 `38.1`，在默认的 `uniformScale = 1.0` 下会显示为 $38.1\ \mathrm{m}$ 高的柱体。把属性栏的 `uniformScale` 改为 `0.01`，球瓶恢复为 $0.381\ \mathrm{m}$，与 $0.36\ \mathrm{m}$ 高的骨牌相匹配：
+打开 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)，把未校准的 `bowling_pin_raw.usda` 拖到骨牌终点 `(3.06, 0, 0.002)`。原文件按厘米导出，高度数值为 `38.1`，在默认的 `uniformScale = 1.0` 下会显示为 $38.1\ \mathrm{m}$ 高的柱体。把属性栏的 `uniformScale` 改为 `0.01`，球瓶恢复为 $0.381\ \mathrm{m}$，与 $0.36\ \mathrm{m}$ 高的骨牌相匹配：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
@@ -384,18 +372,18 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
 
 ### 3.5 检验二：刚体与跌落稳定性
 
-新导入的物理资产放进任务之前，先做一次**跌落稳定性检验**：把物体抬高到 $z = 0.25\ \mathrm{m}$ 后运行仿真，确认它受重力正常下落、触地不穿过地面，落地后稳定站立不抖动。下面将两版球瓶与参考小球同时从 $z = 0.25\ \mathrm{m}$ 释放：
+新导入的物理资产放进任务之前，先做一次**跌落稳定性检验**：在空地或 `domino-scene.json` 旁把物体抬高到 $z = 0.25\ \mathrm{m}$ 后运行 **`Empty Loop Simulation`**，确认它受重力正常下落、触地不穿过地面，落地后稳定站立不抖动。下面将两版球瓶与参考小球同时从 $z = 0.25\ \mathrm{m}$ 释放：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
     <div class="orca-compare-head">无刚体（<code>bowling_pin_raw</code>）｜小球落地、球瓶悬空</div>
-    <video controls muted loop playsinline preload="metadata">
+    <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-drop-broken-poster.jpg">
       <source src="../_static/media/l3-drop-broken.mp4" type="video/mp4">
     </video>
   </div>
   <div class="orca-compare-item">
     <div class="orca-compare-head">刚体 + 凸分解（<code>bowling_pin_ready</code>）｜稳稳落地站立</div>
-    <video controls muted loop playsinline preload="metadata">
+    <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-drop-stable-poster.jpg">
       <source src="../_static/media/l3-drop-stable.mp4" type="video/mp4">
     </video>
   </div>
@@ -403,18 +391,18 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
 
 ### 3.6 检验三：碰撞体与撞击
 
-将两版球瓶摆到 12 块骨牌的终点（$x = 3.06\ \mathrm{m}$），运行斜坡骨牌赛道，观察末块骨牌倒下时的接触效果：
+在 `domino-scene.json` 的 12 块骨牌终点摆放球瓶并运行斜坡骨牌赛道：左图在 `(3.06, 0, 0.002)` 放置缩放后的未校准球瓶，末块骨牌直接穿过瓶身；右图在 `(3.06, 0, 0.002)` 与 `(3.22, ±0.068, 0.002)` 呈三角形摆放 3 只标定球瓶，末块骨牌撞倒首瓶并带动后两只依次倒下：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
     <div class="orca-compare-head">无碰撞体（<code>bowling_pin_raw</code>）｜末块骨牌直接穿模</div>
-    <video controls muted loop playsinline preload="metadata">
+    <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-strike-ghost-poster.jpg">
       <source src="../_static/media/l3-strike-ghost.mp4" type="video/mp4">
     </video>
   </div>
   <div class="orca-compare-item">
-    <div class="orca-compare-head">凸分解碰撞体（<code>bowling_pin_ready</code>）｜撞倒 3 只球瓶</div>
-    <video controls muted loop playsinline preload="metadata">
+    <div class="orca-compare-head">凸分解碰撞体（<code>bowling_pin_ready</code>）｜连锁撞倒 3 只球瓶</div>
+    <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-strike-real-poster.jpg">
       <source src="../_static/media/l3-strike-real.mp4" type="video/mp4">
     </video>
   </div>
@@ -455,7 +443,7 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
     <span class="orca-kicker">第二档 · 独立实践</span>
     <h3>把自己的模型放进闯关赛道</h3>
     <p>自选一件简单的刚体道具（如自己绘制的保龄球瓶、奖杯或积木靶标），导出 <code>.stl</code> 并转换为 <code>.usda</code>，修正单位缩放与碰撞体，再放到个人骨牌障碍赛道的终点。</p>
-    <p><strong>可验收结果</strong></p>
+    <p><strong>完成作品包含</strong></p>
     <ul>
       <li>原始 <code>.stl</code> 与转换后的 <code>.usda</code> 文件，道具通过 \(z = 0.25\ \mathrm{m}\) 跌落稳定性检验</li>
       <li>最终赛道的场景配置文件与所用控制脚本</li>
@@ -481,11 +469,9 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 
 ### 5.3 下一阶段
 
-入门级三课到此完成：你已经能够搭建场景、用脚本控制物体，并导入自己的三维模型。下一阶段从中级 01 开始，在 14 自由度双足机器人 MicroDuck 上学习 PD 关节控制，再逐步接入多种传感器与强化学习训练，路线与各课内容见 [中级 · 机器人控制与学习](../routes/level-2.md)。
+入门级三课到此完成：你已经能够搭建场景、用脚本控制物体，并导入自己的三维模型。下一阶段从中级 01 开始，在 14 自由度双足机器人 MicroDuck 上学习 PD 关节控制，再逐步接入多种传感器与强化学习训练，详见 [中级：机器人控制与学习](../routes/level-2.md)。
 
 ## 6. 学习支持
-
-**相关文档与下一阶段**：[USD 资产导入](https://docs.orca3d.cn/#/OrcaLab/场景与资产使用/USD资产导入) · [资产库快速入门](https://docs.orca3d.cn/#/资产库/快速入门) · [递归显示与编辑](https://docs.orca3d.cn/#/OrcaLab/操作指南/编辑器/递归显示与编辑) ｜ 下一阶段：[中级 · 机器人控制与学习](../routes/level-2.md)
 
 :::{dropdown} SolidWorks 导出的模型转完后太大（大 1000 倍）或躺倒在地上
 :icon: question
@@ -520,16 +506,16 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 <div class="orca-community-cta">
   <span class="orca-kicker">ORCA Lab 开发者社区</span>
   <h3>完成挑战，加入 ORCA Lab 开发者社区</h3>
-  <p>完成本节实践后，你可以直接提交作品并参与持续共创：</p>
+  <p>完成本节实践后，可按社区规范整理作品，开课后统一提交并参与交流共创：</p>
   <ul>
-    <li>提交你的仿真场景配置文件、脚本代码与演示录屏；</li>
-    <li>与课程讲师及其他开发者交流仿真与排障问题；</li>
+    <li>整理仿真场景配置文件、脚本代码、自制模型与演示录屏；</li>
+    <li>在交流群与课程仓库 Issues 中交流仿真与排障问题；</li>
     <li>浏览更多官方示例与优秀开发者作品；</li>
     <li>参与后续技术挑战、高校仿真赛事与开源共创。</li>
   </ul>
   <div class="orca-actions">
-    <a class="orca-btn orca-btn-primary" href="../community.html#submit">提交挑战作品</a>
-    <a class="orca-btn orca-btn-secondary" href="../projects.html">查看其他开发者作品</a>
-    <a class="orca-btn orca-btn-secondary" href="../community.html#group">加入技术交流群</a>
+    <a class="orca-btn orca-btn-primary" href="../community.html#submit">查看提交规范（开课开放）</a>
+    <a class="orca-btn orca-btn-secondary" href="../projects.html">查看项目作品库</a>
+    <a class="orca-btn orca-btn-secondary" href="../community.html#group">答疑与交流方式</a>
   </div>
 </div>

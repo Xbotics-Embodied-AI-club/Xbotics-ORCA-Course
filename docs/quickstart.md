@@ -4,17 +4,17 @@
 
 <div class="orca-spec-strip">
   <div class="orca-spec-item"><strong>预计耗时</strong>10 分钟，共 5 步</div>
-  <div class="orca-spec-item"><strong>前置准备</strong>已按 <a href="setup.html#asset-sync">环境安装第 3 节</a> 完成 <code>uv sync</code>、登录账号，并订阅同步「新手实例库配套资产」</div>
+  <div class="orca-spec-item"><strong>前置准备</strong>已按 <a href="setup.html#asset-sync">环境安装第 2–3 节</a> 完成账号订阅、<code>uv sync</code> 与首次同步资产</div>
   <div class="orca-spec-item"><strong>体验效果</strong>修改小球与骨牌的密度，直接看到碰撞结果的变化</div>
 </div>
 
 <div class="orca-video">
-  <video controls muted loop playsinline preload="metadata" poster="_static/media/l1_domino_turn.jpg">
-    <source src="_static/media/turn.mp4" type="video/mp4">
+  <video controls muted loop playsinline preload="metadata" poster="_static/media/opening-poster.jpg">
+    <source src="_static/media/opening.mp4" type="video/mp4">
   </video>
 </div>
 
-画面是入门 01 的 16 块骨牌转弯赛道。下面先从同一套物体组成的 12 块直排赛道开始。
+画面是本页即将体验的 12 块直排滚球骨牌赛道，按下面 5 步即可在本地复现并完成密度对照。
 
 ## 1. 五步操作
 
@@ -36,11 +36,11 @@
 
 ### 第 2 步：载入骨牌场景
 
-点击 **文件 → 打开布局**，选择课程仓库中的 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)。弹窗询问是否保存当前场景时，选择「放弃修改」。
+点击 **文件 → 打开布局**，在课程仓库中选择 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)（下图展示打开位置，实际请选中仓库中的 `domino-scene.json`）。弹窗询问是否保存当前场景时，选择「放弃修改」。
 
 <div class="orca-step-shots orca-step-shots-1610">
   <div class="orca-step-card">
-    <div class="orca-step-head">选中场景配置文件</div>
+    <div class="orca-step-head">在文件窗口选中场景配置文件</div>
     <img src="_static/media/steps/op-layout-2.jpg" alt="在文件选择窗口中选中 12 块骨牌场景配置文件" loading="lazy">
   </div>
   <div class="orca-step-card">
@@ -72,23 +72,34 @@
 仿真运行中修改属性不会写回初始状态。每次调整 `density` 之前，先点击右上角停止按钮，让小球与骨牌回到初始位置。
 :::
 
-按顺序修改两个物体，观察两次运行的差别：
+按顺序修改两个物体，观察两次运行的差别（参考下图展开「递归显示」与「碰撞体」，点图可放大）：
 
 1. 在大纲中选中第一块骨牌 `domino_01`，点击工具栏的 **递归显示**，在属性栏底部展开 **碰撞体**，将 `density` 从默认的 `50` 改为 `5000`。
 2. 运行一次。默认小球重 1.41 kg，仍能推倒这块重骨牌，并带动其余 11 块依次倒下。
 3. 停止后选中小球 `ball`，用同样的方法将 `density` 从 `100` 改为 `2`，小球只剩 0.028 kg。
 4. 再次运行，小球撞上第一块骨牌后弹回，全部 12 块骨牌保持直立。
 
+<div class="orca-step-shots">
+  <div class="orca-step-card">
+    <div class="orca-step-head">第 1 步｜点工具栏「递归显示」，展开「碰撞体」</div>
+    <img src="_static/media/props-step1.png" alt="点击顶部工具栏递归显示并展开底部碰撞体" loading="lazy">
+  </div>
+  <div class="orca-step-card">
+    <div class="orca-step-head">第 2 步｜找到 <code>density</code> 修改密度参数</div>
+    <img src="_static/media/props-step2.png" alt="高亮标出碰撞体中的 density、contype 与 Friction x" loading="lazy">
+  </div>
+</div>
+
 <div class="orca-compare">
   <div class="orca-compare-item">
     <div class="orca-compare-head">小球 1.41 kg｜推倒全部骨牌</div>
-    <video controls muted loop playsinline preload="metadata">
+    <video controls muted loop playsinline preload="metadata" poster="_static/media/mass-heavy-ball-poster.jpg">
       <source src="_static/media/mass-heavy-ball.mp4" type="video/mp4">
     </video>
   </div>
   <div class="orca-compare-item">
     <div class="orca-compare-head">小球 0.028 kg｜撞上首块后弹回</div>
-    <video controls muted loop playsinline preload="metadata">
+    <video controls muted loop playsinline preload="metadata" poster="_static/media/mass-light-ball-poster.jpg">
       <source src="_static/media/mass-light-ball.mp4" type="video/mp4">
     </video>
   </div>
@@ -109,13 +120,13 @@
 <div class="orca-compare">
   <div class="orca-compare-item">
     <div class="orca-compare-head">Friction x = 0.5｜骨牌翻倒</div>
-    <video controls muted loop playsinline preload="metadata">
+    <video controls muted loop playsinline preload="metadata" poster="_static/media/fric-05-poster.jpg">
       <source src="_static/media/fric-05.mp4" type="video/mp4">
     </video>
   </div>
   <div class="orca-compare-item">
     <div class="orca-compare-head">Friction x = 0.05｜整排滑走</div>
-    <video controls muted loop playsinline preload="metadata">
+    <video controls muted loop playsinline preload="metadata" poster="_static/media/fric-005-poster.jpg">
       <source src="_static/media/fric-005.mp4" type="video/mp4">
     </video>
   </div>
@@ -133,24 +144,24 @@
     <span class="orca-kicker">入门 01</span>
     <h3>从零搭建这个场景</h3>
     <p>亲手搭出斜坡与 90° 转弯赛道，理解物理步进与核心参数。</p>
-    <a class="orca-entry-link" href="level-1/01-physics-basics.html">进入入门 01 →</a>
+    <a class="orca-entry-link" href="level-1/01-physics-basics.html">学习入门 01 →</a>
   </div>
   <div class="orca-flow-card">
     <span class="orca-kicker">入门 02</span>
     <h3>用 Python 控制小球</h3>
-    <p>接入 OrcaGym 脚本，用键盘实时控球，并实现一键复位。</p>
-    <a class="orca-entry-link" href="level-1/02-script-control.html">进入入门 02 →</a>
+    <p>接入 OrcaGym 接口，用键盘实时控球并实现一键复位。</p>
+    <a class="orca-entry-link" href="level-1/02-script-control.html">学习入门 02 →</a>
   </div>
   <div class="orca-flow-card">
-    <span class="orca-kicker">中级 01 · 需熟悉 Python 与基础仿真操作</span>
+    <span class="orca-kicker">中级 · 需熟悉 Python 与基础仿真</span>
     <h3>体验双足机器人运动控制</h3>
-    <p>围绕 14 自由度双足机器人 MicroDuck，学习关节 PD 控制、传感器读取与策略训练。</p>
-    <a class="orca-entry-link" href="routes/level-2.html">查看中级课程 →</a>
+    <p>围绕 14 自由度双足机器人 MicroDuck，学习关节 PD 控制、多传感观测与策略训练。</p>
+    <a class="orca-entry-link" href="routes/level-2.html">查看中级路线 →</a>
   </div>
   <div class="orca-flow-card">
     <span class="orca-kicker">项目作品库</span>
     <h3>查看更多仿真作品</h3>
-    <p>浏览骨牌闯关、双足复杂地形、双臂操作与多物理场演示。</p>
+    <p>浏览骨牌闯关、双足运动、双臂操作与多物理场演示。</p>
     <a class="orca-entry-link" href="projects.html">浏览作品 →</a>
   </div>
 </div>
