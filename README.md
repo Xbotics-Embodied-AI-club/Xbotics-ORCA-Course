@@ -33,14 +33,25 @@
 git clone https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course.git
 cd Xbotics-ORCA-Course
 uv sync
+mkdir my-works   # 存放自己保存的场景与作品
 uv run orcalab
 ```
+
+以后每次使用，进入 `Xbotics-ORCA-Course` 文件夹运行 `uv run orcalab` 即可。
+
+## 开始学习
+
+1. 点击 **资产 → 同步资产**，等待「新手实例库配套资产」下载完成。
+2. 用 [10 分钟 Quick Start](https://xbotics-embodied-ai-club.github.io/Xbotics-ORCA-Course/quickstart.html) 跑通第一个骨牌场景。
+3. 从 [入门 01：物理仿真基础操作](https://xbotics-embodied-ai-club.github.io/Xbotics-ORCA-Course/level-1/01-physics-basics.html) 开始逐课学习。
+4. 完成每课第二档挑战后，按 [作品提交与评审](https://xbotics-embodied-ai-club.github.io/Xbotics-ORCA-Course/community.html#submit) 整理作品包。
 
 ## 目录说明
 
 - `pyproject.toml` / `uv.lock`：一键同步 ORCA Lab 26.11.1 所需的全部基础依赖与安装源配置。
-- `docs/`：Sphinx 结构化课程文档源码（含首页产品介绍、10 分钟 Quick Start、13 项开发能力地图、项目作品库、开发者社区与入门 01–03 统一 6 模块单课文档；中级、高级与特色课路线页已发布，详细教程随课程进度陆续上线）。
-- `level-01/`：入门 01–03 实测场景配置文件（`layouts/`）、Python 交互控制脚本（`scripts/`）与 OpenUSD 资产对照（`assets/`）。
+- `docs/`：Sphinx 结构化课程文档源码（含首页产品介绍、10 分钟 Quick Start、13 项开发能力地图、项目作品库、开发者社区与入门 01–03 完整教程；中级、高级与特色课路线页已发布，详细教程随课程进度陆续上线）。
+- `level-01/`：入门 01–03 的场景配置文件（`layouts/`）、Python 控制脚本（`scripts/`）与三维资产（`assets/`）。
+- `my-works/`：自己保存的场景与作品，由学员在本地新建，不会上传到仓库。
 
 ## 本地构建文档
 

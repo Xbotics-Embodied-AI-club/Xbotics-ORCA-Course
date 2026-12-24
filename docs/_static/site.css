@@ -331,7 +331,7 @@ html[data-theme="dark"] .orca-btn-primary { color: #0f1b2b !important; }
     object-fit: cover;
     border-radius: 0.55rem;
 }
-.orca-frame span {
+.orca-frame > span {
     display: block;
     text-align: center;
     margin-top: 0.4rem;
@@ -888,6 +888,12 @@ html[data-theme="dark"] .orca-split-geom > svg {
     letter-spacing: 0;
     vertical-align: middle;
 }
+.orca-status-tag-submit {
+    border-color: var(--orca-accent);
+    background: var(--orca-accent);
+    color: #ffffff;
+}
+html[data-theme="dark"] .orca-status-tag-submit { color: #0f1b2b; }
 
 /* 原生 Sphinx / MyST Admonition（对齐优秀开源文档风格：彩带顶栏、语义图标、白底微阴影） */
 .bd-article .admonition,
@@ -955,6 +961,14 @@ html[data-theme="dark"] .bd-article div.admonition {
     margin-bottom: 0;
 }
 
+.orca-nowrap { white-space: nowrap; }
+
+/* 较长的行内路径：桌面整段换到下一行，手机在斜杠处折行（见下方断点） */
+@media (min-width: 861px) {
+    .bd-article code.orca-code-long { white-space: nowrap; }
+    .bd-article code.orca-code-long wbr { display: none; }
+}
+
 /* 开源文档风格行内代码与带标题代码块 */
 .bd-article :not(pre) > code {
     padding: 0.08rem 0.36rem;
@@ -995,6 +1009,14 @@ html[data-theme="dark"] .bd-article :not(pre) > code {
     border-radius: 0;
     box-shadow: none;
 }
+
+/* 命令与 README 模板：长行在框内折行显示，复制出来仍是完整的一行 */
+.bd-article :is(.highlight-bash, .highlight-powershell, .highlight-markdown) pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.bd-article .highlight-bash pre .m { color: inherit; }
+.orca-token { display: inline-block; max-width: 100%; }
 
 /* 折叠问答与扩展组件（sphinx-design dropdown） */
 .bd-article details.sd-dropdown.sd-card {
@@ -1275,15 +1297,44 @@ html[data-theme="dark"] .bd-article details.sd-dropdown > summary.sd-card-header
     margin: 0 0 0.5rem;
     color: var(--orca-muted);
 }
-.bd-article .orca-tier ul {
+.bd-article .orca-tier :is(ul, ol) {
     margin: 0;
-    padding-left: 1.1rem;
+    padding-left: 1.25rem;
+}
+.bd-article .orca-tier ul.orca-checklist {
+    padding-left: 0;
+    list-style: none;
+}
+.bd-article .orca-tier ul.orca-checklist > li {
+    position: relative;
+    padding-left: 1.6rem;
+}
+.bd-article .orca-tier ul.orca-checklist > li::before {
+    content: "";
+    position: absolute;
+    left: 0.05rem;
+    top: 0.36rem;
+    width: 0.88rem;
+    height: 0.88rem;
+    border: 1.5px solid var(--orca-tier-color);
+    border-radius: 0.2rem;
+    background: var(--pst-color-background);
 }
 .bd-article .orca-tier li {
     margin-bottom: 0.4rem;
     line-height: 1.65;
 }
 .bd-article .orca-tier :is(p, li):last-child { margin-bottom: 0; }
+
+/* 三课提交总表：包内文件逐行对齐 */
+.bd-article .orca-pack table.table td { line-height: 2; }
+.bd-article .orca-pack table.table td:last-child { white-space: nowrap; }
+
+/* 提交清单：三列对照 */
+.bd-article .orca-submit table.table :is(th, td):nth-child(2) { width: 28%; }
+
+/* 坐标等纯数值表：收紧行高 */
+.bd-article .orca-compact table.table td { padding-top: 0.32rem; padding-bottom: 0.32rem; }
 
 /* 每课结尾：社区与作品提交 */
 .orca-community-cta {
@@ -1378,9 +1429,11 @@ html[data-theme="dark"] .bd-article details.sd-dropdown > summary.sd-card-header
     margin-right: 0.5rem;
     color: var(--orca-accent);
 }
-.orca-project-meta code {
+.bd-article .orca-project-meta code {
     white-space: normal;
     overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 .orca-project-body .orca-actions {
     gap: 0.5rem;
@@ -1441,6 +1494,19 @@ html[data-theme="dark"] .bd-article details.sd-dropdown > summary.sd-card-header
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
+    .orca-step-btn { white-space: normal; line-height: 1.35; text-align: left; }
+    .bd-article code.orca-code-long,
+    .bd-article code.orca-code-long .pre {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+    .bd-article .orca-map-wrap table.table :is(th, td):nth-child(n) {
+        width: auto;
+        overflow-wrap: normal;
+    }
+    .bd-article .orca-map-wrap table.table td:first-child { white-space: nowrap; }
     .bd-article .highlight,
     .bd-article div[class^="highlight-"],
     .bd-article pre,
@@ -1457,6 +1523,41 @@ html[data-theme="dark"] .bd-article details.sd-dropdown > summary.sd-card-header
 }
 
 @media (max-width: 560px) {
+    .bd-article h1 { font-size: 1.5rem; }
+    .bd-article h2 { font-size: 1.25rem; }
+    /* 标签换到下一行时与文字左对齐 */
+    .orca-kicker:has(> .orca-status-tag) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.4rem; }
+    .orca-kicker > .orca-status-tag { margin-left: 0; }
+    /* 窄屏表格：一行叠成一张卡片，每格前面带列名 */
+    .bd-article table.orca-stack { overflow-x: visible; border: none; }
+    .bd-article table.orca-stack thead { display: none; }
+    .bd-article table.orca-stack :is(tbody, tr, td) { display: block; }
+    .bd-article table.orca-stack tr {
+        margin-bottom: 0.75rem;
+        padding: 0.7rem 0.95rem;
+        border: 1px solid var(--orca-line);
+        border-radius: 0.6rem;
+        background: var(--orca-surface);
+    }
+    .bd-article table.table.orca-stack td:nth-child(n) {
+        width: auto;
+        padding: 0.18rem 0;
+        border: none;
+        background: transparent;
+        white-space: normal;
+    }
+    .bd-article table.orca-stack td > p { display: inline; }
+    .bd-article table.orca-stack td:first-child { font-weight: 600; }
+    .bd-article table.orca-stack td:not(:first-child)::before {
+        content: attr(data-label) "：";
+        font-weight: 600;
+        color: var(--orca-accent);
+    }
+    .bd-article table.orca-stack td:has(br)::before { display: block; }
+    /* 坐标表保持表格，整张放进屏宽 */
+    .bd-article .orca-compact table.table { font-size: 0.84rem; }
+    .bd-article .orca-compact table.table :is(th, td) { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .bd-article .orca-compact table.table td code { padding: 0; border: none; background: none; }
     .orca-product-intro, .orca-entry-grid, .orca-flow-4 {
         grid-template-columns: minmax(0, 1fr);
     }

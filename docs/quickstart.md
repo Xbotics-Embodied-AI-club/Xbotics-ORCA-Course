@@ -4,7 +4,7 @@
 
 <div class="orca-spec-strip">
   <div class="orca-spec-item"><strong>预计耗时</strong>10 分钟，共 5 步</div>
-  <div class="orca-spec-item"><strong>前置准备</strong>已按 <a href="setup.html#asset-sync">环境安装第 2–3 节</a> 完成账号订阅、<code>uv sync</code> 与首次同步资产</div>
+  <div class="orca-spec-item"><strong>前置准备</strong>已按 <a href="setup.html">环境安装</a> 完成资产订阅、<code>uv sync</code> 与首次同步</div>
   <div class="orca-spec-item"><strong>体验效果</strong>修改小球与骨牌的密度，直接看到碰撞结果的变化</div>
 </div>
 
@@ -24,11 +24,11 @@
 | **第 2 步** | 2 分钟 | 载入 `level-01/layouts/domino-scene.json` | 大纲列出小球、坡道与 12 块骨牌 |
 | **第 3 步** | 1 分钟 | 点击绿色运行按钮 | 小球滚下，骨牌依次倒下 |
 | **第 4 步** | 3 分钟 | 修改密度后再次运行 | 轻球撞上首块骨牌后弹回 |
-| **第 5 步** | 3 分钟 | 停止复位，另存为自己的场景 | 得到一份新的 `.json` 场景配置文件 |
+| **第 5 步** | 3 分钟 | 停止复位，另存为自己的场景 | `my-works/` 里多出 `my-domino.json` |
 
 ### 第 1 步：打开软件，认识界面区域
 
-在课程仓库根目录运行 `uv run orcalab`。按操作环节把界面分成三组：顶部控制（① 菜单栏、⑥ 运行 / 停止）、场景与视口（② 大纲、③ 三维视口）、资产与属性（⑤ 资产栏、④ 属性栏）。快速体验只需用到大纲、三维视口、属性栏与运行按钮。
+打开终端，进入安装时下载的 `Xbotics-ORCA-Course` 文件夹，运行 `uv run orcalab`。界面按操作环节分成三组：顶部控制（① 菜单栏、⑥ 运行 / 停止）、场景与视口（② 大纲、③ 三维视口）、资产与属性（⑤ 资产栏、④ 属性栏）。快速体验只需用到大纲、三维视口、属性栏与运行按钮。
 
 <div class="orca-fig">
   <img src="_static/media/ui-zones.jpg" alt="ORCA Lab 26.11.1 界面区域分布：顶部菜单与运行控制、左侧大纲、中间三维视口、右侧属性栏与底部资产栏">
@@ -36,12 +36,12 @@
 
 ### 第 2 步：载入骨牌场景
 
-点击 **文件 → 打开布局**，在课程仓库中选择 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)（下图展示打开位置，实际请选中仓库中的 `domino-scene.json`）。弹窗询问是否保存当前场景时，选择「放弃修改」。
+ORCA Lab 菜单里的「布局」就是场景配置文件，扩展名是 `.json`。点击 **文件 → 打开布局**，在课程仓库中选择 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)。弹窗询问是否保存当前场景时，选择「放弃修改」。
 
 <div class="orca-step-shots orca-step-shots-1610">
   <div class="orca-step-card">
-    <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">在文件窗口选中场景配置文件</span></div>
-    <img src="_static/media/steps/op-layout-2.jpg" alt="在文件选择窗口中选中 12 块骨牌场景配置文件" loading="lazy">
+    <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">选中 <code>domino-scene.json</code> 并打开</span></div>
+    <img src="_static/media/steps/op-layout-2.jpg" alt="在文件选择窗口中选中 level-01/layouts/domino-scene.json 并打开" loading="lazy">
   </div>
   <div class="orca-step-card">
     <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">视口铺开 12 块骨牌赛道</span></div>
@@ -72,9 +72,9 @@
 仿真运行中修改属性不会写回初始状态。每次调整 `density` 之前，先点击右上角停止按钮，让小球与骨牌回到初始位置。
 :::
 
-按顺序修改两个物体，观察两次运行的差别（参考下图展开「递归显示」与「碰撞体」）：
+按顺序修改两个物体，观察两次运行的差别，数值填好后按 `Enter` 生效：
 
-1. 在大纲中选中第一块骨牌 `domino_01`，点击工具栏的 **递归显示**，在属性栏底部展开 **碰撞体**，将 `density` 从默认的 `50` 改为 `5000`。
+1. 在大纲中选中第一块骨牌 `domino_01`，点击工具栏最右侧两张重叠方块的图标 **递归显示**，在属性栏底部展开 **碰撞体**，将 `density` 从默认的 `50` 改为 `5000`。
 2. 运行一次。默认小球重 1.41 kg，仍能推倒这块重骨牌，并带动其余 11 块依次倒下。
 3. 停止后选中小球 `ball`，用同样的方法将 `density` 从 `100` 改为 `2`，小球只剩 0.028 kg。
 4. 再次运行，小球撞上第一块骨牌后弹回，全部 12 块骨牌保持直立。
@@ -86,7 +86,7 @@
   </div>
   <div class="orca-step-card">
     <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">找到 <code>density</code> 修改密度参数</span></div>
-    <img src="_static/media/props-step2.png" alt="高亮标出碰撞体中的 density、contype 与 Friction x" loading="lazy">
+    <img src="_static/media/props-step2.png" alt="碰撞体中依次标出 density、conaffinity 与 contype、Friction x" loading="lazy">
   </div>
 </div>
 
@@ -108,14 +108,12 @@
 :::{admonition} 为什么只需修改第一块骨牌的密度？
 :class: hint
 
-默认场景中骨牌密度为 `50`，即便把小球密度降到 `2` 仍会推倒它。将第一块骨牌 `domino_01` 调至 `5000` 后，推倒它所需的最小能量提高到约 $0.16\ \mathrm{J}$：默认重球（$3.9\ \mathrm{J}$）能顺利推倒并触发整排连锁反应，而轻球（$0.077\ \mathrm{J}$）撞上即弹回。
+默认场景中骨牌密度为 `50`，即便把小球密度降到 `2` 仍会推倒它。将第一块骨牌 `domino_01` 调至 `5000` 后，推倒它所需的最小能量提高到约 0.16 J：默认重球带来 3.9 J，能顺利推倒并触发整排连锁反应；轻球只有 0.077 J，撞上就弹回。
 :::
 
 :::{dropdown} 继续尝试：修改摩擦（Friction x）
 :icon: beaker
-打开 [`level-01/layouts/domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-ice-scene.json)，这个场景铺了一块可编辑的地板 `ice`。在碰撞体中将地板与骨牌的 `Friction x` 都改为 `0.05`，再次运行，骨牌会贴着地面滑走，不再依次翻倒。
-
-两个物体接触时，仿真器取两者中较大的摩擦系数，因此地板与骨牌需要一起修改。
+打开 [`level-01/layouts/domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-ice-scene.json)，这个场景在骨牌下面铺了一块可以编辑的地板 `ice`。两个物体接触时，仿真器取两者中较大的摩擦系数，因此要把地板和 12 块骨牌的 `Friction x` 都改为 `0.05`，一共 13 处。再次运行，整排骨牌站着滑到地板边缘才倒下。完整步骤见 [入门 01 第 3.7 节](level-1/01-physics-basics.md)。
 
 <div class="orca-compare">
   <div class="orca-compare-item">
@@ -135,7 +133,7 @@
 
 ### 第 5 步：复位并保存自己的场景
 
-点击停止按钮，小球与骨牌回到初始位置。然后点击 **文件 → 另存为**（`Ctrl+Shift+S`），输入新的文件名，例如 `my-domino.json`。以后通过 **文件 → 打开布局** 即可再次载入。
+点击停止按钮，小球与骨牌回到初始位置。然后点击 **文件 → 另存为**，把位置换到安装时新建的 `my-works/` 文件夹，文件名改为 `my-domino.json` 后保存；课程自带的 `domino-scene.json` 保持原样。以后点击 **文件 → 打开布局** 就能再次载入自己的场景。
 
 ## 2. 下一步学什么
 

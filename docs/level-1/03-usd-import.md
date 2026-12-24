@@ -1,6 +1,6 @@
 # 入门 03：外部三维资产导入
 
-本课把自己在 **SolidWorks** 中设计的零件导出，转换成带物理属性的 OpenUSD 文件（`.usda`）并导入 **ORCA Lab**，预计学时约 75 分钟。随后用一只双红纹保龄球瓶逐项验证单位缩放、刚体与碰撞体，最后把它放到骨牌赛道终点，用入门 02 的脚本控球完成撞击。
+本课把自己在 **SolidWorks** 中设计的零件导出，转换成带物理属性的 OpenUSD 文件（`.usda`）并导入 **ORCA Lab**，预计学时约 75 分钟（不含第 4 节作品）。随后用一只双红纹保龄球瓶逐项验证单位缩放、刚体与碰撞体，最后把它放到骨牌赛道终点，用入门 02 的脚本控球完成撞击。
 
 ## 1. 课程概览
 
@@ -14,16 +14,16 @@
   <div class="orca-spec-item">
     <strong>学习成果</strong>
     <ul>
-      <li>将 SolidWorks 自建零件导出并转为 <code>.usda</code> 的完整流程与工具</li>
-      <li>未校准与物理标定两版 3D 保龄球瓶道具文件及通关赛道配置</li>
-      <li>独立校准外部 3D 模型的单位、刚体惯量与碰撞体，并完成跌落检验</li>
+      <li>把三维零件转换成带单位、刚体与碰撞体的 <code>.usda</code>，并导入 ORCA Lab</li>
+      <li>用缩放、跌落、撞击三项检验，判断外部模型能否参与仿真</li>
+      <li>本课作品：自制道具模型、终点放着道具的闯关赛道与录屏（<a href="#submit-l1-03">提交清单</a>）</li>
     </ul>
   </div>
   <div class="orca-spec-item">
     <strong>先决条件（Ubuntu / Windows 通用）</strong>
     <ul>
       <li>完成 <a href="01-physics-basics.html">入门 01</a> 与 <a href="02-script-control.html">入门 02</a>，具备基础 Python 语法</li>
-      <li>仓库 <code>level-01/assets/</code> 已包含 STL 与对照 <code>.usda</code> 示例，无 SolidWorks 也能完成</li>
+      <li>第 3 节的示例文件都在 <code>level-01/assets/</code>，没有 SolidWorks 也能完成</li>
       <li><code>uv sync</code> 环境与 <code>02_keyboard_ball.py</code> 可正常运行</li>
     </ul>
   </div>
@@ -33,7 +33,7 @@
 
 <div class="orca-spec-strip">
   <div class="orca-spec-item"><strong>CAD 导出转 USD</strong>SolidWorks <code>.stl</code> → 物理就绪 <code>.usda</code></div>
-  <div class="orca-spec-item"><strong>米制物理标定</strong>高 \(H = 0.381\ \mathrm{m}\) · 质量 \(m = 0.10\ \mathrm{kg}\) · 质心 \(z = 0.145\ \mathrm{m}\)</div>
+  <div class="orca-spec-item"><strong>米制物理标定</strong>高 \(H = 0.381\ \mathrm{m}\)<br>质量 \(m = 0.10\ \mathrm{kg}\)<br>质心 \(z = 0.145\ \mathrm{m}\)</div>
   <div class="orca-spec-item"><strong>碰撞体分离</strong>视觉渲染网格 + <code>guide</code> 凸分解碰撞网格</div>
 </div>
 
@@ -271,37 +271,50 @@ SolidWorks 不能直接保存 `.usda`，需要先导出三角网格 `.stl`，再
 | **输出为（Output as）** | `Binary`（二进制） | 体积小、读取快（转换脚本同样兼容 ASCII） |
 | **单位（Unit）** | `Millimeters`（毫米）或 `Meters`（米） | 记住所选单位，下一步用 `--unit mm` / `--unit m` 精确换算 |
 | **分辨率（Resolution）** | `Fine`（精细） | 曲面圆滑，单件约数千面，凸分解耗时短 |
-| **输出坐标** | 勾选 `Do not translate STL output data to positive space`（不将 STL 输出数据转换到正坐标空间） | 保留模型原始原点，防止导出时自动平移 |
+| **输出坐标** | 勾选「Do not translate STL output data to positive space」（不将 STL 输出数据转换到正坐标空间） | 保留模型原始原点，防止导出时自动平移 |
 
 ### 3.2 用一行命令转换为 `.usda`
 
-仓库提供了转换脚本 [`level-01/scripts/mesh_to_usda.py`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/scripts/mesh_to_usda.py)（无需安装额外插件），以及毫米单位的示例文件 [`level-01/assets/bowling_pin_sw_mm.stl`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_sw_mm.stl)。SolidWorks 默认坐标系通常为 **Y 轴朝上**，转换自己导出的零件时加上 **`--up-axis Y`**，脚本会自动旋正为 ORCA Lab 使用的 Z 轴朝上；仓库示例已经是 Z 轴朝上（以下为单行命令，Ubuntu 与 Windows PowerShell 均可直接复制执行）：
+课程仓库提供了转换脚本 [`level-01/scripts/mesh_to_usda.py`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/scripts/mesh_to_usda.py)，用 `uv sync` 装好的环境就能运行。先在仓库根目录转换自带的示例 [`level-01/assets/bowling_pin_sw_mm.stl`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_sw_mm.stl)，它的单位是毫米、Z 轴朝上。命令是完整的一行，Ubuntu 与 Windows PowerShell 都可以直接复制执行：
 
 ```bash
-# 转换自己从 SolidWorks 默认坐标系（mm、Y 轴朝上）导出的零件：
-uv run python level-01/scripts/mesh_to_usda.py my_part.stl --unit mm --up-axis Y --mass 0.10 --name MyPart --out level-01/assets/my_part_ready.usda
-
-# 或直接试跑仓库自带的 Z 轴朝上毫米示例：
-uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm.stl --unit mm --up-axis Z --mass 0.10 --name BowlingPinSW --out level-01/assets/bowling_pin_sw_ready.usda
+uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm.stl --unit mm --up-axis Z --mass 0.10 --name BowlingPinSW --out my-works/bowling_pin_sw_ready.usda
 ```
 
-运行示例后，终端会打印换算后的尺寸 `(0.120, 0.120, 0.381) m`、按均匀密度体积积分算出的质心 $z = 0.161\ \mathrm{m}$ 与主转动惯量（仓库内置的双红纹标定版 `bowling_pin_ready.usda` 进一步把质心微调到 $z = 0.145\ \mathrm{m}$ 以模拟加重底座，落地更稳）。需要「无刚体、无碰撞体」的对照文件时，在命令末尾追加 `--raw`。
+终端打印换算后的尺寸、质量、质心（COM）与转动惯量。先核对尺寸：保龄球瓶高 $0.381\ \mathrm{m}$，单位换算正确：
+
+```text
+已生成 my-works/bowling_pin_sw_ready.usda [物理就绪版（刚体 + guide 凸分解碰撞）]
+  网格：338 顶点 / 672 三角面 | 尺寸 (x,y,z) = (0.120, 0.120, 0.381) m
+  物理：mass = 0.100 kg (封闭体积 2218.9 cm³) | COM = (0.000, -0.000, 0.161) m
+  惯量：diagonalInertia = (0.000920, 0.000920, 0.000118) kg·m²
+```
+
+质心 $z = 0.161\ \mathrm{m}$ 是按均匀密度算出的；仓库里做好的双红纹球瓶 `bowling_pin_ready.usda` 把质心设在 $z = 0.145\ \mathrm{m}$，相当于底座加重，落地更稳。
+
+转换自己的零件时，换掉命令里的输入文件、名称和输出文件，再按导出时的设置填写两个参数：`--unit` 与导出单位一致；SolidWorks 默认坐标系通常是 Y 轴朝上，填 `--up-axis Y`，脚本会把模型旋正为 ORCA Lab 使用的 Z 轴朝上：
+
+```bash
+uv run python level-01/scripts/mesh_to_usda.py my-works/my_part.stl --unit mm --up-axis Y --mass 0.10 --name MyPart --out my-works/my_part_ready.usda
+```
+
+命令末尾加上 `--raw`，会输出没有刚体和碰撞体的版本，适合做对照。
 
 :::{admonition} 没有 SolidWorks 模型，或需要导入多关节机器人整机？
 :class: tip
 
-- **没有自建模型时**：可以直接使用仓库里的 `bowling_pin_sw_mm.stl` 完成转换，也可以在松应资产库（[simassets.orca3d.cn](https://simassets.orca3d.cn/)）用文生 3D / 图生 3D 生成单件道具，导出后再处理。
+- **没有自建模型时**：直接使用仓库里的 `bowling_pin_sw_mm.stl` 完成转换；也可以在松应资产库（[simassets.orca3d.cn](https://simassets.orca3d.cn/)）用文生 3D / 图生 3D 生成单件道具，下载得到的 `.usdz` 不经过转换脚本，按第 3.3 节导入后同样要做第 3.4–3.6 节的三项检验。
 - **带多个关节的机器人整机**：在 SolidWorks 中使用 `SW2URDF` 插件导出 URDF，再通过松应资产库网页端「工具中心」转换为机器人仿真资产。
 :::
 
 ### 3.3 在 ORCA Lab 中导入本地 USD 资产
 
-仓库 `level-01/assets/` 准备了同一只双红纹保龄球瓶的两个版本，用来对比校准前后的差别：
+`level-01/assets/` 里有同一只双红纹保龄球瓶的两个版本，用来对比校准前后的差别：
 
 - [`bowling_pin_raw.usda`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_raw.usda)：未经校准的外部导出（厘米尺寸 $H = 38.1$，无刚体、无碰撞体）。
 - [`bowling_pin_ready.usda`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_ready.usda)：米制标定（$H = 0.381\ \mathrm{m}$）、配置刚体与质量惯量，并拆分出 `guide` 专用凸分解碰撞网格。
 
-通过菜单 **`资产 → 导入本地资产…`** 导入 `.usda` 文件，保持默认勾选的 **`过滤 Guide 网格`**：
+点击 **资产 → 导入本地资产…**，先导入 `bowling_pin_ready.usda`。导入窗口里的 **命名空间** 是资产在本机的名字，默认取文件名；它和勾选的 **过滤 Guide 网格** 都保持不变。点击导入，弹出「导入完成」后点确定：
 
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
@@ -345,20 +358,24 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
   </div>
 </div>
 
-按相同步骤导入对照用的 `bowling_pin_raw.usda`，以及你在第 3.2 节自己转换的 `.usda`。接下来在 `domino-scene.json` 中依次检验单位缩放、刚体与碰撞体。
+按同样的步骤，再导入 `level-01/assets/bowling_pin_raw.usda` 和自己转换的 `my-works/bowling_pin_sw_ready.usda`。「本地导入」分类下出现 `bowling_pin_ready`、`bowling_pin_raw`、`bowling_pin_sw_ready` 三个资产后，开始下面三项检验。
 
 ### 3.4 检验一：单位缩放
 
-打开 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)，把未校准的 `bowling_pin_raw.usda` 拖到骨牌终点 `(3.06, 0, 0.002)`。原文件按厘米导出，高度数值为 `38.1`，在默认的 `uniformScale = 1.0` 下会显示为 $38.1\ \mathrm{m}$ 高的柱体。把属性栏的 `uniformScale` 改为 `0.01`，球瓶恢复为 $0.381\ \mathrm{m}$，与 $0.36\ \mathrm{m}$ 高的骨牌相匹配：
+打开 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)，按下面三步检验 `bowling_pin_raw` 的尺寸：
+
+1. 把「本地导入」里的 `bowling_pin_raw` 拖入视口，`Translate` 填 `(3.06, 0, 0.002)`，它就站在最后一块骨牌后面 0.2 m 处。
+2. 这个文件按厘米导出，高度数值是 `38.1`，在默认的 `uniformScale = 1.0` 下成了 38.1 m 高的巨物，镜头和整条赛道都被罩在瓶身里，四周只看得到白色的内壁。
+3. 在大纲中选中它，把 `uniformScale` 改为 `0.01`，球瓶恢复为 0.381 m，与 0.36 m 高的骨牌相匹配。
 
 <div class="orca-compare">
   <div class="orca-compare-item">
-    <div class="orca-compare-head">未校准原始导入（<code>scale = 1.0</code>）｜\(38\ \mathrm{m}\) 巨物</div>
-    <img src="../_static/media/l3-scale-raw.jpg" alt="未校准厘米单位导致保龄球瓶放大 100 倍">
+    <div class="orca-compare-head"><code>uniformScale = 1.0</code>｜赛道被罩在瓶身里</div>
+    <img src="../_static/media/l3-scale-raw.jpg" alt="球瓶放大 100 倍，镜头与骨牌赛道都被罩在白色瓶身内">
   </div>
   <div class="orca-compare-item">
-    <div class="orca-compare-head">米制校准（<code>scale = 0.01</code>）｜还原 \(0.381\ \mathrm{m}\) 比例</div>
-    <img src="../_static/media/l3-scale-fixed.jpg" alt="校准缩放后保龄球瓶与骨牌等高">
+    <div class="orca-compare-head"><code>uniformScale = 0.01</code>｜球瓶与骨牌等高</div>
+    <img src="../_static/media/l3-scale-fixed.jpg" alt="缩放改为 0.01 后，球瓶站在最后一块骨牌后面，与骨牌等高">
   </div>
 </div>
 
@@ -370,17 +387,23 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
 
 ### 3.5 检验二：刚体与跌落稳定性
 
-新导入的物理资产放进任务之前，先做一次**跌落稳定性检验**：在空地或 `domino-scene.json` 旁把物体抬高到 $z = 0.25\ \mathrm{m}$ 后运行 **`Empty Loop Simulation`**，确认它受重力正常下落、触地不穿过地面，落地后稳定站立不抖动。下面将两版球瓶与参考小球同时从 $z = 0.25\ \mathrm{m}$ 释放：
+新导入的物理资产放进任务之前，先做一次**跌落稳定性检验**：受重力正常下落、触地不穿过地面、落地后稳定站立，三条都满足才能继续使用。
+
+1. 点击 **文件 → 新建布局…**，把文件命名为 `my-works/drop-test.json`，得到一个只有地面的空场景。
+2. 把 `bowling_pin_raw`、`bowling_pin_ready` 和 `bowling_pin_sw_ready` 各拖入一只，左右间隔约 0.5 m，`Translate z` 都填 `0.25`；`bowling_pin_raw` 的 `uniformScale` 还要改为 `0.01`。
+3. 以 **`Empty Loop Simulation`** 运行。带刚体的两只落到地面后稳定站立，没有刚体的 `bowling_pin_raw` 停在半空不动。
+
+下面的演示在球瓶旁边放了一颗小球，作为下落的参照：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
-    <div class="orca-compare-head">无刚体（<code>bowling_pin_raw</code>）｜小球落地、球瓶悬空</div>
+    <div class="orca-compare-head"><code>bowling_pin_raw</code>｜小球落地，球瓶悬空</div>
     <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-drop-broken-poster.jpg">
       <source src="../_static/media/l3-drop-broken.mp4" type="video/mp4">
     </video>
   </div>
   <div class="orca-compare-item">
-    <div class="orca-compare-head">刚体 + 凸分解（<code>bowling_pin_ready</code>）｜稳稳落地站立</div>
+    <div class="orca-compare-head"><code>bowling_pin_ready</code>｜落地后稳定站立</div>
     <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-drop-stable-poster.jpg">
       <source src="../_static/media/l3-drop-stable.mp4" type="video/mp4">
     </video>
@@ -389,17 +412,20 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
 
 ### 3.6 检验三：碰撞体与撞击
 
-在 `domino-scene.json` 的 12 块骨牌终点摆放球瓶并运行斜坡骨牌赛道：左图在 `(3.06, 0, 0.002)` 放置缩放后的未校准球瓶，末块骨牌直接穿过瓶身；右图在 `(3.06, 0, 0.002)` 与 `(3.22, ±0.068, 0.002)` 呈三角形摆放 3 只标定球瓶，末块骨牌撞倒首瓶并带动后两只依次倒下：
+回到 `domino-scene.json`，在骨牌终点先后放两种球瓶，各用 `Empty Loop Simulation` 运行一次：
+
+1. **第一轮放未校准球瓶**：`bowling_pin_raw` 放在 `(3.06, 0, 0.002)`，`uniformScale` 改为 `0.01`。最后一块骨牌直接穿过瓶身。
+2. **第二轮换成标定球瓶**：停止仿真，选中上一只按 `Delete` 删除，再拖入 3 只 `bowling_pin_ready`，`Translate` 分别填 `(3.06, 0, 0.002)`、`(3.22, 0.068, 0.002)`、`(3.22, -0.068, 0.002)`，摆成三角形。最后一块骨牌撞倒首瓶，首瓶再带倒后面两只。
 
 <div class="orca-compare">
   <div class="orca-compare-item">
-    <div class="orca-compare-head">无碰撞体（<code>bowling_pin_raw</code>）｜末块骨牌直接穿模</div>
+    <div class="orca-compare-head"><code>bowling_pin_raw</code>｜末块骨牌穿过瓶身</div>
     <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-strike-ghost-poster.jpg">
       <source src="../_static/media/l3-strike-ghost.mp4" type="video/mp4">
     </video>
   </div>
   <div class="orca-compare-item">
-    <div class="orca-compare-head">凸分解碰撞体（<code>bowling_pin_ready</code>）｜连锁撞倒 3 只球瓶</div>
+    <div class="orca-compare-head"><code>bowling_pin_ready</code>｜连锁撞倒 3 只球瓶</div>
     <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-strike-real-poster.jpg">
       <source src="../_static/media/l3-strike-real.mp4" type="video/mp4">
     </video>
@@ -412,8 +438,8 @@ uv run python level-01/scripts/mesh_to_usda.py level-01/assets/bowling_pin_sw_mm
 把入门 01 的骨牌赛道、入门 02 的键盘控球脚本与本课的保龄球瓶放进同一个场景，就能复现本页开头的完整演示：
 
 1. 确认第 3.3 节已按默认命名空间 **`bowling_pin_ready`** 导入 `level-01/assets/bowling_pin_ready.usda`（本地导入栏中已有时无需重复导入）。
-2. 通过 **文件 → 打开布局** 载入 [`level-01/layouts/domino-capstone-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-capstone-scene.json)，以 **`无仿真程序（手动启动）`** 启动仿真。
-3. 在仓库根目录运行控球脚本：
+2. 打开 [`level-01/layouts/domino-capstone-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-capstone-scene.json)，以 **`无仿真程序（手动启动）`** 启动仿真。
+3. 另开一个终端，在课程仓库根目录运行控球脚本：
 
 ```bash
 uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
@@ -423,32 +449,77 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 
 ## 4. 实践挑战
 
+第一档用来自查，逐项做到即可，不用交文件；第二档是本课作品，完成后按 {ref}`第 4.2 节的提交清单 <submit-l1-03>` 打包提交。
+
+### 4.1 两档任务
+
 <div class="orca-challenge-grid">
   <div class="orca-tier orca-tier-basic">
-    <span class="orca-kicker">第一档 · 基础复现</span>
+    <span class="orca-kicker">第一档 · 基础复现<span class="orca-status-tag">自查，不用提交</span></span>
     <h3>完成球瓶转换、导入与三项检验</h3>
-    <ul>
-      <li>用 <code>mesh_to_usda.py</code> 转换示例 <code>bowling_pin_sw_mm.stl</code>，生成 <code>.usda</code> 文件</li>
-      <li>核对终端打印的球瓶高度约为 \(0.381\ \mathrm{m}\)</li>
-      <li>导入 <code>bowling_pin_raw.usda</code> 与 <code>bowling_pin_ready.usda</code>，本地导入栏能看到两个资产</li>
-      <li>把未校准球瓶的 <code>uniformScale</code> 改为 <code>0.01</code>，恢复正常大小</li>
-      <li>两版球瓶从 \(z = 0.25\ \mathrm{m}\) 释放，标定版落地后稳定站立</li>
-      <li>两版球瓶放到骨牌终点，标定版被末块骨牌撞倒</li>
-      <li>载入 <code>domino-capstone-scene.json</code>，键盘控球撞倒 3 只球瓶并按 <code>R</code> 复位</li>
+    <ul class="orca-checklist">
+      <li>用 <code>mesh_to_usda.py</code> 转换示例 <code>bowling_pin_sw_mm.stl</code>，终端打印的高度为 \(0.381\ \mathrm{m}\)（3.2）</li>
+      <li>导入三个 <code>.usda</code> 文件，「本地导入」分类下能看到三个资产（3.3）</li>
+      <li>把 <code>bowling_pin_raw</code> 的 <code>uniformScale</code> 改为 <code>0.01</code>，恢复正常大小（3.4）</li>
+      <li>三只球瓶从 \(z = 0.25\ \mathrm{m}\) 释放，带刚体的两只落地后稳定站立（3.5）</li>
+      <li>未校准球瓶被骨牌穿过，标定球瓶被骨牌撞倒（3.6）</li>
+      <li>打开 <code>domino-capstone-scene.json</code>，键盘控球撞倒 3 只球瓶并按 <code>R</code> 复位（3.7）</li>
     </ul>
   </div>
   <div class="orca-tier orca-tier-adv">
-    <span class="orca-kicker">第二档 · 独立实践</span>
+    <span class="orca-kicker">第二档 · 独立实践<span class="orca-status-tag orca-status-tag-submit">本课作品，需要提交</span></span>
     <h3>把自己的模型放进闯关赛道</h3>
-    <p>自选一件简单的刚体道具（如自己绘制的保龄球瓶、奖杯或积木靶标），导出 <code>.stl</code> 并转换为 <code>.usda</code>，修正单位缩放与碰撞体，再放到个人骨牌障碍赛道的终点。</p>
-    <p><strong>完成作品包含</strong></p>
-    <ul>
-      <li>原始 <code>.stl</code> 与转换后的 <code>.usda</code> 文件，道具通过 \(z = 0.25\ \mathrm{m}\) 跌落稳定性检验</li>
-      <li>最终赛道的场景配置文件与所用控制脚本</li>
-      <li>一段短录屏：方向键绕障 → 撞倒骨牌链 → 撞倒自制道具 → 按 <code>R</code> 一键复位</li>
-    </ul>
+    <p>自己设计一件简单的道具，例如奖杯、球瓶或积木靶标，把它变成能参与碰撞的仿真资产，放到赛道终点，再用键盘控球把它撞倒。</p>
+    <ol>
+      <li><strong>建文件夹</strong>：在 <code>my-works/</code> 下新建 <code>L1-03-prop-track-昵称</code>，里面建 <code>assets</code>、<code>layouts</code> 和 <code>scripts</code> 三个文件夹。</li>
+      <li><strong>做模型</strong>：用 SolidWorks、FreeCAD、Tinkercad 等任意能导出 <code>.stl</code> 的软件，做一件底面平整、宽约 \(0.1\ \mathrm{m}\)、高 \(0.2\)–\(0.4\ \mathrm{m}\) 的道具，导出为 <code>assets/my_prop.stl</code>。</li>
+      <li><strong>转换</strong>：用下面的转换命令生成 <code>assets/my_prop_ready.usda</code>，核对终端打印的尺寸与设计一致。</li>
+      <li><strong>导入与检验</strong>：导入 ORCA Lab，命名空间保持默认的 <code>my_prop_ready</code>；按第 3.5 节从 \(z = 0.25\ \mathrm{m}\) 释放，落地后稳定站立。</li>
+      <li><strong>放进赛道</strong>：打开入门 02 完成的 <code>obstacle-turn-track.json</code>，另存为作品文件夹里的 <code>layouts/final-track.json</code>；拖入道具，<code>Translate</code> 填 <code>(2.23, 2.03, 0.002)</code>，按 <code>Ctrl+S</code> 保存。改用课程自带的直排赛道 <code>domino-obstacle-scene.json</code> 时，道具填 <code>(3.06, 0, 0.002)</code>。</li>
+      <li><strong>跑完全程</strong>：把入门 02 写的 <code>keyboard_brake.py</code> 复制到 <code>scripts</code> 文件夹，以手动模式启动后运行下面的控球命令，绕过障碍、推倒骨牌链、撞倒道具，最后按 <code>R</code> 复位。</li>
+    </ol>
   </div>
 </div>
+
+第二档的完成效果，终点的奖杯是自制道具：
+
+<div class="orca-video">
+  <video controls muted loop playsinline preload="metadata" poster="../_static/media/l3-challenge.jpg">
+    <source src="../_static/media/l3-challenge.mp4" type="video/mp4">
+  </video>
+</div>
+
+转换命令如下，把 `alex` 换成自己的昵称。`--unit` 和 `--up-axis` 按自己的建模软件填写：SolidWorks 默认 Y 轴朝上，FreeCAD 与 Tinkercad 默认 Z 轴朝上；道具导入后躺倒在地，说明朝上的轴填反了，换成另一个轴重新转换。
+
+```bash
+uv run python level-01/scripts/mesh_to_usda.py my-works/L1-03-prop-track-alex/assets/my_prop.stl --unit mm --up-axis Y --mass 0.10 --name MyProp --out my-works/L1-03-prop-track-alex/assets/my_prop_ready.usda
+```
+
+控球命令如下，运行前先以手动模式启动 `final-track.json`：
+
+```bash
+uv run python my-works/L1-03-prop-track-alex/scripts/keyboard_brake.py --force 6.0
+```
+
+(submit-l1-03)=
+### 4.2 提交清单
+
+作品文件夹里放齐下面 6 个文件，再把整个文件夹压缩成同名的 `.zip`。例如昵称是 `alex`，交的就是 `L1-03-prop-track-alex.zip`：
+
+<div class="orca-submit">
+
+| 文件 | 放什么 | 合格标准 |
+| --- | --- | --- |
+| `assets/my_prop.stl` | 建模软件导出的原始网格 | 自己设计的单件道具，用 `README.md` 里的转换命令能重新生成 `.usda` |
+| `assets/my_prop_ready.usda` | 转换得到的仿真资产 | 高 0.2–0.4 m，从 0.25 m 高处释放，落地后稳定站立 |
+| `layouts/final-track.json` | 终点放着道具的障碍骨牌赛道 | 导入道具后打开，障碍、骨牌与道具齐全，最后一块骨牌能撞倒道具 |
+| `scripts/keyboard_brake.py` | 录屏时使用的控球脚本；没有写刹车时，把 `02_keyboard_ball.py` 复制过来并改成这个名字 | 用 `README.md` 里的运行命令可以直接控球 |
+| `demo.mp4` 或 `demo.webm` | 一段连续录屏 | 依次看到方向键绕过障碍、骨牌全部倒下、道具被撞倒、按 `R` 全部复位，标题栏能看到场景文件名 |
+| `README.md` | 按 {ref}`README 模板 <readme-template>` 填写 | 写明电脑配置、转换命令、命名空间 `my_prop_ready`、运行命令、第一档自查结果和一条复盘 |
+
+</div>
+
+提交入口开课后在社区页开放。录屏与打包的具体操作见 {ref}`作品提交与评审 <submit>`。
 
 ## 5. 总结与拓展
 
@@ -464,6 +535,7 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 - [`level-01/assets/bowling_pin_sw_mm.stl`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_sw_mm.stl)：毫米单位的转换示例
 - [`level-01/assets/bowling_pin_raw.usda`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_raw.usda) 与 [`level-01/assets/bowling_pin_ready.usda`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/assets/bowling_pin_ready.usda)：校准前后的对照资产
 - [`level-01/layouts/domino-capstone-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-capstone-scene.json)：入门级综合闯关赛道
+- 你的作品文件夹 `my-works/L1-03-prop-track-昵称/`：自制道具、最终赛道与录屏
 
 ### 5.3 下一阶段
 
@@ -477,10 +549,10 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 - **处理**：导出 STL 时勾选该项，运行 `mesh_to_usda.py` 时对应指定 `--unit mm`（毫米）或 `--up-axis Y`（自动旋正到 Z 轴朝上），并核对终端打印的米制尺寸后再导入。
 :::
 
-:::{dropdown} 导入对话框提示「命名空间已被占用」
+:::{dropdown} 导入窗口提示「默认命名空间已被占用，已自动改为…」
 :icon: question
-- **原因**：同名资产已导入过，本地缓存目录 `assets/_runtime/<命名空间>` 仍存在。
-- **处理**：在导入对话框中更换新的命名空间（如 `bowling_pin_v2`），或在资产栏右键删除旧的本地资产并重启 ORCA Lab 后重新导入。
+- **原因**：同名文件已经导入过一次，软件自动换了一个名字，课程赛道按原名查找球瓶，就会找不到。
+- **处理**：「本地导入」分类里已有这个资产时直接使用，不用再次导入。要换成新版本时，在该分类中右键旧的命名空间，选择 **删除该命名空间下的全部资产（重启后生效）**，重启 ORCA Lab 后重新导入。
 :::
 
 :::{dropdown} 导入后视口出现双层重叠网格与表面闪烁
@@ -495,24 +567,24 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 - **处理**：转换时不要加 `--keep-origin`（默认自动底面贴齐 $z=0$），摆放时将初始高度抬高至 $z \ge 0.002\ \mathrm{m}$ 做跌落检验。
 :::
 
-:::{dropdown} 打开 domino-capstone-scene.json 提示找不到 bowling_pin_ready
+:::{dropdown} 打开赛道时提示「跳过 /pin_01，资产…不存在」
 :icon: question
-- **原因**：本地导入资产保存在当前机器的运行时缓存中，尚未执行导入。
-- **处理**：先按第 3.3 节导入 `level-01/assets/bowling_pin_ready.usda` 并保持命名空间为 `bowling_pin_ready`，再重新打开布局。
+- **原因**：场景文件只记录资产的名字，本地导入的资产保存在导入它的那台电脑上，这台电脑还没有导入过。
+- **处理**：先按第 3.3 节导入 `level-01/assets/bowling_pin_ready.usda`，命名空间必须正好是 `bowling_pin_ready`，再重新打开赛道。自己的 `final-track.json` 换电脑打开时，同样要先导入 `my_prop_ready.usda`。
 :::
 
 <div class="orca-community-cta">
   <span class="orca-kicker">ORCA Lab 开发者社区</span>
   <h3>完成挑战，加入 ORCA Lab 开发者社区</h3>
-  <p>完成本节实践后，可按社区规范整理作品，开课后统一提交并参与交流共创：</p>
+  <p>按提交清单整理好作品包，开课后在社区页统一提交：</p>
   <ul>
-    <li>整理仿真场景配置文件、脚本代码、自制模型与演示录屏；</li>
+    <li>提交内容：<code>L1-03-prop-track-昵称.zip</code>，包含道具的 <code>.stl</code> 与 <code>.usda</code>、1 份场景配置文件、1 个控球脚本、1 段录屏和 1 份 <code>README.md</code>；</li>
     <li>在交流群与课程仓库 Issues 中交流仿真与排障问题；</li>
     <li>浏览更多官方示例与优秀开发者作品；</li>
     <li>参与后续技术挑战、高校仿真赛事与开源共创。</li>
   </ul>
   <div class="orca-actions">
-    <a class="orca-btn orca-btn-primary" href="../community.html#submit">查看提交规范（开课开放）</a>
+    <a class="orca-btn orca-btn-primary" href="../community.html#submit">作品提交与评审</a>
     <a class="orca-btn orca-btn-secondary" href="../projects.html">查看项目作品库</a>
     <a class="orca-btn orca-btn-secondary" href="../community.html#group">答疑与交流方式</a>
   </div>

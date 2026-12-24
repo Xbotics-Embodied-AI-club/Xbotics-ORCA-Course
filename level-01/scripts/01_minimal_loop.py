@@ -3,9 +3,12 @@
 使用步骤：
   1. 在 ORCA Lab 中打开布局 level-01/layouts/domino-scene.json（或 domino-obstacle-scene.json）。
   2. 点击右上角「运行」，在弹窗中选择「无仿真程序（手动启动）」并启动。
-  3. 在终端运行本脚本：
+  3. 另开一个终端，在课程仓库根目录运行本脚本：
        uv run python level-01/scripts/01_minimal_loop.py --time-step 0.002
+  4. 在 ORCA Lab 中点击「停止」，按第 2 步重新启动，让骨牌回到初始位置，再运行对照步长：
        uv run python level-01/scripts/01_minimal_loop.py --time-step 0.06
+
+脚本把连接那一刻的场景当作初始状态，因此两次运行之间需要重新启动仿真。
 """
 
 from __future__ import annotations

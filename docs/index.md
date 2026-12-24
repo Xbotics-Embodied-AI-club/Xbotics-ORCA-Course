@@ -33,7 +33,7 @@
 
 ## 2. 四个核心入口
 
-首次学习请先完成 [环境安装与硬件配置](setup.md)（注册订阅资产、一行 `uv sync` 并首次同步），再按需选择以下入口：
+首次学习按这个顺序走：先完成 [环境安装与硬件配置](setup.md)，再用 [10 分钟 Quick Start](quickstart.md) 跑通第一个场景，然后从 [入门 01](level-1/01-physics-basics.md) 开始逐课学习。各入口的用途如下：
 
 <div class="orca-entry-grid">
   <div class="orca-entry-card">
@@ -57,7 +57,7 @@
   <div class="orca-entry-card">
     <span class="orca-kicker">加入开发者社区</span>
     <h3>交流、挑战与共创</h3>
-    <p>了解挑战提交规范、答疑与直播安排，参与技术交流与开源共创。</p>
+    <p>查看每课作品交什么、怎样打包与评审，以及答疑、直播与开源共创安排。</p>
     <a class="orca-entry-link" href="community.html">进入社区 →</a>
   </div>
 </div>
@@ -167,7 +167,7 @@
       </ul>
       <div class="orca-outcome-box">
         <span class="orca-outcome-label">学习成果</span>
-        <p>带走完整骨牌闯关场景、Python 控球脚本与自制 3D 保龄球瓶资产，掌握搭景、调参与外部资产导入。</p>
+        <p>带走转弯骨牌赛道、带刹车的 Python 控球脚本与自制 3D 道具，掌握搭景、调参与外部资产导入。</p>
       </div>
     </div>
   </div>
@@ -175,7 +175,7 @@
   <div class="orca-card">
     <img src="_static/media/l2_microduck_swarm.jpg" alt="ORCA Lab 中 16 台 MicroDuck 纯仿真运动控制">
     <div class="orca-card-body">
-      <span class="orca-kicker">第二级 · 中级（第 4–6 课）<span class="orca-status-tag">路线已发布 · 即将开放</span></span>
+      <span class="orca-kicker">第二级 · 中级（第 4–6 课）<span class="orca-status-tag">即将开放</span></span>
       <h3><a href="routes/level-2.html">MicroDuck 双足运控与强化学习行走 →</a></h3>
       <ul class="orca-stage-list">
         <li><strong>01</strong> 动起来：运动控制 — 14 关节限位与 3 组 PD 参数对照</li>
@@ -192,7 +192,7 @@
   <div class="orca-card">
     <img src="_static/media/l3_dualarm_kitchen.jpg" alt="ORCA Lab 双臂桌面协同操作仿真">
     <div class="orca-card-body">
-      <span class="orca-kicker">第三级 · 高级（第 7–9 课）<span class="orca-status-tag">路线已发布 · 即将开放</span></span>
+      <span class="orca-kicker">第三级 · 高级（第 7–9 课）<span class="orca-status-tag">即将开放</span></span>
       <h3><a href="routes/level-3.html">双臂药品分拣模仿学习项目 →</a></h3>
       <ul class="orca-stage-list">
         <li><strong>01</strong> 操作基础与分拣数采 — 免 VR 脚本批量采集并清洗数据</li>
@@ -209,7 +209,7 @@
   <div class="orca-card">
     <img src="_static/media/l4_multiphys_fluid.jpg" alt="ORCA Lab 颗粒流体与刚体耦合多物理场仿真">
     <div class="orca-card-body">
-      <span class="orca-kicker">特色课 · 前沿专题（第 10–12 课）<span class="orca-status-tag">路线已发布 · 即将开放</span></span>
+      <span class="orca-kicker">特色课 · 前沿专题（第 10–12 课）<span class="orca-status-tag">即将开放</span></span>
       <h3><a href="routes/level-4.html">AI 造景、自动评测与多物理场耦合 →</a></h3>
       <ul class="orca-stage-list">
         <li><strong>01</strong> Agent 辅助造景与校验 — 自然语言 MCP 搭景与穿模修复</li>

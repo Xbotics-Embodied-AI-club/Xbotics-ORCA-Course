@@ -1,6 +1,6 @@
 # 环境安装与硬件配置
 
-本课程全程在 **ORCA Lab 26.11.1** 纯仿真环境中运行，无需购买机器人硬件。先注册账号并订阅免费资产包，再用一行 `uv sync` 配置环境，首次启动完成浏览器登录后即可同步资产开始学习。
+本课程全程在 **ORCA Lab 26.11.1** 纯仿真环境中运行，无需购买机器人硬件。开课前按顺序做三件事：核对电脑配置，注册账号并订阅免费资产包，安装 ORCA Lab 并完成首次启动。
 
 ## 1. 硬件与系统要求
 
@@ -13,7 +13,7 @@
 | **内存（RAM）** | **最低 8 GB**（仅适合小型简单场景，多任务易遇瓶颈），**建议 16 GB 及以上** | **最低 16 GB，推荐 32 GB 及以上**（单个仿真与多传感器流畅运行） | **32 GB 及以上**（并行训练、批量数采与多物理场仿真） |
 | **可用存储** | 50 GB 以上 SSD（基础课程与资产缓存） | 100 GB 以上 SSD | 200 GB 以上 NVMe SSD（资产库与数据集存储） |
 | **显卡（GPU）** | NVIDIA RTX 4060 及以上（8 GB+ 显存），或官方文档列出的其他支持显卡 | NVIDIA RTX 4060+（并行训练建议 16 GB 显存，如 RTX 4070 Ti SUPER / 4080 / 5080 及以上） | NVIDIA RTX 4070 Ti SUPER / 4080 / 4090 / 5080 / 5090（建议 16 GB+ 显存） |
-| **显卡驱动** | NVIDIA 40 系推荐 $535.00$–$580.00$（实测 $595$ 可用）；50 系按官方文档 $550.00$–$580.00$（Linux 建议 $\ge 570$，支持 Vulkan） | 同左，支持 Vulkan 与 CUDA 12.x | 同左，支持 Vulkan 与 CUDA 12.x |
+| **显卡驱动** | NVIDIA 40 系推荐 535–580，595 同样可用；50 系为 550–580，Linux 建议 570 及以上；需支持 Vulkan | 版本与入门级相同，需支持 Vulkan 与 CUDA 12.x | 版本与入门级相同，需支持 Vulkan 与 CUDA 12.x |
 
 :::{admonition} 显卡兼容与选型说明
 :class: important
@@ -26,18 +26,36 @@
 (asset-sync)=
 ## 2. 注册账号并订阅免费云端资产包
 
-ORCA Lab 首次启动会在打开主窗口前要求登录账号。先完成网页注册与资产包订阅，下一步启动软件后就能直接登录并同步资产：
+课程用到的斜坡、小球、骨牌等 39 个三维物体都在一个免费资产包里，ORCA Lab 首次启动时也要登录账号。先在网页上完成注册和订阅：
 
-1. 访问 [simassets.orca3d.cn](https://simassets.orca3d.cn/) 注册免费开发者账号。
-2. 登录后在网页端切换到「资产包」，搜索并免费订阅 **「新手实例库配套资产」**（含 39 个基础三维物体，约 737 MB）。
+1. 打开 [simassets.orca3d.cn](https://simassets.orca3d.cn/)，点击「登录 / 注册」，用手机号或邮箱接收验证码登录，也可以使用微信或 GitHub 账号。
+2. 把搜索框左侧的下拉框切换到「资产包」，搜索「新手实例库」，打开 **「新手实例库配套资产」**（39 个三维物体，约 737 MB）。
+3. 点击「订阅资产包」，在确认窗口中点击「订阅」，全程免费。
 
-## 3. 一键安装与首次启动登录
+<div class="orca-step-shots orca-step-shots-3 orca-step-shots-1610">
+  <div class="orca-step-card">
+    <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">切到「资产包」再搜索</span></div>
+    <img src="_static/media/steps/op-subscribe-2.jpg" alt="在资产库搜索框左侧切换到资产包并搜索新手实例库" loading="lazy">
+  </div>
+  <div class="orca-step-card">
+    <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">点击「订阅资产包」</span></div>
+    <img src="_static/media/steps/op-subscribe-3.jpg" alt="在新手实例库配套资产页面查看 39 个资产并点击订阅资产包" loading="lazy">
+  </div>
+  <div class="orca-step-card">
+    <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">确认窗口点「订阅」</span></div>
+    <img src="_static/media/steps/op-subscribe-4.jpg" alt="在确认订阅资产包窗口点击订阅" loading="lazy">
+  </div>
+</div>
 
-仓库根目录的 [`pyproject.toml`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/pyproject.toml) 已锁定 Python 3.12、`orca-lab==26.11.1` 与 `orca-gym==26.11.1`：ORCA 核心包从松应官方源 `pypi.orca3d.cn` 拉取，其余通用 Python 依赖来自 PyPI。执行 `uv sync` 即可自动配齐对应系统的 Python 3.12 与全部基础依赖，无需手工逐个下载安装包。
+## 3. 安装 ORCA Lab 并首次启动
+
+### 3.1 安装
+
+课程用 **uv** 管理 Python 环境。它读取课程仓库里的 [`pyproject.toml`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/pyproject.toml)，一条 `uv sync` 就能装好 Python 3.12、ORCA Lab 26.11.1、OrcaGym 26.11.1 和其余依赖，不需要另外下载安装包。打开终端（Windows 使用 PowerShell），按自己的系统依次执行：
 
 ::::{tab-set}
 
-:::{tab-item} Ubuntu（22.04 / 24.04 LTS）
+:::{tab-item} Ubuntu 22.04 / 24.04
 :sync: ubuntu
 
 ```bash
@@ -51,17 +69,18 @@ sudo apt-get update && sudo apt-get install -y curl git build-essential libx265-
 curl -LsSf https://astral.sh/uv/install.sh | sh
 source "$HOME/.local/bin/env"
 
-# 4. 克隆课程仓库并一键同步 ORCA Lab 26.11.1 环境
+# 4. 下载课程仓库，安装 ORCA Lab 26.11.1
 git clone https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course.git
 cd Xbotics-ORCA-Course
 uv sync
 
-# 5. 启动 ORCA Lab（首次启动会自动弹出浏览器登录第 2 节注册的账号）
+# 5. 新建 my-works 文件夹存放自己的作品，然后启动 ORCA Lab
+mkdir my-works
 uv run orcalab
 ```
 :::
 
-:::{tab-item} Windows（10 / 11 PowerShell）
+:::{tab-item} Windows 10 / 11
 :sync: windows
 
 ```powershell
@@ -71,25 +90,75 @@ nvidia-smi
 # 2. 安装 uv（已安装可跳过；安装完成后请关闭并重新打开 PowerShell 窗口）
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
-# 3. 克隆课程仓库并一键同步 ORCA Lab 26.11.1 环境
+# 3. 下载课程仓库，安装 ORCA Lab 26.11.1
 git clone https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course.git
 cd Xbotics-ORCA-Course
 uv sync
 
-# 4. 启动 ORCA Lab（首次启动会自动弹出浏览器登录第 2 节注册的账号）
+# 4. 新建 my-works 文件夹存放自己的作品，然后启动 ORCA Lab
+mkdir my-works
 uv run orcalab
 ```
 :::
 
 ::::
 
-运行 `uv run orcalab` 后按以下三步完成首次就绪：
+### 3.2 首次启动
 
-1. **浏览器登录**：首次启动会在主窗口出现前自动打开浏览器登录页，使用第 2 节注册的账号登录；授权完成后 ORCA Lab 主编辑器自动打开并显示棋盘格地面。
-2. **切换中文界面（如需要）**：系统语言非中文时软件默认显示英文界面，可点击顶部菜单 **Settings → Settings** 将语言改为简体中文，重启 ORCA Lab 生效。
-3. **同步云端资产**：点击顶部菜单 **资产 → 同步资产**，等待下载「新手实例库配套资产」（约 737 MB，首次同步通常需要几分钟）；待底部资产栏加载出新资产且右下角显示「资产同步：已完成」，即可先花 10 分钟跑通 [10 分钟 Quick Start](quickstart.md)，或直接进入 [入门 01：物理仿真基础操作](level-1/01-physics-basics.md)。
+第一次运行 `uv run orcalab`，按下面的顺序完成登录与资产同步：
+
+1. **浏览器登录**：主窗口出现前会先弹出「DataLink 用户认证」小窗，并自动打开浏览器登录页。用第 2 节的账号登录，授权完成后主窗口自动打开，视口里显示棋盘格地面。
+2. **选择是否发送统计数据**：第一次进入时会询问，按自己的意愿选择，两种选择都能正常使用软件。
+3. **切换为中文界面**：界面显示英文时，点击 **Settings → Settings**，把语言改为简体中文，重启 ORCA Lab 后生效。
+4. **同步资产**：点击 **资产 → 同步资产**，等待「新手实例库配套资产」下载完成，首次同步通常需要几分钟。
+5. **核对结果**：右下角显示「资产同步：已完成」后，在资产栏左侧点选「新手实例库配套资产」，右上角显示 `39 / … 个资产`，环境就准备好了。
+
+<div class="orca-step-shots orca-step-shots-3 orca-step-shots-1610">
+  <div class="orca-step-card">
+    <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">点「资产 → 同步资产」</span></div>
+    <img src="_static/media/steps/op-sync-2.jpg" alt="在资产下拉菜单点击同步资产" loading="lazy">
+  </div>
+  <div class="orca-step-card">
+    <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">等待资产包下载完成</span></div>
+    <img src="_static/media/steps/op-sync-3.jpg" alt="资产包同步窗口显示新手实例库配套资产已是最新" loading="lazy">
+  </div>
+  <div class="orca-step-card">
+    <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">右下角显示已完成</span></div>
+    <img src="_static/media/steps/op-sync-4.jpg" alt="资产栏加载出新资产，右下角显示资产同步已完成" loading="lazy">
+  </div>
+</div>
+
+### 3.3 以后每次启动
+
+软件只需安装一次。以后打开终端，进入课程仓库再启动：
+
+```bash
+cd Xbotics-ORCA-Course
+uv run orcalab
+```
+
+`Xbotics-ORCA-Course` 就是各课所说的 **课程仓库根目录**，教程里的命令都在这里运行：
+
+- `level-01/`：课程自带的场景、脚本与三维资产，按原样使用。
+- `my-works/`：自己保存的场景与作品，提交作品时也从这里打包。
+
+ORCA Lab 运行期间会一直占用启动它的终端；需要再运行 Python 脚本时，另开一个终端并进入同一个文件夹。
+
+环境准备好以后，先用 [10 分钟 Quick Start](quickstart.md) 跑通第一个场景，再进入 [入门 01：物理仿真基础操作](level-1/01-physics-basics.md)。
 
 ## 4. 常见问题
+
+:::{dropdown} 终端提示找不到 uv 命令
+:icon: question
+- **原因**：uv 刚装好，当前终端还没有读到它的安装路径。
+- **处理**：Ubuntu 运行 `source "$HOME/.local/bin/env"`；Windows 关闭并重新打开 PowerShell，再进入课程仓库继续执行。
+:::
+
+:::{dropdown} uv sync 下载很慢或中途断开
+:icon: question
+- **原因**：ORCA Lab 与 OrcaGym 从松应官方源 `pypi.orca3d.cn` 下载，其余依赖来自 PyPI，耗时取决于网络。
+- **处理**：重新运行 `uv sync`，已经下载好的包不会重复下载。
+:::
 
 :::{dropdown} 启动 ORCA Lab 后视口黑屏或闪退
 :icon: question

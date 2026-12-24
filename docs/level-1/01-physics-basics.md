@@ -1,6 +1,6 @@
 # 入门 01：物理仿真基础操作
 
-本课面向物理仿真入门学员，具备基础电脑操作即可起步，预计学时约 60 分钟（不含软件安装）。全程在 **ORCA Lab** 界面中完成，不需要写代码：你会搭出一条滚球撞骨牌赛道，再用三组对照实验看清碰撞体、重量与摩擦怎样改变仿真结果。
+本课面向物理仿真入门学员，具备基础电脑操作即可起步，预计学时约 60 分钟（不含软件安装与第 4 节作品）。全程在 **ORCA Lab** 界面中完成，不需要写代码：你会搭出一条滚球撞骨牌赛道，再用三组对照实验看清碰撞体、重量与摩擦怎样改变仿真结果。
 
 ## 1. 课程概览
 
@@ -14,16 +14,16 @@
   <div class="orca-spec-item">
     <strong>学习成果</strong>
     <ul>
-      <li>在本地运行 ORCA Lab，同步 39 个免费云端资产</li>
-      <li>完成 12 块直排与 16 块转弯骨牌赛道及录屏</li>
-      <li>掌握步长、碰撞体、重量与摩擦 4 项物理参数的作用</li>
+      <li>在 ORCA Lab 中搭出 12 块直排骨牌赛道，会运行、复位与保存</li>
+      <li>说得清步长、碰撞体、重量与摩擦 4 项物理参数各起什么作用</li>
+      <li>本课作品：16 块骨牌转弯赛道、低摩擦对照场景与录屏（<a href="#submit-l1-01">提交清单</a>）</li>
     </ul>
   </div>
   <div class="orca-spec-item">
     <strong>先决条件（Ubuntu / Windows 通用）</strong>
     <ul>
       <li>电脑配置符合 <a href="../setup.html">环境安装</a> 的硬件分档，无需机器人与编程经验</li>
-      <li>已按环境安装完成账号注册、资产订阅、<code>uv sync</code> 与首次启动</li>
+      <li>已按环境安装完成账号注册、资产订阅、<code>uv sync</code>、首次启动与资产同步</li>
       <li>已有仿真操作经验可直接进入 <a href="02-script-control.html">入门 02</a></li>
     </ul>
   </div>
@@ -114,32 +114,32 @@ $$
     <polygon points="461,114 468,103 471,117" fill="#ea580c"/>
     <text x="514" y="122" font-size="14" font-weight="700" fill="#ea580c">支撑力 <tspan font-family="Times New Roman, STIXGeneral, serif" font-style="italic">N</tspan></text>
     <text x="460" y="210" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b">决定是否阻挡与接触受力</text>
-    <text x="460" y="234" text-anchor="middle" font-size="13" fill="#526071">碰撞开关由 contype 控制</text>
+    <text x="460" y="234" text-anchor="middle" font-size="13" fill="#526071">碰撞开关：contype 与 conaffinity</text>
     <rect x="626" y="12" width="284" height="254" rx="10" fill="#f8fafc" stroke="#dce4ef" stroke-width="1.4"/>
     <text x="768" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#204f85">③ 开启 vs 关闭碰撞体</text>
     <polygon points="650,136 786,136 650,104" fill="#dbeafe" stroke="#204f85" stroke-width="1.4"/>
     <circle cx="714" cy="95" r="22" fill="url(#ballGrad1)"/>
     <circle cx="714" cy="95" r="24" fill="none" stroke="#0f9d58" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="796" y="92" font-size="13" font-weight="700" fill="#0f9d58">contype = 1</text>
+    <text x="796" y="92" font-size="13" font-weight="700" fill="#0f9d58">两项均为 1</text>
     <text x="796" y="114" font-size="13" fill="#334155">沿坡正常滚动</text>
     <line x1="646" y1="154" x2="890" y2="154" stroke="#dce4ef" stroke-width="1.2" stroke-dasharray="4 4"/>
     <polygon points="650,228 786,228 650,196" fill="#dbeafe" stroke="#204f85" stroke-width="1.4"/>
     <circle cx="714" cy="214" r="22" fill="url(#ballGrad1)" opacity="0.82"/>
     <line x1="714" y1="178" x2="714" y2="246" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3"/>
     <polygon points="709,241 714,252 719,241" fill="#ea580c"/>
-    <text x="796" y="200" font-size="13" font-weight="700" fill="#c2410c">contype = 0</text>
-    <text x="796" y="222" font-size="13" fill="#334155">外观仍在，但</text>
-    <text x="796" y="242" font-size="13" fill="#334155">直接穿坡下落</text>
+    <text x="796" y="200" font-size="13" font-weight="700" fill="#c2410c">两项均为 0</text>
+    <text x="796" y="222" font-size="13" fill="#334155">坡面仍可见，</text>
+    <text x="796" y="242" font-size="13" fill="#334155">小球穿坡下落</text>
   </svg>
 </div>
 
-两个物体看上去已经碰到却互相穿过，通常就是其中一个缺少碰撞体，或者碰撞开关被关闭。在 ORCA Lab 里，这个开关是碰撞体属性中的 `contype`，第 3.5 节会把它改成 `0` 来观察效果。
+两个物体看上去已经碰到却互相穿过，通常是其中一个缺少碰撞体，或者碰撞开关被关闭。在 ORCA Lab 里，碰撞开关由碰撞体属性中的 `contype` 与 `conaffinity` 两项组成，默认都是 `1`；把一个物体的两项都改为 `0`，它就不再与任何物体碰撞。第 3.5 节用斜坡来观察这个效果。
 
-### 2.3 骨牌连锁倒下的三个条件：间距、能量与摩擦
+### 2.3 骨牌连锁倒下的三个条件
 
 本课的骨牌高 $H = 0.36\ \mathrm{m}$、厚 $t = 0.06\ \mathrm{m}$，相邻中心距 $d = 0.2\ \mathrm{m}$。要让一整排依次倒下，需要同时满足三个条件。
 
-**条件一：间距小于骨牌高度，前一块才能碰到后一块**
+**条件一：间距小于骨牌高度，才能碰到后一块**
 
 <div class="orca-split-geom">
   <svg viewBox="0 0 560 404" role="img" aria-label="骨牌倾倒几何条件：中心距 d 等于 0.2 m、净间隙 0.14 m、撞击高度 0.33 m">
@@ -190,23 +190,30 @@ $$
 骨牌翻倒之前，重心要先升到支撑边的正上方，升高的距离为：
 
 $$
-\Delta h = \frac{1}{2}\left(\sqrt{H^2 + t^2} - H\right) = \frac{1}{2}\left(\sqrt{0.36^2 + 0.06^2} - 0.36\right) \approx 0.0025\ \mathrm{m}
+\begin{aligned}
+\Delta h &= \frac{1}{2}\left(\sqrt{H^2 + t^2} - H\right) \\
+&= \frac{1}{2}\left(\sqrt{0.36^2 + 0.06^2} - 0.36\right) \\
+&\approx 0.0025\ \mathrm{m}
+\end{aligned}
 $$
 
 把骨牌密度调到 `5000` 后，每块重 $6.48\ \mathrm{kg}$，推倒它至少需要：
 
 $$
-E_{\min} = m g\,\Delta h \approx 6.48 \times 9.8 \times 0.0025 \approx 0.16\ \mathrm{J}
+\begin{aligned}
+E_{\min} &= m g\,\Delta h \\
+&\approx 6.48 \times 9.8 \times 0.0025 \approx 0.16\ \mathrm{J}
+\end{aligned}
 $$
 
 小球从 $0.28\ \mathrm{m}$ 高处滚下，能带来的能量由它的重量决定：
 
-| 小球重量 | 滚到坡底的能量 | 与 $0.16\ \mathrm{J}$ 相比 | 结果 |
-| --- | --- | --- | --- |
-| $1.41\ \mathrm{kg}$（默认） | $3.9\ \mathrm{J}$ | 大于 | 推倒全部骨牌 |
-| $0.028\ \mathrm{kg}$（`density` 改为 `2`） | $0.077\ \mathrm{J}$ | 小于 | 撞上后弹回 |
+| 小球重量 | 滚到坡底的能量 | 结果 |
+| --- | --- | --- |
+| $1.41\ \mathrm{kg}$（默认） | $3.9\ \mathrm{J} > 0.16\ \mathrm{J}$ | 推倒全部骨牌 |
+| $0.028\ \mathrm{kg}$（`density` 改为 `2`） | $0.077\ \mathrm{J} < 0.16\ \mathrm{J}$ | 撞上后弹回 |
 
-**条件三：底部摩擦足够大，骨牌先翻倒而不是先滑走**
+**条件三：底部摩擦足够大，骨牌翻倒而不滑走**
 
 <div class="orca-split-geom">
   <svg viewBox="0 0 560 350" role="img" aria-label="骨牌底部静摩擦与倾倒力矩受力分析示意图">
@@ -253,7 +260,7 @@ $$
 
 | 能力 | 本课怎么用 | 作用 |
 | --- | --- | --- |
-| **物理参数直接编辑** | 在属性栏展开碰撞体，修改 `density`、`contype`、`Friction x` | 每次只改一项，运行后直接看到它对结果的影响 |
+| **物理参数直接编辑** | 在属性栏展开碰撞体，修改密度、碰撞开关与摩擦系数 | 每次只改一项，运行后直接看到它对结果的影响 |
 | **场景保存与复现** | 场景配置保存为 `.json` 文件，停止仿真即回到初始状态 | 同一场景可以反复运行，也可以发给他人对照验证 |
 | **云端 Sim-Ready 资产库** | 订阅并同步 39 个基础资产，拖入即带完整碰撞体与物理属性 | 无需手工补画碰撞体，直接搭建并参与物理计算 |
 
@@ -266,9 +273,9 @@ $$
 
 ## 3. 动手实践
 
-操作顺序：同步资产 → 摆放坡道、小球与首块骨牌 → 载入 12 块完整赛道并运行 → 逐项修改物理参数，完成三组对照实验。
+操作顺序：确认资产已同步 → 摆放坡道、小球与首块骨牌 → 载入 12 块完整赛道并运行 → 逐项修改物理参数，完成三组对照实验。
 
-### 3.1 认识界面区域并同步免费资产
+### 3.1 认识界面，确认资产已同步
 
 打开 ORCA Lab 26.11.1，界面按操作环节分为三组：顶部负责工程管理与仿真启停，中左侧用于查看和选中场景物体，底部与右侧用于取用资产和调节物理参数（下列序号对应图上标注）：
 
@@ -294,7 +301,9 @@ $$
   </div>
 </div>
 
-在网页上免费订阅云端资产包「新手实例库配套资产」（约 737 MB，首次同步需几分钟），再同步到 ORCA Lab，就能得到斜坡、小球和骨牌等 39 个基础资产：
+视口里的镜头用鼠标右键控制：按住右键拖动可以转动视角，同时按 `W/A/S/D` 前后左右移动，按 `E/Q` 升高或降低镜头。找不到某个物体时，在大纲里点选它再按 `Z`，镜头就会对准它。
+
+本课用到的斜坡、小球和骨牌都来自云端资产包「新手实例库配套资产」。在资产栏左侧点选这个分类，右上角显示 `39 / … 个资产`，说明 39 个资产已经同步，可以直接进入第 3.2 节。分类里没有它或数量不足时，先在网页上免费订阅，再同步到本地（约 737 MB，首次同步需几分钟）：
 
 ::::{tab-set}
 
@@ -397,20 +406,20 @@ $$
 </div>
 
 <div class="orca-spec-strip">
-  <div class="orca-spec-item"><strong>小球</strong>半径 \(r = 0.15\ \mathrm{m}\) · 重 \(1.41\ \mathrm{kg}\)</div>
-  <div class="orca-spec-item"><strong>坡道</strong>坡顶高 \(0.28\ \mathrm{m}\) · 缩放 \(0.03\)</div>
-  <div class="orca-spec-item"><strong>12 块骨牌</strong>高 \(H = 0.36\ \mathrm{m}\) · 厚 \(t = 0.06\ \mathrm{m}\) · 间距 \(d = 0.2\ \mathrm{m}\)</div>
+  <div class="orca-spec-item"><strong>小球</strong>半径 \(r = 0.15\ \mathrm{m}\)<br>重 \(1.41\ \mathrm{kg}\)</div>
+  <div class="orca-spec-item"><strong>坡道</strong>小球松手处坡面高 \(0.28\ \mathrm{m}\)<br>缩放 \(0.03\)</div>
+  <div class="orca-spec-item"><strong>12 块骨牌</strong>高 \(H = 0.36\ \mathrm{m}\) · 厚 \(t = 0.06\ \mathrm{m}\)<br>间距 \(d = 0.2\ \mathrm{m}\)</div>
 </div>
 
-ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、$z$ 轴垂直向上（例如 $z = 0.43$ 表示物体中心离地面 $43\ \mathrm{cm}$）。从底部资产栏把物体依次拖入视口，在右侧 **属性 → 变换** 中填入下表数值：
+ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、$z$ 轴垂直向上（例如 $z = 0.43$ 表示物体中心离地面 $43\ \mathrm{cm}$）。从底部资产栏把物体依次拖入视口，在右侧 **属性 → 变换** 中填写下表的数值，括号里依次是 $x$、$y$、$z$ 三格，每格填完按 `Enter`：
 
-| 物体 | 资产栏搜索与选取 | 统一缩放 | 旋转（$x, y, z$） | 位置（$x, y, z$） |
+| 物体 | 在资产栏搜索 | `uniformScale` | `Rotate` | `Translate` |
 | --- | --- | --- | --- | --- |
-| **坡道** | 搜「坡度」选第 5 个「平滑坡度障碍物」（`smooth_slope`） | `0.03` | `(0, 0, 180°)` | `(1.16, -0.9, 0)` |
-| **小球** | 搜 `sphere` 选 `sphere_usda` | `1.0` | `(0, 0, 0)` | `(-1.35, 0, 0.43)` |
-| **首块骨牌** | 搜「长方体」选浅蓝色长方体块 | `0.3` | `(0, -90°, 0)` | `(0.66, 0, 0.181)` |
+| **坡道** | `terrain_slope_10`，显示名「平滑坡度障碍物」 | `0.03` | `(0, 0, 180)` | `(1.16, -0.9, 0)` |
+| **小球** | `sphere`，选 `sphere_usda` | `1.0` | `(0, 0, 0)` | `(-1.35, 0, 0.43)` |
+| **首块骨牌** | 「长方体」，选「浅蓝色长方体块」 | `0.3` | `(0, -90, 0)` | `(0.66, 0, 0.181)` |
 
-三个物体的分步操作如下：
+坡道原始长度约 63 m，刚拖进来时视口里往往看不出它在哪里；在大纲中选中 `smooth_slope_obstacle_1`，把 `uniformScale` 改为 `0.03`，它就缩到赛道的尺寸。资产栏的缩略图有时是一块纯色，以名称为准。三个物体的分步操作如下：
 
 ::::{tab-set}
 
@@ -429,20 +438,20 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
       </video>
     </div>
     <div class="orca-step-bar">
-      <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>搜索「坡度」</button>
-      <button type="button" class="orca-step-btn" data-t="9.8"><span>2</span>拖入视口选中</button>
-      <button type="button" class="orca-step-btn" data-t="14.2"><span>3</span>缩放改 0.03</button>
-      <button type="button" class="orca-step-btn" data-t="23.0"><span>4</span>旋 180° 设位置</button>
+      <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>搜索坡道资产</button>
+      <button type="button" class="orca-step-btn" data-t="3.5"><span>2</span>拖入视口选中</button>
+      <button type="button" class="orca-step-btn" data-t="11.9"><span>3</span>缩放改 0.03</button>
+      <button type="button" class="orca-step-btn" data-t="15.4"><span>4</span>旋 180° 设位置</button>
     </div>
   </div>
   <div class="orca-pane-image" hidden>
     <div class="orca-step-shots orca-step-shots-1610">
       <div class="orca-step-card">
-        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">搜索「坡度」，选第 5 个平滑坡度障碍物</span></div>
-        <img src="../_static/media/steps/op-slope-1.jpg" alt="在资产栏搜索坡度并定位第 5 个平滑坡度障碍物" loading="lazy">
+        <div class="orca-step-head"><span class="orca-step-num">1</span><span class="orca-step-title">搜索 <code>terrain_slope_10</code> 找到坡道</span></div>
+        <img src="../_static/media/steps/op-slope-1.jpg" alt="在资产栏搜索 terrain_slope_10，唯一结果是平滑坡度障碍物" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">拖入视口，大纲选中斜坡物体</span></div>
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">拖入视口，在大纲中选中坡道</span></div>
         <img src="../_static/media/steps/op-slope-2.jpg" alt="将斜坡拖入视口并在左侧大纲选中 smooth_slope_obstacle_1" loading="lazy">
       </div>
       <div class="orca-step-card">
@@ -450,7 +459,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
         <img src="../_static/media/steps/op-slope-3.jpg" alt="在右侧属性栏将 uniformScale 改为 0.03" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title"><code>Rotate z = 180°</code>，位置 <code>(1.16, -0.9, 0)</code></span></div>
+        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title"><code>Rotate z = 180</code>，位置 <code>(1.16, -0.9, 0)</code></span></div>
         <img src="../_static/media/steps/op-slope-4.jpg" alt="在属性栏设置旋转角度与坐标位置完成斜坡摆放" loading="lazy">
       </div>
     </div>
@@ -515,7 +524,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
       <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>搜索「长方体」</button>
       <button type="button" class="orca-step-btn" data-t="10.5"><span>2</span>拖入视口选中</button>
       <button type="button" class="orca-step-btn" data-t="16.5"><span>3</span>缩放改 0.3</button>
-      <button type="button" class="orca-step-btn" data-t="21.8"><span>4</span>绕 y 旋 -90°</button>
+      <button type="button" class="orca-step-btn" data-t="21.8"><span>4</span>旋 -90° 设位置</button>
     </div>
   </div>
   <div class="orca-pane-image" hidden>
@@ -533,8 +542,8 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
         <img src="../_static/media/steps/op-domino-3.jpg" alt="属性栏将长方体块统一缩放改为 0.3" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title">设 <code>Rotate y = -90°</code> 将其竖立</span></div>
-        <img src="../_static/media/steps/op-domino-4.jpg" alt="绕 y 轴旋转 -90 度将长方体块竖立成骨牌" loading="lazy">
+        <div class="orca-step-head"><span class="orca-step-num">4</span><span class="orca-step-title"><code>Rotate y = -90</code>，位置 <code>(0.66, 0, 0.181)</code></span></div>
+        <img src="../_static/media/steps/op-domino-4.jpg" alt="绕 y 轴旋转 -90 度并填写位置，长方体块竖立成骨牌" loading="lazy">
       </div>
     </div>
   </div>
@@ -543,11 +552,11 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ::::
 
-在视口中选中首块骨牌按 **`Ctrl+D`** 可以复制出更多骨牌并沿 $x$ 轴每隔 $0.2\ \mathrm{m}$ 依次排开（第 4 节搭建 16 块转弯赛道时就会用到这个快捷键）。为省去重复填表，下一节直接载入仓库备好的 12 块直排赛道继续做物理对照实验。
+其余 11 块骨牌沿 $x$ 轴每隔 $0.2\ \mathrm{m}$ 摆一块，填写方法与首块相同。下一节直接载入课程仓库里已经排好 12 块骨牌的赛道，继续做物理对照实验。
 
 ### 3.3 载入 12 块完整布局、运行与复位
 
-通过 **文件 → 打开布局** 载入仓库中排满 12 块骨牌的场景配置文件 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)（下方演示截图展示菜单位置，实际请选择仓库内的 `domino-scene.json`），再点击运行并选择 **`Empty Loop Simulation`**，点击停止即可回到初始状态：
+场景配置文件在 ORCA Lab 菜单里叫「布局」，扩展名是 `.json`。点击 **文件 → 打开布局**，选择课程仓库里的 [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)，载入排满 12 块骨牌的赛道。再点击运行，在弹窗中选择 **`Empty Loop Simulation`**，由 ORCA Lab 自己推进物理时钟；点击停止，全部物体回到初始位置：
 
 ::::{tab-set}
 
@@ -567,9 +576,9 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
     </div>
     <div class="orca-step-bar">
       <button type="button" class="orca-step-btn is-active" data-t="0"><span>1</span>文件 → 打开布局</button>
-      <button type="button" class="orca-step-btn" data-t="1.8"><span>2</span>选场景配置文件</button>
-      <button type="button" class="orca-step-btn" data-t="4.8"><span>3</span>弹窗确认切换</button>
-      <button type="button" class="orca-step-btn" data-t="8.8"><span>4</span>铺开 12 块赛道</button>
+      <button type="button" class="orca-step-btn" data-t="4.1"><span>2</span>选场景配置文件</button>
+      <button type="button" class="orca-step-btn" data-t="9.6"><span>3</span>弹窗确认切换</button>
+      <button type="button" class="orca-step-btn" data-t="13.4"><span>4</span>铺开 12 块赛道</button>
     </div>
   </div>
   <div class="orca-pane-image" hidden>
@@ -579,8 +588,8 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
         <img src="../_static/media/steps/op-layout-1.jpg" alt="点击顶部菜单文件再选打开布局" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">选中 12 块骨牌场景配置文件</span></div>
-        <img src="../_static/media/steps/op-layout-2.jpg" alt="在文件选择窗口中选中 12 块骨牌场景配置文件" loading="lazy">
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">选中 <code>domino-scene.json</code> 并打开</span></div>
+        <img src="../_static/media/steps/op-layout-2.jpg" alt="在文件选择窗口中选中 level-01/layouts/domino-scene.json 并打开" loading="lazy">
       </div>
       <div class="orca-step-card">
         <div class="orca-step-head"><span class="orca-step-num">3</span><span class="orca-step-title">弹窗点「放弃修改」确认切换</span></div>
@@ -641,17 +650,21 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ::::
 
-修改过的场景用 **文件 → 另存为**（`Ctrl+Shift+S`）保存成新的 `.json` 场景配置文件，之后通过 **文件 → 打开布局** 即可重新载入。
+要保留自己的修改，先停止仿真，再点击 **文件 → 另存为**。另存为窗口默认填着当前文件的名字，保存前把位置换到 [环境安装](../setup.md) 时新建的 `my-works/` 文件夹，并改成自己的文件名，例如 `my-works/my-domino.json`；课程自带的场景文件保持原样，后面几节还会反复用到。
 
 ### 3.4 认识属性栏中的物理参数
 
-选中物体后，属性栏默认只显示位置和大小。点击工具栏的 **递归显示**，再展开底部的 **碰撞体（Collider）**，就能找到三项核心物理参数：`contype`（碰撞开关）、`density`（密度）与 `Friction x`（静摩擦系数）。界面里未勾选固定质量时，`mass` 一栏默认显示 `1.000`，仿真器实际按碰撞体体积与 `density` 算出真实质量（例如小球默认 `density = 100` 对应 $1.41\ \mathrm{kg}$）。
+选中物体后，属性栏默认只显示位置和大小。点击工具栏最右侧两张重叠方块的图标 **递归显示**，再展开属性栏底部的 **碰撞体**，就能找到本课要修改的三组物理参数：
 
-下面两个演示分别展示如何定位密度与摩擦参数（其中「② 定位摩擦 Friction x」以第 3.7 节载入的 `domino-ice-scene.json` 为例；先浏览操作位置，第 3.5–3.7 节再按顺序逐组实操）：
+- **`density`（密度）**：密度乘以碰撞体体积就是质量，例如小球默认 `density = 100`，对应 $1.41\ \mathrm{kg}$。`mass` 一栏显示的 `1.000` 只在勾选 `fixedMass` 后才生效。
+- **`contype` 与 `conaffinity`（碰撞开关）**：两项默认都是 `1`，都改为 `0` 后物体不再参与碰撞。
+- **`Friction x`（摩擦系数）**：骨牌默认为 `0.5`。
+
+下面两段演示指出这些参数在界面里的位置，第二段用的是第 3.7 节的 `domino-ice-scene.json`：
 
 ::::{tab-set}
 
-:::{tab-item} ① 定位 density / contype
+:::{tab-item} ① 找到密度与碰撞开关
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
@@ -679,15 +692,15 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
         <img src="../_static/media/props-step1.png" alt="点击顶部工具栏递归显示并展开底部碰撞体" loading="lazy">
       </div>
       <div class="orca-step-card">
-        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">修改 <code>density</code>、<code>contype</code> 与 <code>Friction x</code></span></div>
-        <img src="../_static/media/props-step2.png" alt="高亮标出密度、碰撞开关与摩擦系数第一项" loading="lazy">
+        <div class="orca-step-head"><span class="orca-step-num">2</span><span class="orca-step-title">找到密度、碰撞开关与摩擦系数三组参数</span></div>
+        <img src="../_static/media/props-step2.png" alt="碰撞体中依次标出 density、conaffinity 与 contype、Friction x" loading="lazy">
       </div>
     </div>
   </div>
 </div>
 :::
 
-:::{tab-item} ② 定位摩擦 Friction x
+:::{tab-item} ② 找到摩擦系数
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
@@ -730,7 +743,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ### 3.5 对照实验一：关闭碰撞体
 
-在 `domino-scene.json` 中先停止仿真，选中小球并把碰撞体中的 `contype` 改为 `0` 后运行。小球仍然显示在画面里，但会直接穿过斜坡落下。观察完成后，停止仿真并将 `contype` 恢复为默认值 `1`（或重新载入 `domino-scene.json`），再做下一组实验。
+回到 `domino-scene.json`，确认仿真已经停止。选中斜坡 `slope`，把碰撞体中的 `contype` 和 `conaffinity` 都改为 `0`，再点击运行。坡面仍然显示在画面里，小球却直接穿过它落到地面，只从坡面上露出球顶：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
@@ -740,20 +753,27 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
     </video>
   </div>
   <div class="orca-compare-item">
-    <div class="orca-compare-head">关闭碰撞（<code>contype = 0</code>）｜小球穿坡下落</div>
+    <div class="orca-compare-head">斜坡两项改为 <code>0</code>｜小球穿坡落地</div>
     <video controls muted loop playsinline preload="metadata" poster="../_static/media/no-collision-poster.jpg">
       <source src="../_static/media/no-collision.mp4" type="video/mp4">
     </video>
   </div>
 </div>
 
+判断两个物体会不会碰撞时，仿真器拿一方的 `contype` 与另一方的 `conaffinity` 配对，两种配对里只要有一种两边都是 `1`，就按接触处理。只把斜坡的其中一项改为 `0`，另一种配对仍然成立，碰撞就还在，所以两项要一起改。观察完成后停止仿真，把两项都改回 `1`，或者重新打开 `domino-scene.json`，再做下一组实验。
+
 ### 3.6 对照实验二：改变小球重量
 
-确认小球已恢复默认参数（`contype = 1`、`density = 100`），把第一块骨牌 `domino_01` 的 `density` 改为 `5000`（重 $6.48\ \mathrm{kg}$），先用默认小球运行一次；停止后再把小球的 `density` 改为 `2`（重量由 $1.41\ \mathrm{kg}$ 降到 $0.028\ \mathrm{kg}$）重新运行。两次结果与第 2.3 节算出的能量条件一致：
+在 `domino-scene.json` 中按顺序修改两个物体，每次修改前先停止仿真：
+
+1. 选中第一块骨牌 `domino_01`，把 `density` 由 `50` 改为 `5000`，它变成 $6.48\ \mathrm{kg}$ 的重骨牌；保持小球不变，运行一次。
+2. 选中小球 `ball`，把 `density` 由 `100` 改为 `2`，重量从 $1.41\ \mathrm{kg}$ 降到 $0.028\ \mathrm{kg}$，再运行一次。
+
+两次结果与第 2.3 节算出的能量条件一致：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
-    <div class="orca-compare-head">\(1.41\ \mathrm{kg}\) 默认球（\(3.9\ \mathrm{J} \ge 0.16\ \mathrm{J}\)）｜推倒全部骨牌</div>
+    <div class="orca-compare-head">\(1.41\ \mathrm{kg}\) 默认球（\(3.9\ \mathrm{J} > 0.16\ \mathrm{J}\)）｜推倒全部骨牌</div>
     <video controls muted loop playsinline preload="metadata" poster="../_static/media/mass-heavy-ball-poster.jpg">
       <source src="../_static/media/mass-heavy-ball.mp4" type="video/mp4">
     </video>
@@ -768,7 +788,12 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ### 3.7 对照实验三：降低地面摩擦
 
-两个物体接触时，仿真器默认取两者中较大的摩擦系数，因此要**同时把地板和骨牌的 `Friction x` 改为 `0.05`**。载入已铺设可编辑地板 `ice` 的 [`level-01/layouts/domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-ice-scene.json)，先以默认摩擦运行一次观察正常翻倒；停止仿真后，分别选中地板 `ice` 与 12 块骨牌，按第 3.4 节图②的方法将碰撞体的 `Friction x` 均改为 `0.05` 再运行。摩擦系数低于临界值 $0.2$ 后，整排骨牌一起向前滑动：
+两个物体接触时，仿真器默认取两者中较大的摩擦系数，因此要**同时把地板和骨牌的 `Friction x` 改为 `0.05`**。场景自带的棋盘格地面不在大纲里，不能修改摩擦，[`level-01/layouts/domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-ice-scene.json) 因此在骨牌下面多铺了一块可以编辑的地板 `ice`：
+
+1. 打开 `domino-ice-scene.json`，先用默认摩擦运行一次，骨牌依次翻倒，然后停止仿真。
+2. 选中地板 `ice`，把 `Friction x` 改为 `0.05`；再从 `domino_01` 到 `domino_12` 逐块做同样的修改，连同地板一共改 13 处。
+3. 按住右键加 `S` 把镜头拉远，直到能看到地板 `ice` 的右边缘，再另存为 `my-works/low-friction.json`。镜头位置会随场景一起保存，第 4 节整理作品时会用到这个文件。
+4. 再运行一次。摩擦系数低于临界值 $0.2$，小球撞上后，整排骨牌站着向前滑动约 2 秒；最前面的骨牌滑出地板、踩到摩擦更大的棋盘格地面，才开始倒下：
 
 <div class="orca-compare">
   <div class="orca-compare-item">
@@ -793,48 +818,82 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 ## 4. 实践挑战
 
+第一档用来自查，逐项做到即可，不用交文件；第二档是本课作品，完成后按 {ref}`第 4.2 节的提交清单 <submit-l1-01>` 打包提交。
+
+### 4.1 两档任务
+
 <div class="orca-challenge-grid">
   <div class="orca-tier orca-tier-basic">
-    <span class="orca-kicker">第一档 · 基础复现</span>
+    <span class="orca-kicker">第一档 · 基础复现<span class="orca-status-tag">自查，不用提交</span></span>
     <h3>跑通直排赛道与三组对照</h3>
-    <ul>
-      <li>订阅并同步「新手实例库配套资产」，资产栏能看到 39 个资产</li>
-      <li>按参数表摆好坡道、小球和首块骨牌</li>
-      <li>载入 <code>domino-scene.json</code> 并运行，12 块骨牌全部倒下</li>
-      <li>点击停止，小球与骨牌回到初始位置</li>
-      <li>小球 <code>contype</code> 改为 <code>0</code>，看到小球穿过斜坡</li>
-      <li>恢复默认后，把 <code>domino_01</code> 密度改为 <code>5000</code>、小球密度改为 <code>2</code>，看到小球弹回</li>
-      <li>载入 <code>domino-ice-scene.json</code>，将地板与骨牌的 <code>Friction x</code> 同改为 <code>0.05</code> 后运行，看到整排骨牌打滑</li>
-      <li>用「另存为」保存一份自己的场景配置文件</li>
+    <ul class="orca-checklist">
+      <li>资产栏的「新手实例库配套资产」分类下有 39 个资产（3.1）</li>
+      <li>按参数表摆好坡道、小球和首块骨牌（3.2）</li>
+      <li>打开 <code>domino-scene.json</code> 并运行，12 块骨牌全部倒下（3.3）</li>
+      <li>点击停止，小球与骨牌回到初始位置（3.3）</li>
+      <li>斜坡的两项碰撞开关都改为 <code>0</code>，看到小球穿过坡面（3.5）</li>
+      <li><code>domino_01</code> 密度改为 <code>5000</code>、小球密度改为 <code>2</code>，看到小球撞上后弹回（3.6）</li>
+      <li>13 处 <code>Friction x</code> 都改为 <code>0.05</code>，看到整排骨牌站着向前滑动，另存为 <code>low-friction.json</code>（3.7）</li>
     </ul>
   </div>
   <div class="orca-tier orca-tier-adv">
-    <span class="orca-kicker">第二档 · 独立实践</span>
+    <span class="orca-kicker">第二档 · 独立实践<span class="orca-status-tag orca-status-tag-submit">本课作品，需要提交</span></span>
     <h3>16 块骨牌 90° 转弯，一次全倒</h3>
-    <p>把直排赛道改成「直排 5 块 + 圆弧段 6 块 + 直排 5 块」（完成效果见本课开头演示）。圆弧半径 \(R = 0.8\ \mathrm{m}\)，圆弧段 6 块每块比前一块多绕 \(z\) 轴旋转 \(15^\circ\)，相邻中心距约 \(0.209\ \mathrm{m}\)。选中骨牌按 <code>Ctrl+D</code> 复制后逐块调整坐标，也可对照参考布局 <a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-turn-scene.json"><code>domino-turn-scene.json</code></a>。</p>
-    <p><strong>完成作品包含</strong></p>
-    <ul>
-      <li>转弯赛道场景配置文件，默认摩擦下一次推倒全部 16 块骨牌</li>
-      <li>地板与骨牌摩擦同降至 \(\mu = 0.05\) 的对照场景，复现整排打滑</li>
-      <li>一段包含上述两次运行的短录屏</li>
-    </ul>
+    <p>把直排赛道改成「直排 5 块 + 圆弧段 6 块 + 直排 5 块」，完成效果就是本课开头的演示。圆弧半径 \(R = 0.8\ \mathrm{m}\)，圆弧段每块比前一块多转 \(15^\circ\)，相邻中心距是 \(2R\sin 7.5^\circ \approx 0.209\ \mathrm{m}\)，小于骨牌高度 \(0.36\ \mathrm{m}\)，前一块倒下时够得着后一块。</p>
+    <ol>
+      <li><strong>建文件夹</strong>：在 <code>my-works/</code> 下新建 <code>L1-01-turn-track-昵称</code>，里面再建一个 <code>layouts</code> 文件夹。</li>
+      <li><strong>另存场景</strong>：打开 <code>level-01/layouts/domino-scene.json</code>，另存为作品文件夹里的 <code>layouts/turn-track.json</code>。</li>
+      <li><strong>改 7 块</strong>：<code>domino_01</code>–<code>domino_05</code> 保持不动，<code>domino_06</code>–<code>domino_12</code> 按下面的坐标表修改。</li>
+      <li><strong>补 4 块</strong>：选中 <code>domino_12</code>，按 4 次 <code>Ctrl+D</code> 复制出 <code>domino_13</code>–<code>domino_16</code>，同样按坐标表逐块填写。</li>
+      <li><strong>保存并运行</strong>：按 <code>Ctrl+S</code> 保存，用 <code>Empty Loop Simulation</code> 运行，16 块骨牌一次全部倒下。</li>
+      <li><strong>放入对照场景</strong>：把第 3.7 节保存的 <code>my-works/low-friction.json</code> 复制到作品文件夹的 <code>layouts</code> 里。</li>
+    </ol>
   </div>
 </div>
 
-:::{dropdown} 参考数值：圆弧段 6 块骨牌（domino_06–11）位置与旋转角
-:icon: table
+第 6–16 块骨牌的坐标如下，每块的 `Translate z` 都填 `0.181`，`uniformScale` 都填 `0.3`。用 `Ctrl+D` 复制出的 4 块会落在原块旁边，`uniformScale` 和 `Rotate` 恢复成 `1` 和 `0`，这两项也要重新填写。
 
-| 骨牌编号 | 位置 $(x, y, z)$（单位：m） | ORCA Lab 属性栏旋转（$x, y, z$） |
+<div class="orca-compact">
+
+| 骨牌 | Translate x | Translate y | Rotate <span class="orca-nowrap">(x, y, z)</span> |
+| --- | --- | --- | --- |
+| `domino_06` | `1.666` | `0.035` | `(90, -75, 90)` |
+| `domino_07` | `1.856` | `0.122` | `(90, -60, 90)` |
+| `domino_08` | `2.017` | `0.256` | `(90, -45, 90)` |
+| `domino_09` | `2.138` | `0.426` | `(90, -30, 90)` |
+| `domino_10` | `2.211` | `0.622` | `(90, -15, 90)` |
+| `domino_11` | `2.230` | `0.830` | `(90, 0, 90)` |
+| `domino_12` | `2.230` | `1.030` | `(90, 0, 90)` |
+| `domino_13` | `2.230` | `1.230` | `(90, 0, 90)` |
+| `domino_14` | `2.230` | `1.430` | `(90, 0, 90)` |
+| `domino_15` | `2.230` | `1.630` | `(90, 0, 90)` |
+| `domino_16` | `2.230` | `1.830` | `(90, 0, 90)` |
+
+</div>
+
+以 `domino_06` 为例，填好后的属性栏和整条赛道如下。摆完后可以与课程的参考布局 [`domino-turn-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-turn-scene.json) 对照：
+
+<div class="orca-fig">
+  <img src="../_static/media/steps/l1-turn-1.jpg" alt="选中 domino_06，属性栏中 Translate 为 1.666、0.035、0.181，Rotate 为 90、-75、90，uniformScale 为 0.3，视口中 16 块骨牌排成 90 度转弯" loading="lazy">
+</div>
+
+(submit-l1-01)=
+### 4.2 提交清单
+
+作品文件夹里放齐下面 4 个文件，再把整个文件夹压缩成同名的 `.zip`。例如昵称是 `alex`，交的就是 `L1-01-turn-track-alex.zip`：
+
+<div class="orca-submit">
+
+| 文件 | 放什么 | 合格标准 |
 | --- | --- | --- |
-| `domino_06` | `(1.666, 0.035, 0.180)` | `(15°, -90°, 0°)` |
-| `domino_07` | `(1.856, 0.122, 0.180)` | `(30°, -90°, 0°)` |
-| `domino_08` | `(2.017, 0.256, 0.180)` | `(45°, -90°, 0°)` |
-| `domino_09` | `(2.138, 0.426, 0.180)` | `(60°, -90°, 0°)` |
-| `domino_10` | `(2.211, 0.622, 0.180)` | `(75°, -90°, 0°)` |
-| `domino_11` | `(2.230, 0.830, 0.180)` | `(90°, -90°, 0°)` |
+| `layouts/turn-track.json` | 第二档完成的 16 块骨牌转弯赛道 | 打开后用 `Empty Loop Simulation` 运行，16 块骨牌一次全部倒下 |
+| `layouts/low-friction.json` | 第 3.7 节保存的低摩擦场景，从 `my-works/` 复制过来 | 地板 `ice` 与 12 块骨牌的 `Friction x` 都是 `0.05`，小球撞上后整排骨牌站着向前滑动，滑出地板边缘才倒下 |
+| `demo.mp4` 或 `demo.webm` | 一段录屏：运行 `turn-track.json`，停止后打开 `low-friction.json` 再运行一次 | 两次运行都从点击「运行」录到骨牌全部倒下，标题栏能看到场景文件名 |
+| `README.md` | 按 {ref}`README 模板 <readme-template>` 填写 | 写明电脑配置、两个场景的运行步骤、第一档自查结果和一条复盘 |
 
-后段直排 5 块（`domino_12–16`）保持旋转 `(90°, -90°, 0°)` 与 $x = 2.230\ \mathrm{m}$，$y$ 从 `1.030` 每次递增 `0.200` 至 `1.830`。
-:::
+</div>
+
+提交入口开课后在社区页开放。录屏与打包的具体操作见 {ref}`作品提交与评审 <submit>`。
 
 ## 5. 总结与拓展
 
@@ -873,11 +932,11 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 - [`level-01/layouts/domino-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-scene.json)：12 块直排骨牌赛道，入门 02 会用它做步长对照实验
 - [`level-01/layouts/domino-ice-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-ice-scene.json)：铺设可编辑地板的低摩擦实验场景
 - [`level-01/layouts/domino-turn-scene.json`](https://github.com/Xbotics-Embodied-AI-club/Xbotics-ORCA-Course/blob/main/level-01/layouts/domino-turn-scene.json)：16 块骨牌 90° 转弯赛道
-- 你自己保存的场景配置文件与录屏
+- 你的作品文件夹 `my-works/L1-01-turn-track-昵称/`：入门 02 的作品从其中的 `turn-track.json` 开始
 
 ### 5.3 下一课
 
-下一课 [入门 02：仿真程序与脚本控制](02-script-control.md) 会撤掉斜坡，用 Python 脚本和 **OrcaGym** 接口控制小球绕过障碍，再推倒同样的 12 块骨牌。如需查看四阶段共 12 课的完整路线与代表作品，请前往 {ref}`首页：课程体系 <course-system>` 或 [项目作品库](../projects.md)。
+下一课 [入门 02：仿真程序与脚本控制](02-script-control.md) 会撤掉斜坡，用 Python 脚本和 **OrcaGym** 接口控制小球绕过障碍，再推倒同样的 12 块骨牌。四个阶段共 12 课的完整路线与代表作品见 {ref}`首页：课程体系 <course-system>` 与 [项目作品库](../projects.md)。
 
 ## 6. 学习支持
 
@@ -890,33 +949,51 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{dropdown} 只改了骨牌摩擦到 0.05，骨牌依然翻倒不打滑
 :icon: question
 - **原因**：两物体接触默认取较大摩擦系数，地板还是默认高摩擦。
-- **处理**：载入铺设了可编辑地板的场景，将**地板与骨牌的 `Friction x` 同时改为 `0.05`**。
+- **处理**：打开铺设了可编辑地板的 `domino-ice-scene.json`，将**地板与骨牌的 `Friction x` 同时改为 `0.05`**。
 :::
 
 :::{dropdown} 属性栏里找不到 density 和 Friction
 :icon: question
 - **原因**：选中了物体顶层，还没有展开底部的碰撞体层级。
-- **处理**：点击顶部工具栏的 **递归显示** 图标展开子级列表，滚到底部点开 **碰撞体** 修改。
+- **处理**：点击工具栏最右侧的 **递归显示** 图标展开子级列表，滚到属性栏底部点开 **碰撞体** 修改。
+:::
+
+:::{dropdown} 改了密度或摩擦，运行结果却没有变化
+:icon: question
+- **原因**：修改时仿真还在运行，运行中的修改不会写回初始状态；或者输入数值后没有按 `Enter`。
+- **处理**：点击停止，重新填写并按 `Enter`，确认数值已经变化后再运行。
+:::
+
+:::{dropdown} 用 Ctrl+D 复制出的骨牌变成平躺的大块
+:icon: question
+- **原因**：复制出的物体不带原来的缩放和旋转，`uniformScale` 回到 `1`，`Rotate` 回到 `0`。
+- **处理**：把 `uniformScale` 填回 `0.3`，再按第 4.1 节的坐标表填写 `Rotate` 与 `Translate`。
 :::
 
 :::{dropdown} 转弯骨牌链在弯道中途断掉
 :icon: question
-- **原因**：相邻块偏转角过大（如达到 $30^\circ$）或间距大于骨牌高度 $H$。
-- **处理**：保持圆弧半径约 $0.8\ \mathrm{m}$、每块转角增量 $15^\circ$、相邻中心距约 $0.209\ \mathrm{m}$。
+- **原因**：某一块的 `Rotate` 或位置填错，骨牌侧着倒，或者离下一块太远。
+- **处理**：停止仿真后从断开处往前检查 2–3 块，`Rotate` 的三个数都要与坐标表一致；从上方俯视时，相邻两块应当只转过 $15^\circ$、间距均匀。
+:::
+
+:::{dropdown} 不小心覆盖了课程自带的场景文件
+:icon: question
+- **原因**：直接按 `Ctrl+S` 会保存到当前打开的文件。
+- **处理**：在课程仓库根目录运行 `git checkout -- level-01/layouts`，自带的场景文件会恢复原样，`my-works/` 里的文件不受影响。
 :::
 
 <div class="orca-community-cta">
   <span class="orca-kicker">ORCA Lab 开发者社区</span>
   <h3>完成挑战，加入 ORCA Lab 开发者社区</h3>
-  <p>完成本节实践后，可按社区规范整理作品，开课后统一提交并参与交流共创：</p>
+  <p>按提交清单整理好作品包，开课后在社区页统一提交：</p>
   <ul>
-    <li>整理仿真场景配置文件、脚本代码与演示录屏；</li>
+    <li>提交内容：<code>L1-01-turn-track-昵称.zip</code>，包含 2 份场景配置文件、1 段录屏和 1 份 <code>README.md</code>；</li>
     <li>在交流群与课程仓库 Issues 中交流仿真与排障问题；</li>
     <li>浏览更多官方示例与优秀开发者作品；</li>
     <li>参与后续技术挑战、高校仿真赛事与开源共创。</li>
   </ul>
   <div class="orca-actions">
-    <a class="orca-btn orca-btn-primary" href="../community.html#submit">查看提交规范（开课开放）</a>
+    <a class="orca-btn orca-btn-primary" href="../community.html#submit">作品提交与评审</a>
     <a class="orca-btn orca-btn-secondary" href="../projects.html">查看项目作品库</a>
     <a class="orca-btn orca-btn-secondary" href="../community.html#group">答疑与交流方式</a>
   </div>
