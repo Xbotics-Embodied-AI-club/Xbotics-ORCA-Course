@@ -55,22 +55,22 @@
   <div class="orca-card">
     <div class="orca-card-body">
       <span class="orca-kicker">问题 1 · 单位错位</span>
-      <span class="orca-card-title">厘米 / 毫米直出变巨物</span>
-      <p>CAD 常用毫米或厘米建模，按米制直接导入会放大 \(1000\times\) 或 \(100\times\)，把桌面道具拉成几十米柱体。</p>
+      <span class="orca-card-title">毫米直出变巨物</span>
+      <p>CAD 常用毫米或厘米建模，按米制直导会放大百倍至千倍。</p>
     </div>
   </div>
   <div class="orca-card">
     <div class="orca-card-body">
       <span class="orca-kicker">问题 2 · 缺少刚体</span>
-      <span class="orca-card-title">悬空静止不受重力</span>
-      <p>未声明 <code>PhysicsRigidBodyAPI</code> 与质量属性时，引擎把它当作静态背景，放高处也不会下落。</p>
+      <span class="orca-card-title">悬空静止不下落</span>
+      <p>缺少 <code>PhysicsRigidBodyAPI</code> 与质量定义时，物体不受重力。</p>
     </div>
   </div>
   <div class="orca-card">
     <div class="orca-card-body">
       <span class="orca-kicker">问题 3 · 缺少碰撞体</span>
-      <span class="orca-card-title">骨牌撞上直接穿模</span>
-      <p>没有 <code>PhysicsCollisionAPI</code> 或凸分解碰撞网格时，画面上看得见，骨牌撞来却直接穿过。</p>
+      <span class="orca-card-title">撞上直接穿模</span>
+      <p>没有 <code>PhysicsCollisionAPI</code> 碰撞网格时，物体看得见却挡不住。</p>
     </div>
   </div>
 </div>

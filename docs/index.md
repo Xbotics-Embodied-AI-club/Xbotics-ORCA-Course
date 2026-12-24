@@ -41,19 +41,19 @@
     <span class="orca-kicker">批量数据采集</span>
     <span class="orca-metric-old">真机示范：一台机器人一次录一条</span>
     <span class="orca-metric-new">仿真：多场景自动采集</span>
-    <p>通过 OrcaGym 脚本与多相机传感自动生成示范轨迹，采集过程不占用真机，也不需要穿戴 VR 设备。</p>
+    <p>OrcaGym 脚本与多相机自动采数，不占真机，也不需 VR 设备。</p>
   </div>
   <div class="orca-metric-card">
     <span class="orca-kicker">零损耗试错</span>
     <span class="orca-metric-old">真机摔倒：易损电机，需停机检修</span>
     <span class="orca-metric-new">仿真：一键复位与试错</span>
-    <p>把双足学走路与极限动作中的大量摔倒留在仿真中完成，单次运行结束即可一键回到初始状态。</p>
+    <p>把探索与摔倒留在仿真中，单次运行结束即可一键恢复初始状态。</p>
   </div>
   <div class="orca-metric-card">
     <span class="orca-kicker">可复现评测</span>
     <span class="orca-metric-old">真机换灯光、换地面，结果难对比</span>
     <span class="orca-metric-new">仿真：固定考题可复现</span>
-    <p>训练时随机变换光照、质量与地面摩擦，评测时使用同一组固定场景与随机种子横向对比算法表现。</p>
+    <p>训练期随机化光照与摩擦，评测期用固定场景和种子横向对比。</p>
   </div>
 </div>
 
@@ -88,7 +88,7 @@
     <div class="orca-card-body">
       <span class="orca-kicker">双足运动</span>
       <span class="orca-card-title">16 只双足小鸭子一起前滚翻</span>
-      <p>16 台机器人同时蹬地、翻转、落地缓冲，每次撞地受力都由物理引擎按刚体动力学实时算出来。</p>
+      <p>16 台机器人同时蹬地翻转、落地缓冲，接触受力实时计算。</p>
     </div>
   </div>
   <div class="orca-card">
@@ -98,7 +98,7 @@
     <div class="orca-card-body">
       <span class="orca-kicker">双臂抓放</span>
       <span class="orca-card-title">双臂厨房摆盘与灵巧手分拣</span>
-      <p>实时计算手指摩擦力与夹爪接触力，支持双臂协同把零散物品抓起、放稳并按序摆放。</p>
+      <p>实时计算指尖摩擦与夹爪接触力，双臂协同抓放摆盘。</p>
     </div>
   </div>
   <div class="orca-card">
@@ -108,7 +108,7 @@
     <div class="orca-card-body">
       <span class="orca-kicker">多物理场耦合</span>
       <span class="orca-card-title">沙粒、液体与软体同场交互</span>
-      <p>数万颗沙粒、流动的水流、柔性软体与刚性物体可在同一个场景里互相推挤、耦合变形。</p>
+      <p>沙粒、水流、软体与刚性零件在同一场景里耦合推挤变形。</p>
     </div>
   </div>
 </div>

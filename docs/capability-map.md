@@ -37,21 +37,21 @@
     <div class="orca-card-body">
       <span class="orca-kicker">初次接触物理仿真</span>
       <h3><a href="quickstart.html">Quick Start → 入门 01–03</a></h3>
-      <p>先用 10 分钟看清改参数带来的变化，再依次学习搭场景、写脚本和导入模型。</p>
+      <p>先用 10 分钟跑通改参对比，再依次学搭景、脚本与导入。</p>
     </div>
   </div>
   <div class="orca-card">
     <div class="orca-card-body">
       <span class="orca-kicker">足式运控与强化学习</span>
       <h3><a href="level-1/02-script-control.html">入门 02 → 中级 01–03</a></h3>
-      <p>熟悉 Python 即可从脚本控制起步，沿关节控制、传感器、策略训练依次推进。</p>
+      <p>熟悉 Python 直接从脚本起步，沿关节、传感、RL 推进。</p>
     </div>
   </div>
   <div class="orca-card">
     <div class="orca-card-body">
-      <span class="orca-kicker">桌面操作与多物理场研发</span>
+      <span class="orca-kicker">桌面操作与多物理场</span>
       <h3><a href="routes/level-3.html">高级 01–03 → 特色课</a></h3>
-      <p>具备 PyTorch 与模仿学习基础可直接进入高级；三节特色课互相独立，按项目选学。</p>
+      <p>有 PyTorch 基础直入高级；三节特色课独立按需选学。</p>
     </div>
   </div>
 </div>

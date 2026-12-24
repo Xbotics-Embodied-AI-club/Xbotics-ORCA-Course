@@ -836,22 +836,22 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
   <div class="orca-card">
     <div class="orca-card-body">
       <span class="orca-kicker">科研与毕业设计</span>
-      <span class="orca-card-title">可复现的对照实验</span>
-      <p>固定场景、每次只改一个物理参数，得到可以重复验证的对照结果，实验场景和录屏可随论文一起保存。</p>
+      <span class="orca-card-title">可复现对照实验</span>
+      <p>固定场景、单变量调参，场景与录屏可随论文归档复现。</p>
     </div>
   </div>
   <div class="orca-card">
     <div class="orca-card-body">
       <span class="orca-kicker">机器人竞赛</span>
-      <span class="orca-card-title">赛前搭建练习场地</span>
-      <p>按赛题尺寸搭建障碍与道具，提前检查地面摩擦和物体重量变化时，机器人任务是否仍能完成。</p>
+      <span class="orca-card-title">赛前虚拟练场</span>
+      <p>按赛题尺寸搭好障碍，提前测试摩擦与重量变化的影响。</p>
     </div>
   </div>
   <div class="orca-card">
     <div class="orca-card-body">
       <span class="orca-kicker">工程开发</span>
       <span class="orca-card-title">仿真异常排查</span>
-      <p>机械臂抓取打滑、零件互相穿过时，先核对碰撞体、质量与摩擦配置，再检查控制程序。</p>
+      <p>抓取打滑或零件穿模时，先核碰撞体、质量与摩擦配置。</p>
     </div>
   </div>
 </div>

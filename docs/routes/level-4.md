@@ -15,12 +15,12 @@
 
 ## 1. 本级适用与产出
 
-<div class="orca-spec-strip">
+<div class="orca-spec-grid-2">
   <div class="orca-spec-item"><strong>面向人群</strong>高阶具身开发者、自动化测试与仿真引擎研究员</div>
   <div class="orca-spec-item"><strong>前置知识</strong>Python 工程开发能力（特色 03 求解器方向需偏微分方程基础）</div>
   <div class="orca-spec-item"><strong>设备与软件环境</strong>Ubuntu / Windows，RTX 40 系+、32 GB 及以上内存（特色 01 需大模型 API，支持国产大模型）</div>
-  <div class="orca-spec-item"><strong>独立产出</strong>MCP 造景对比报告、Harness 多变体评测模板、多物理场交互场景或自定义求解器</div>
-  <div class="orca-spec-item"><strong>跳级条件</strong>三节专题互相独立，按需求单选学习</div>
+  <div class="orca-spec-item"><strong>独立产出</strong>MCP 造景对比报告、Harness 评测模板、多物理场交互场景或自定义求解器</div>
+  <div class="orca-spec-item"><strong>跳级条件</strong>三节专题互相独立，按项目需求单选学习</div>
   <div class="orca-spec-item"><strong>后续项目</strong>大规模场景合成、持续回归评测平台与底层物理求解研发</div>
 </div>
 

@@ -646,6 +646,16 @@ html[data-theme="dark"] .orca-step-btn.is-active {
     gap: 0.85rem;
     margin: 0.85rem 0 1.4rem;
 }
+.orca-spec-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1rem;
+    margin: 0.9rem 0 1.5rem;
+}
+.orca-spec-grid-2 .orca-spec-item {
+    padding: 0.85rem 1.05rem;
+    line-height: 1.65;
+}
 .orca-goal-strip {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -952,16 +962,16 @@ html[data-theme="dark"] .bd-article details.sd-dropdown > summary.sd-card-header
     border-color: var(--orca-line) !important;
 }
 
-/* 首页：四卡产品介绍与四个核心入口 */
+/* 首页：四卡产品介绍与四个核心入口（三栏文档正文宽约 800 px，2×2 留足单行字宽与留白） */
 .orca-product-intro,
 .orca-entry-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 1.1rem 0 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1.25rem;
+    margin: 1.15rem 0 1.6rem;
 }
 .orca-intro-card {
-    padding: 0.85rem 0 0;
+    padding: 0.95rem 0.2rem 0.15rem;
     border-top: 2px solid var(--orca-accent);
 }
 .orca-entry-card,
@@ -969,7 +979,7 @@ html[data-theme="dark"] .bd-article details.sd-dropdown > summary.sd-card-header
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 1rem 1.05rem;
+    padding: 1.05rem 1.2rem;
     border: 1px solid var(--orca-line);
     border-radius: 0.8rem;
     background: var(--orca-surface);
@@ -1195,18 +1205,12 @@ html[data-theme="dark"] .bd-article details.sd-dropdown > summary.sd-card-header
     border-bottom: none;
 }
 
-@media (max-width: 1200px) {
-    .orca-product-intro,
-    .orca-entry-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 @media (max-width: 860px) {
     .orca-grid-2, .orca-grid-3, .orca-compare, .orca-shots,
     .orca-stage, .orca-step-shots, .orca-step-shots-3, .orca-split-geom,
-    .orca-legend-6, .orca-spec-strip, .orca-goal-strip,
-    .orca-challenge-grid, .orca-project-card {
+    .orca-legend-6, .orca-spec-strip, .orca-spec-grid-2, .orca-goal-strip,
+    .orca-challenge-grid, .orca-project-card,
+    .orca-product-intro, .orca-entry-grid, .orca-flow-4 {
         grid-template-columns: minmax(0, 1fr);
     }
     .orca-step-head {

@@ -15,10 +15,10 @@
 
 ## 1. 本级适用与产出
 
-<div class="orca-spec-strip">
+<div class="orca-spec-grid-2">
   <div class="orca-spec-item"><strong>面向人群</strong>机器人 / AI 方向学生、转型具身的算法工程师</div>
   <div class="orca-spec-item"><strong>前置知识</strong>完成入门级，熟悉 Python 与 NumPy</div>
-  <div class="orca-spec-item"><strong>设备与软件环境</strong>Ubuntu / Windows，最低 16 GB、推荐 32 GB 及以上内存；RTX 4060+（并行训练建议 16 GB 显存，以实测为准），ORCA Lab 26.11.1</div>
+  <div class="orca-spec-item"><strong>设备与软件环境</strong>Ubuntu / Windows，最低 16 GB、推荐 32 GB 内存；RTX 4060+（并行训练建议 16 GB 显存），ORCA Lab 26.11.1</div>
   <div class="orca-spec-item"><strong>独立产出</strong>MicroDuck 关节控制、多传感观测与复杂地形强化学习行走策略</div>
   <div class="orca-spec-item"><strong>跳级条件</strong>具备足式机器人强化学习经验可直接进入高级</div>
   <div class="orca-spec-item"><strong>后续项目</strong>高级双臂操作开发、足式运控科研与仿真竞赛</div>

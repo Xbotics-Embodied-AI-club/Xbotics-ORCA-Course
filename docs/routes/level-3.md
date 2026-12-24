@@ -15,10 +15,10 @@
 
 ## 1. 本级适用与产出
 
-<div class="orca-spec-strip">
+<div class="orca-spec-grid-2">
   <div class="orca-spec-item"><strong>面向人群</strong>具身算法工程师、高校科研与仿真赛事团队</div>
   <div class="orca-spec-item"><strong>前置知识</strong>具备中级基础，熟悉 PyTorch 与模仿学习基础</div>
-  <div class="orca-spec-item"><strong>设备与软件环境</strong>推荐 Ubuntu 22.04/24.04，32 GB 及以上内存；建议 16 GB 及以上显存（如 RTX 4070 Ti SUPER / 4080 / 5080 及以上，以实测为准），ORCA Lab 26.11.1</div>
+  <div class="orca-spec-item"><strong>设备与软件环境</strong>推荐 Ubuntu 22.04/24.04，32 GB 及以上内存；建议 16 GB 显存（RTX 4070 Ti SUPER / 4080 / 5080+），ORCA Lab 26.11.1</div>
   <div class="orca-spec-item"><strong>独立产出</strong>≥50 条清洗数据集、纯实时闭环 ACT 策略与 20 回合评测报告</div>
   <div class="orca-spec-item"><strong>跳级条件</strong>熟悉数采与 ACT 闭环可直接学习高级 03 与特色课</div>
   <div class="orca-spec-item"><strong>后续项目</strong>具身操作竞赛、论文基线实验与特色课自动评测</div>
