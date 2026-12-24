@@ -197,9 +197,23 @@ html[data-theme="dark"] .orca-btn-primary { color: #0f1b2b !important; }
     margin-bottom: 0.35rem;
 }
 .orca-outcome-box {
-    margin-top: 0.7rem;
-    padding-top: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.65rem;
     border-top: 1px dashed var(--orca-line);
+}
+.orca-card .orca-stage-list {
+    margin: 0.25rem 0 0.75rem !important;
+    font-size: 0.86rem;
+}
+.orca-card .orca-stage-list li {
+    padding: 0.28rem 0;
+    line-height: 1.55;
+}
+.orca-outcome-box p {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--orca-ink);
+    margin: 0;
 }
 .orca-outcome-label {
     display: block;

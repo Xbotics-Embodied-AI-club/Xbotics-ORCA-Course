@@ -1,12 +1,6 @@
 # ORCA Lab 开发者社区
 
-在这里提交挑战作品、查看其他开发者的成果，并获得课程答疑。
-
-<div class="orca-actions">
-  <a class="orca-btn orca-btn-primary" href="#submit">提交挑战作品</a>
-  <a class="orca-btn orca-btn-secondary" href="projects.html">查看其他开发者作品</a>
-  <a class="orca-btn orca-btn-secondary" href="#group">加入技术交流群</a>
-</div>
+在这里提交挑战作品、参与技术答疑与直播互动，并了解赛事、算力激励与开源共创安排。
 
 (submit)=
 ## 1. 作品提交与评审
