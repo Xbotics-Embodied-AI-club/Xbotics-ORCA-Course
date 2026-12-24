@@ -1,7 +1,16 @@
-/* 统一操作指引交互：视频版/图文版二选一同步切换 + 分步视频跳转 + 图文灯箱与左右翻步 */
+/* 统一操作指引交互：视频/图文同步切换（标签页内与标签同行合并）+ 分步视频跳转 + 图文灯箱翻步 */
 document.addEventListener("DOMContentLoaded", () => {
     const STORAGE_KEY = "orca-guide-mode";
     const players = [...document.querySelectorAll(".orca-step-player")];
+    const sharedSwitches = [];
+
+    const syncSwitchUI = (switchEl, useImage) => {
+        switchEl.querySelectorAll(".orca-mode-btn").forEach((btn) => {
+            const active = btn.dataset.view === (useImage ? "image" : "video");
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+    };
 
     const applyModeToPlayer = (wrap, mode) => {
         const videoPane = wrap.querySelector(".orca-pane-video");
@@ -14,31 +23,56 @@ document.addEventListener("DOMContentLoaded", () => {
         const hint = wrap.querySelector(".orca-guide-hint");
         if (hint) {
             hint.textContent = useImage
-                ? "点击任意截图放大查看，支持左右键翻步"
-                : "点击下方步骤可跳转到对应画面，也可切图文版";
+                ? "点击任意截图放大查看，支持 ← / → 键翻步"
+                : "点击下方步骤跳到对应画面";
         }
         if (useImage) {
             const vid = videoPane.querySelector("video");
             if (vid && !vid.paused) vid.pause();
         }
-        wrap.querySelectorAll(".orca-mode-btn").forEach((btn) => {
-            const active = btn.dataset.view === (useImage ? "image" : "video");
-            btn.classList.toggle("is-active", active);
-            btn.setAttribute("aria-selected", active ? "true" : "false");
-        });
+        syncSwitchUI(wrap, useImage);
     };
 
-    const setGlobalMode = (mode, anchorWrap) => {
-        const beforeTop = anchorWrap ? anchorWrap.getBoundingClientRect().top : null;
+    const setGlobalMode = (mode, anchorEl) => {
+        const beforeTop = anchorEl ? anchorEl.getBoundingClientRect().top : null;
+        const useImage = mode === "image";
         players.forEach((p) => applyModeToPlayer(p, mode));
+        sharedSwitches.forEach((sw) => syncSwitchUI(sw, useImage));
         try {
             window.localStorage.setItem(STORAGE_KEY, mode);
         } catch (_) {}
-        if (anchorWrap && beforeTop !== null) {
-            const delta = anchorWrap.getBoundingClientRect().top - beforeTop;
+        if (anchorEl && beforeTop !== null) {
+            const delta = anchorEl.getBoundingClientRect().top - beforeTop;
             if (Math.abs(delta) > 1) window.scrollBy(0, delta);
         }
     };
+
+    // 将标签页内所有操作指引的模式切换合并到标签栏右侧，避免标签栏与工具栏双层叠放
+    document.querySelectorAll(".sd-tab-set").forEach((tabSet) => {
+        const innerPlayers = [...tabSet.querySelectorAll(".orca-step-player")];
+        if (!innerPlayers.length) return;
+        const firstSwitch = innerPlayers[0].querySelector(".orca-mode-switch");
+        if (!firstSwitch) return;
+        tabSet.classList.add("orca-tab-guide");
+        const shared = firstSwitch.cloneNode(true);
+        shared.classList.add("orca-tab-mode-switch");
+        tabSet.appendChild(shared);
+        sharedSwitches.push(shared);
+        shared.querySelectorAll(".orca-mode-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const target = btn.dataset.view === "image" ? "image" : "video";
+                setGlobalMode(target, tabSet);
+            });
+        });
+        // 切换标签时自动暂停被隐藏标签页里的视频
+        tabSet.querySelectorAll(':scope > input[type="radio"]').forEach((radio) => {
+            radio.addEventListener("change", () => {
+                tabSet.querySelectorAll(".sd-tab-content video").forEach((v) => {
+                    if (!v.paused) v.pause();
+                });
+            });
+        });
+    });
 
     let savedMode = "video";
     try {
@@ -98,6 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
             setActive(active);
         });
     });
+    sharedSwitches.forEach((sw) => syncSwitchUI(sw, savedMode === "image"));
 
     // 图文版截图点击放大 + 同组内左右翻步
     const stepImgs = [...document.querySelectorAll(".orca-step-card img")];

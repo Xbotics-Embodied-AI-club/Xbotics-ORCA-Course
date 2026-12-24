@@ -654,11 +654,11 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 
 选中物体后，属性栏默认只显示位置和大小。点击工具栏的 **递归显示**，再展开底部的 **碰撞体（Collider）**，就能找到三项核心物理参数：`contype`（碰撞开关）、`density`（密度）与 `Friction x`（静摩擦系数）。界面里未勾选固定质量时，`mass` 一栏默认显示 `1.000`，仿真器实际按碰撞体体积与 `density` 算出真实质量（例如小球默认 `density = 100` 对应 $1.41\ \mathrm{kg}$）。
 
-下面两个演示分别展示如何定位密度与摩擦参数（其中「② 改摩擦」以第 3.7 节载入的 `domino-ice-scene.json` 为例；先浏览操作位置，第 3.5–3.7 节再按顺序逐组实操）：
+下面两个演示分别展示如何定位密度与摩擦参数（其中「② 定位摩擦 Friction x」以第 3.7 节载入的 `domino-ice-scene.json` 为例；先浏览操作位置，第 3.5–3.7 节再按顺序逐组实操）：
 
 ::::{tab-set}
 
-:::{tab-item} ① 定位碰撞体与 density / contype
+:::{tab-item} ① 定位 density / contype
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
     <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
@@ -695,7 +695,7 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 </div>
 :::
 
-:::{tab-item} ② 定位地板与骨牌的 Friction x（第 3.7 节用）
+:::{tab-item} ② 定位摩擦 Friction x
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
     <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
