@@ -244,7 +244,6 @@ $$
 
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -364,7 +363,6 @@ uv run python level-01/scripts/02_keyboard_ball.py --force 6.0
 
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>

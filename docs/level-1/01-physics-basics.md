@@ -301,7 +301,6 @@ $$
 :::{tab-item} ① 网页免费订阅资产包
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -346,7 +345,6 @@ $$
 :::{tab-item} ② 同步 39 个资产到本地
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -419,7 +417,6 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ① 放置坡道
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -464,7 +461,6 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ② 放置小球
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -504,7 +500,6 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ③ 竖起首块骨牌
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -559,7 +554,6 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ① 载入 12 块布局文件
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -604,7 +598,6 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ② 运行仿真与停止复位
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -661,7 +654,6 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ① 定位 density / contype
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
@@ -698,7 +690,6 @@ ORCA Lab 默认以米为长度单位，$x$ 轴沿赛道向前、$y$ 轴向左、
 :::{tab-item} ② 定位摩擦 Friction x
 <div class="orca-step-player" data-mode="video">
   <div class="orca-guide-bar">
-    <span class="orca-guide-hint">视频版与图文版二选一，点击截图可放大</span>
     <div class="orca-mode-switch" role="tablist" aria-label="切换视频版或图文版">
       <button type="button" class="orca-mode-btn is-active" data-view="video" role="tab" aria-selected="true">视频版</button>
       <button type="button" class="orca-mode-btn" data-view="image" role="tab" aria-selected="false">图文版</button>
