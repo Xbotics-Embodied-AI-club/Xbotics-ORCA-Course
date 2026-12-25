@@ -196,12 +196,12 @@
       <h3><a href="routes/level-3.html">双臂药品分拣模仿学习项目 →</a></h3>
       <ul class="orca-stage-list">
         <li><strong>01</strong> 操作基础与分拣数采 — 免 VR 脚本批量采集并清洗数据</li>
-        <li><strong>02</strong> 轻量 ACT 策略与闭环 — 16 GB 显存本地训练与实时闭环</li>
+        <li><strong>02</strong> π0.5 + LoRA 微调与闭环 — 单卡 24 GB 显存 LoRA 微调与实时闭环</li>
         <li><strong>03</strong> 20 种子评测与优化 — 固定种子评测、失败归因与复测</li>
       </ul>
       <div class="orca-outcome-box">
         <span class="orca-outcome-label">学习成果</span>
-        <p>带走清洗后的双臂分拣数据集、轻量 ACT 策略权重与 20 回合评测对比报告，跑通完整模仿学习闭环。</p>
+        <p>带走清洗后的双臂分拣数据集、π0.5 + LoRA 微调策略权重与 20 回合评测对比报告，跑通完整视觉-语言-动作闭环。</p>
       </div>
     </div>
   </div>

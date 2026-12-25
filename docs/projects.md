@@ -77,16 +77,16 @@
   </div>
   <div class="orca-project-body">
     <span class="orca-kicker">第三级 · 高级 · 难度 <span class="orca-stars" role="img" aria-label="难度 4 星，满分 5 星">★★★★☆</span><span class="orca-status-tag">工程随高级课开放</span></span>
-    <h3>双臂桌面药品分拣模仿学习闭环（轻量 ACT）</h3>
-    <p>用脚本批量采集双臂示范数据，训练轻量 ACT 策略，依据实时画面完成分拣，再用 20 回合评测定位失败原因。视频为 ORCA Lab 双臂桌面摆盘演示。</p>
+    <h3>双臂桌面药品分拣闭环（π0.5 + LoRA）</h3>
+    <p>用脚本批量采集双臂示范数据，完成 π0.5 + LoRA 微调，依据实时画面与指令完成分拣，再用 20 回合评测定位失败原因。视频为 ORCA Lab 双臂桌面摆盘演示。</p>
     <div class="orca-tag-row">
       <span class="orca-tag">双臂操作</span>
       <span class="orca-tag">脚本数采</span>
-      <span class="orca-tag">模仿学习</span>
+      <span class="orca-tag">π0.5 + LoRA</span>
       <span class="orca-tag">闭环评测</span>
     </div>
     <ul class="orca-project-meta">
-      <li><strong>使用能力</strong>仿真数据采集、模仿学习、闭环评测</li>
+      <li><strong>使用能力</strong>仿真数据采集、VLA 与 LoRA 微调、闭环评测</li>
       <li><strong>可获取资源</strong>课程路线已发布；数据集、策略代码与评测脚本随高级课上线同步开放</li>
     </ul>
     <div class="orca-actions">
